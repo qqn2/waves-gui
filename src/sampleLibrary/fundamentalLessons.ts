@@ -43,7 +43,7 @@ export const FUNDAMENTAL_LESSONS: Record<string, SampleLearningNotes> = {
   },
   'general/synchronous-fifo': {
     protocol: 'Fundamentals', order: 2,
-    summary: 'Store five words in a two-entry FIFO without loss or reordering, even when the consumer pauses and the producer runs out of room.',
+    summary: 'Follow five words through a two-entry FIFO as it fills and drains. Each word keeps its color from in_data to out_data.',
     modelNote: 'This original FIFO model has two storage entries and synchronous active-low reset. Outside reset, in_ready=(occupancy<2) and out_valid=(occupancy>0). out_data shows the oldest stored word. There is no empty bypass or same-edge replacement when full: a push into an empty FIFO becomes readable in the following cell, and a full FIFO accepts input only in the cell after a pop. occupancy shows stored words before the cell’s ending edge.',
     stages: [
       { title: 'Put A0 into an empty FIFO', start: 1, end: 3, signals: ['reset_n', 'in_valid', 'in_ready', 'in_data', 'out_valid', 'occupancy'],

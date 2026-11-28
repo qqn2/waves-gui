@@ -4,6 +4,7 @@ import { describe, it, expect } from 'vitest';
 import { fromWavedromJSON, toWavedromJSON } from './index';
 import { fillHexForColorIndex } from './wavedromColors';
 import type { Signal, SignalOrGroup } from '../shared/types';
+import type { WdGroup, WdRoot, WdSignal } from './wdTypes';
 
 const fixture = join(
   process.cwd(),
@@ -27,16 +28,19 @@ function findVectorSignal(
   return found;
 }
 
+function exportedTransferType(root: WdRoot): WdSignal | undefined {
+  const phase = root.signal.find((entry): entry is WdGroup => Array.isArray(entry) && entry[0] === 'Address phase');
+  return phase?.find((entry): entry is WdSignal =>
+    typeof entry === 'object' && !Array.isArray(entry) && entry.name === 'HTRANS[1:0]');
+}
+
 describe('AHB transfer types sample (WaveDrom-faithful)', () => {
   it('imports and round-trips wave/data for bus lanes', () => {
     const json = JSON.parse(readFileSync(fixture, 'utf8'));
     const diagram = fromWavedromJSON(json);
     expect(diagram.config.totalSteps).toBeGreaterThanOrEqual(8);
 
-    const exported = toWavedromJSON(diagram);
-    const htrans = (exported.signal as object[]).find(
-      (e) => !Array.isArray(e) && (e as { name?: string }).name === 'HTRANS[1:0]',
-    ) as { wave?: string; data?: string[] };
+    const htrans = exportedTransferType(toWavedromJSON(diagram));
     expect(htrans?.data).toContain('NONSEQ');
     expect(htrans?.data).toContain('BUSY');
     expect(htrans?.wave).toMatch(/[x.=2-9]/);
@@ -71,10 +75,7 @@ describe('AHB transfer types sample (WaveDrom-faithful)', () => {
     expect(busy?.color).toBe(fillHexForColorIndex(4));
     expect(seq?.color).toBe(fillHexForColorIndex(5));
 
-    const exported = toWavedromJSON(diagram);
-    const outHtrans = (exported.signal as object[]).find(
-      (e) => !Array.isArray(e) && (e as { name?: string }).name === 'HTRANS[1:0]',
-    ) as { wave?: string; data?: string[] };
+    const outHtrans = exportedTransferType(toWavedromJSON(diagram));
     expect(outHtrans?.data).toEqual(['IDLE', 'NONSEQ', 'BUSY', 'SEQ', 'IDLE']);
     expect(outHtrans?.wave).toMatch(/^[=2]\./);
     expect(outHtrans?.wave).toContain('5');

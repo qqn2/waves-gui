@@ -4,11 +4,13 @@ const axiReference = {
   label: 'Arm IHI 0022H.c, §§A3.2–A3.4: AXI handshakes, bursts and byte strobes',
   url: 'https://documentation-service.arm.com/static/602a9df190ee6824a1e02b98',
 };
+const timingNote = 'The yellow address is the base of the burst. Each data color follows one beat through its handshake. Sample at the rising edge on the right.';
 
 export const AXI_LESSONS: Record<string, SampleLearningNotes> = {
   'amba/axi/read': {
     protocol: 'AXI',
     order: 1,
+    timingNote,
     summary: 'Read four 32-bit words with one address request, then distinguish receiver backpressure, a source bubble and the final RLAST beat.',
     stages: [
       {
@@ -77,6 +79,7 @@ export const AXI_LESSONS: Record<string, SampleLearningNotes> = {
   'amba/axi/write': {
     protocol: 'AXI',
     order: 2,
+    timingNote,
     summary: 'Send four write beats with data arriving before the address, mask two byte lanes in one beat, and wait for the burst’s single response.',
     stages: [
       {

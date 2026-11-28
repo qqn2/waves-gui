@@ -25,14 +25,14 @@
     },
     {
       "name": "PADDR",
-      "wave": "x.=.x...",
+      "wave": "x.6.x...",
       "data": [
         "0x1000"
       ]
     },
     {
       "name": "PWDATA",
-      "wave": "x.=.x...",
+      "wave": "x.6.x...",
       "data": [
         "0xDEADBEEF"
       ]

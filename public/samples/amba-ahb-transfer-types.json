@@ -11,67 +11,73 @@
       "name": "HCLK",
       "wave": "P..........."
     },
-    {
-      "name": "HSEL",
-      "wave": "0.1.....0..."
-    },
-    {
-      "name": "HTRANS[1:0]",
-      "wave": "2.345...2...",
-      "data": [
-        "IDLE",
-        "NONSEQ",
-        "BUSY",
-        "SEQ",
-        "IDLE"
-      ]
-    },
-    {
-      "name": "HADDR[31:0]",
-      "wave": "x.=2.34.x...",
-      "data": [
-        "0x20",
-        "0x24",
-        "0x28",
-        "0x2C"
-      ]
-    },
-    {
-      "name": "HWRITE",
-      "wave": "0..........."
-    },
-    {
-      "name": "HSIZE[2:0]",
-      "wave": "x.=.....x...",
-      "data": [
-        "32-bit"
-      ]
-    },
-    {
-      "name": "HBURST[2:0]",
-      "wave": "x.=.....x...",
-      "data": [
-        "INCR"
-      ]
-    },
-    {
-      "name": "HREADY",
-      "wave": "1.....01...."
-    },
-    {
-      "name": "HRESP",
-      "wave": "0..........."
-    },
-    {
-      "name": "HRDATA[31:0]",
-      "wave": "x..=x=x=2x..",
-      "data": [
-        "0xA1",
-        "0xB2",
-        "0xC3",
-        "0xD4"
-      ]
-    }
+    [
+      "Address phase",
+      {
+        "name": "HSEL",
+        "wave": "0.1.....0..."
+      },
+      {
+        "name": "HTRANS[1:0]",
+        "wave": "2.345...2...",
+        "data": [
+          "IDLE",
+          "NONSEQ",
+          "BUSY",
+          "SEQ",
+          "IDLE"
+        ]
+      },
+      {
+        "name": "HWRITE",
+        "wave": "0..........."
+      },
+      {
+        "name": "HSIZE[2:0]",
+        "wave": "x.=.....x...",
+        "data": [
+          "32-bit"
+        ]
+      },
+      {
+        "name": "HBURST[2:0]",
+        "wave": "x.=.....x...",
+        "data": [
+          "INCR"
+        ]
+      },
+      {
+        "name": "HADDR[31:0]",
+        "wave": "x.68.79.x...",
+        "data": [
+          "0x20",
+          "0x24",
+          "0x28",
+          "0x2C"
+        ]
+      }
+    ],
+    [
+      "Data phase",
+      {
+        "name": "HRDATA[31:0]",
+        "wave": "x..6x8x79x..",
+        "data": [
+          "0xA1",
+          "0xB2",
+          "0xC3",
+          "0xD4"
+        ]
+      },
+      {
+        "name": "HREADY",
+        "wave": "1.....01...."
+      },
+      {
+        "name": "HRESP",
+        "wave": "0..........."
+      }
+    ]
   ],
   "foot": {
     "text": "BUSY inserts an empty slot. A wait on 0x28 holds the last address, 0x2C, through cycle 7."

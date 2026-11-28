@@ -6,6 +6,7 @@ import { defaultView } from '../shared/store/helpers';
 import type { DiagramState, Signal, SignalOrGroup } from '../shared/types';
 import { collectSampleLeaves } from '../shell/samples';
 import { fromWavedromJSON } from '../wavedromBridge';
+import { fillHexForColorIndex } from '../wavedromBridge/wavedromColors';
 import { fromUndulateJSON } from '../undulateBridge';
 import { computeExportDimensions } from '../exportEngine/exportDimensions';
 import { SAMPLE_LEARNING_NOTES } from './learningNotes';
@@ -109,6 +110,27 @@ describe('lesson preview projection', () => {
 });
 
 describe('guided lesson source consistency', () => {
+  const pairedTransfers = collectSampleLeaves().filter(({ id }) => /^amba\/(apb|ahb)\//.test(id));
+  it.each(pairedTransfers)('$id matches each transfer address to its data by color', ({ id }) => {
+    const diagram = lessonPreviewDiagram(readLesson(id));
+    const signals = lanes(diagram.signals);
+    const addresses = signals.find(({ name }) => /^[PH]ADDR\b/.test(name))!;
+    const data = signals.find(({ name }) => /^[PH][RW]DATA\b/.test(name))!;
+    const neutral = fillHexForColorIndex(2);
+    const addressColors = addresses.segments.filter((s) => s.value !== 'x' && s.color !== neutral).map((s) => s.color);
+    const dataColors = data.segments.filter((s) => s.value !== 'x').map((s) => s.color);
+    expect(dataColors.length).toBeGreaterThan(0);
+    expect(dataColors).not.toContain(undefined);
+    expect(new Set(dataColors).size).toBe(dataColors.length);
+    expect(addressColors).toEqual(dataColors);
+    if (id.startsWith('amba/ahb/')) {
+      const groups = diagram.signals.filter((row) => row.type === 'group');
+      expect(groups.map((row) => row.name)).toEqual(['Address phase', 'Data phase']);
+      expect(groups[0].children.at(-1)?.name).toBe(addresses.name);
+      expect(groups[1].children[0].name).toBe(data.name);
+    }
+  });
+
   it('gives every curated sample a complete walkthrough', () => {
     const ids = collectSampleLeaves().map((entry) => entry.id);
     expect(Object.keys(SAMPLE_LEARNING_NOTES)).toHaveLength(21);

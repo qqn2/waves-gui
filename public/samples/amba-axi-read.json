@@ -15,7 +15,7 @@
       },
       {
         "name": "ARADDR",
-        "wave": "x.=.x.........",
+        "wave": "x.3.x.........",
         "data": [
           "0x1000"
         ]
@@ -55,7 +55,7 @@
       "Read data and response (R)",
       {
         "name": "RDATA",
-        "wave": "x....==..x==.x",
+        "wave": "x....68..x79.x",
         "data": [
           "0x11",
           "0x22",

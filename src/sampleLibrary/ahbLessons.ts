@@ -16,16 +16,18 @@ const responseSignals = [
   { name: 'HRESP', meaning: 'Response for the current data phase. Low means OKAY and high means ERROR. Read it together with HREADY.' },
 ];
 const singleWordNote = 'One aligned 32-bit word. HSIZE is fixed at word (010) and HBURST at SINGLE (000).';
+const timingNote = 'Match the color of an address on HADDR to its word on the data bus. Read each cycle at its right-hand rising edge.';
 
 export const AHB_LESSONS: Record<string, SampleLearningNotes> = {
   'amba/ahb/single-read': {
     protocol: 'AHB', order: 1,
+    timingNote,
     summary: 'The manager reads 0x2A from address 0x40. Address and data each occupy one clock cycle.',
     modelNote: singleWordNote,
     stages: [
-      { title: 'Request the word at 0x40', start: 2, end: 3, signals: ['HSEL', 'HTRANS', 'HADDR', 'HWRITE', 'HREADY'],
+      { title: 'Address phase · request 0x40', start: 2, end: 3, signals: ['HSEL', 'HTRANS', 'HADDR', 'HWRITE', 'HREADY'],
         description: 'HSEL selects the peripheral. NONSEQ starts an independent transfer and HWRITE=0 makes it a read. With HREADY high, the rising edge ending cycle 2 accepts address 0x40.' },
-      { title: 'Sample the returned word', start: 3, end: 4, signals: ['HRDATA', 'HREADY', 'HRESP', 'HTRANS'],
+      { title: 'Data phase · sample 0x2A', start: 3, end: 4, signals: ['HRDATA', 'HREADY', 'HRESP', 'HTRANS'],
         description: 'The peripheral drives 0x2A on HRDATA. At the edge ending cycle 3, HREADY=1 and HRESP=0 complete the read successfully. HADDR already shows 0x44, but HTRANS=IDLE leaves that address slot empty.' },
     ],
     signals: [...addressSignals, readData, ...responseSignals],
@@ -34,12 +36,13 @@ export const AHB_LESSONS: Record<string, SampleLearningNotes> = {
   },
   'amba/ahb/single-write': {
     protocol: 'AHB', order: 2,
+    timingNote,
     summary: 'Write 0x55 to address 0x40. Follow the write direction in the address phase and the payload in the data phase.',
     modelNote: singleWordNote,
     stages: [
-      { title: 'Latch the write address', start: 2, end: 3, signals: ['HSEL', 'HTRANS', 'HADDR', 'HWRITE', 'HREADY'],
+      { title: 'Address phase · select 0x40', start: 2, end: 3, signals: ['HSEL', 'HTRANS', 'HADDR', 'HWRITE', 'HREADY'],
         description: 'HSEL is high, HTRANS is NONSEQ, and HWRITE=1 requests a write to 0x40. The peripheral samples those controls at the edge ending cycle 2. The x on HWDATA belongs to the preceding empty address slot.' },
-      { title: 'Deliver 0x55', start: 3, end: 4, signals: ['HWDATA', 'HREADY', 'HRESP', 'HWRITE'],
+      { title: 'Data phase · deliver 0x55', start: 3, end: 4, signals: ['HWDATA', 'HREADY', 'HRESP', 'HWRITE'],
         description: 'The manager drives 0x55 on HWDATA for the accepted address 0x40. HREADY=1 and HRESP=0 complete the write at the edge ending cycle 3. HWRITE has already fallen because it now describes an IDLE address slot.' },
     ],
     signals: [...addressSignals, writeData, ...responseSignals],
@@ -48,6 +51,7 @@ export const AHB_LESSONS: Record<string, SampleLearningNotes> = {
   },
   'amba/ahb/error': {
     protocol: 'AHB', order: 3,
+    timingNote,
     summary: 'A write to a read-only register fails. Watch HRESP and HREADY together to find the edge that reports the error.',
     modelNote: 'Two independent word writes are offered. This manager cancels the second when the first fails.',
     stages: [
@@ -67,6 +71,7 @@ export const AHB_LESSONS: Record<string, SampleLearningNotes> = {
   'amba/ahb/write': {
     protocol: 'AHB',
     order: 4,
+    timingNote,
     summary: 'Write 0x1111 to 0x1000, then 0x2222 to 0x1004. A wait on the first write holds the second address in place.',
     modelNote: 'This two-write example isolates the overlapping phases illustrated in Arm figure 3-5.',
     stages: [
@@ -127,6 +132,7 @@ export const AHB_LESSONS: Record<string, SampleLearningNotes> = {
   'amba/ahb/transfer-types': {
     protocol: 'AHB',
     order: 5,
+    timingNote,
     summary: 'Read four words: 0x20→0xA1, 0x24→0xB2, 0x28→0xC3 and 0x2C→0xD4. Compare a manager’s BUSY slot with a subordinate’s wait.',
     modelNote: 'Arm figure 3-6 begins at T0. Its first NONSEQ beat appears in cycle 2 here, following two idle cycles.',
     stages: [
@@ -193,6 +199,7 @@ export const AHB_LESSONS: Record<string, SampleLearningNotes> = {
   },
   'amba/ahb/wrap4': {
     protocol: 'AHB', order: 6,
+    timingNote,
     summary: 'Start a four-word write burst at 0x38. After 0x3C, the address wraps to 0x30 inside the same 16-byte block.',
     modelNote: 'The address sequence and first-beat wait follow Arm figure 3-8. The four payload values identify the individual writes.',
     stages: [

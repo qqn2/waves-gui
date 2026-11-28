@@ -7,31 +7,23 @@
     "hscale": 4
   },
   "signal": [
+    {
+      "name": "HCLK",
+      "wave": "P......."
+    },
     [
       "Address phase",
-      {
-        "name": "HCLK",
-        "wave": "P......."
-      },
       {
         "name": "HSEL",
         "wave": "0.1..0.."
       },
       {
         "name": "HTRANS",
-        "wave": "=.=..=..",
+        "wave": "2.3..2..",
         "data": [
           "IDLE",
           "NONSEQ",
           "IDLE"
-        ]
-      },
-      {
-        "name": "HADDR",
-        "wave": "x.==.x..",
-        "data": [
-          "0x1000",
-          "0x1004"
         ]
       },
       {
@@ -51,14 +43,21 @@
         "data": [
           "SINGLE"
         ]
+      },
+      {
+        "name": "HADDR",
+        "wave": "x.68.x..",
+        "data": [
+          "0x1000",
+          "0x1004"
+        ]
       }
     ],
-    {},
     [
       "Data phase",
       {
         "name": "HWDATA",
-        "wave": "x..=.=x.",
+        "wave": "x..6.8x.",
         "data": [
           "0x1111",
           "0x2222"

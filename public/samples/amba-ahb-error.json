@@ -3,13 +3,19 @@
   "config": { "hscale": 3 },
   "signal": [
     { "name": "HCLK",   "wave": "P......." },
-    { "name": "HSEL",   "wave": "0.1...0." },
-    { "name": "HTRANS", "wave": "=.=..2..", "data": ["IDLE", "NONSEQ", "IDLE"] },
-    { "name": "HADDR",  "wave": "x.=2..x.", "data": ["0x80", "0x84"] },
-    { "name": "HWRITE", "wave": "0.1..0.." },
-    { "name": "HWDATA", "wave": "x..=..x.", "data": ["0xDEAD"] },
-    { "name": "HREADY", "wave": "1..0.1.." },
-    { "name": "HRESP",  "wave": "0...1.0." }
+    [
+      "Address phase",
+      { "name": "HSEL",   "wave": "0.1...0." },
+      { "name": "HTRANS", "wave": "2.3..2..", "data": ["IDLE", "NONSEQ", "IDLE"] },
+      { "name": "HWRITE", "wave": "0.1..0.." },
+      { "name": "HADDR",  "wave": "x.62..x.", "data": ["0x80", "0x84"] }
+    ],
+    [
+      "Data phase",
+      { "name": "HWDATA", "wave": "x..6..x.", "data": ["0xDEAD"] },
+      { "name": "HREADY", "wave": "1..0.1.." },
+      { "name": "HRESP",  "wave": "0...1.0." }
+    ]
   ],
   "foot": { "text": "Cycle 3 waits. Cycles 4 and 5 report ERROR for 0x80. The manager cancels 0x84." }
 }

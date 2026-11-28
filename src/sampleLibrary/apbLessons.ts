@@ -89,6 +89,7 @@ export const APB_LESSONS: Record<string, SampleLearningNotes> = {
   },
   'amba/apb/back-to-back': {
     protocol: 'APB', order: 5,
+    timingNote: 'Match each address with its write data by color. PENABLE goes low for each new SETUP. Sample at the rising edge on the right.',
     summary: 'Write 0x11 to 0x1000, then 0x22 to 0x1004 in the same peripheral without an idle cycle between transfers.',
     stages: [
       { title: 'First SETUP', start: 2, end: 3, signals: ['PSEL', 'PENABLE', 'PADDR', 'PWDATA'],
@@ -108,6 +109,7 @@ export const APB_LESSONS: Record<string, SampleLearningNotes> = {
   },
   'amba/apb/back-to-back-reads': {
     protocol: 'APB', order: 6,
+    timingNote: 'Match each address with its returned word by color. Read data is captured at the rising edge that ends each ACCESS in this trace.',
     summary: 'Read two registers in the same peripheral in four cycles. PREADY stays high throughout.',
     stages: [
       { title: 'Select the first register', start: 2, end: 3, signals: ['PSEL', 'PENABLE', 'PWRITE', 'PADDR'],

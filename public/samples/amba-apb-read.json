@@ -25,14 +25,14 @@
     },
     {
       "name": "PADDR",
-      "wave": "x.=.x...",
+      "wave": "x.6.x...",
       "data": [
         "0x2000"
       ]
     },
     {
       "name": "PRDATA",
-      "wave": "x..=x...",
+      "wave": "x..6x...",
       "data": [
         "0x5A5A"
       ]

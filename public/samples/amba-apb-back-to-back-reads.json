@@ -6,8 +6,8 @@
     { "name": "PSEL",    "wave": "0.1...0.." },
     { "name": "PENABLE", "wave": "0..1010.." },
     { "name": "PWRITE",  "wave": "0........" },
-    { "name": "PADDR",   "wave": "x.=.2.x..", "data": ["0x2000", "0x2004"] },
-    { "name": "PRDATA",  "wave": "x..=x2x..", "data": ["0x0001", "0x002A"] },
+    { "name": "PADDR",   "wave": "x.6.8.x..", "data": ["0x2000", "0x2004"] },
+    { "name": "PRDATA",  "wave": "x..6x8x..", "data": ["0x0001", "0x002A"] },
     { "name": "PREADY",  "wave": "1........" },
     { "name": "PSLVERR", "wave": "0........" }
   ],
