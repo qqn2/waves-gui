@@ -652,7 +652,7 @@ export function createEdgeActions(set: ImmerSet): Pick<
 
         let nextAllocated = 0;
         const fromChar = existingFrom ?? allocated[nextAllocated++]!;
-        const toChar = existingTo ?? allocated[nextAllocated++]!;
+        const toChar = existingTo ?? allocated[nextAllocated]!;
         if (fromChar === toChar) return;
 
         pushHistory(s);

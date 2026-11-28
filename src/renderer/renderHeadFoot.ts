@@ -159,7 +159,6 @@ export function renderHeadFoot(
   if (headHasTickBand(config.head)) {
     const labels = buildStepLabels(config.head?.tick, config.head?.every, totalSteps);
     drawStepScale(ctx, labels, y + HEAD_TICK_BAND / 2, transform, totalSteps, canvasWidth, false);
-    y += HEAD_TICK_BAND;
   }
 
   let fy = footTopY + HEAD_FOOT_BAND_PAD;

@@ -41,8 +41,8 @@ describe('sample browser interactions', () => {
     vi.spyOn(URL, 'createObjectURL').mockImplementation(() => `blob:preview-${++nextUrl}`);
     vi.spyOn(URL, 'revokeObjectURL').mockImplementation(() => undefined);
     // Native focus trapping and top-layer behavior are covered by browser tests.
-    vi.spyOn(HTMLDialogElement.prototype, 'showModal').mockImplementation(function () { this.open = true; });
-    vi.spyOn(HTMLDialogElement.prototype, 'close').mockImplementation(function () { this.open = false; });
+    vi.spyOn(HTMLDialogElement.prototype, 'showModal').mockImplementation(function (this: HTMLDialogElement) { this.open = true; });
+    vi.spyOn(HTMLDialogElement.prototype, 'close').mockImplementation(function (this: HTMLDialogElement) { this.open = false; });
     vi.spyOn(HTMLElement.prototype, 'scrollIntoView').mockImplementation(() => undefined);
     opener = document.createElement('button');
     opener.textContent = 'Browse samples';

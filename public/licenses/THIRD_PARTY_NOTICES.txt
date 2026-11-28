@@ -32,7 +32,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-@codemirror/commands 6.10.4
+@codemirror/commands 6.11.0
 
 Declared license: MIT
 
@@ -140,7 +140,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-@codemirror/legacy-modes 6.5.3
+@codemirror/legacy-modes 6.5.4
 
 Declared license: MIT
 
@@ -194,7 +194,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-@codemirror/state 6.7.1
+@codemirror/state 6.7.4
 
 Declared license: MIT
 
@@ -221,7 +221,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-@codemirror/view 6.43.7
+@codemirror/view 6.43.11
 
 Declared license: MIT
 
@@ -410,7 +410,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-@types/react 19.2.18
+@types/react 19.3.0
 
 Declared license: MIT
 
@@ -741,7 +741,7 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
 
-immer 11.1.15
+immer 11.1.18
 
 Declared license: MIT
 
@@ -860,13 +860,13 @@ OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHE
  ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
-logidrom 0.3.1
+logidrom 1.0.0
 
 Declared license: MIT
 
 The MIT License (MIT)
 
-Copyright (c) 2015-2021 Aliaksei Chapyzhenka
+Copyright (c) 2015-2025 Aliaksei Chapyzhenka
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -887,7 +887,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-lucide-react 1.27.0
+lucide-react 1.45.0
 
 Declared license: ISC
 
@@ -936,7 +936,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-nanoid 6.0.0
+nanoid 6.0.1
 
 Declared license: MIT
 
@@ -989,7 +989,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-react-dom 19.2.8
+react-dom 19.3.0
 
 Declared license: MIT
 
@@ -1016,7 +1016,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-react 19.2.8
+react 19.3.0
 
 Declared license: MIT
 
@@ -1140,7 +1140,7 @@ will be liable to anyone for any damages related to this
 software or this license, under any kind of legal claim.***
 
 
-scheduler 0.27.0
+scheduler 0.28.0
 
 Declared license: MIT
 
@@ -1167,7 +1167,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 
-smol-toml 1.7.1
+smol-toml 1.9.1
 
 Declared license: BSD-3-Clause
 
@@ -1357,7 +1357,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-wavedrom 3.6.2
+wavedrom 3.7.0
 
 Declared license: MIT
 
@@ -1418,7 +1418,7 @@ TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF
 THIS SOFTWARE.
 
 
-yaml 2.9.0
+yaml 2.9.1
 
 Declared license: ISC
 
@@ -1484,7 +1484,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 
-zustand 5.0.14
+zustand 5.0.15
 
 Declared license: MIT
 
