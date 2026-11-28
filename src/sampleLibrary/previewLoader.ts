@@ -1,4 +1,4 @@
-import { parseCodeToDiagram } from '../codePanel/codeSync';
+import { parseSampleSource } from '../shell/sampleSource';
 import type { DiagramState } from '../shared/types';
 import type { SampleLibraryEntry } from './catalog';
 
@@ -32,7 +32,7 @@ export async function loadSamplePreview(
   if (!response.ok) throw new Error(`Could not load preview (${response.status})`);
   const source = await response.text();
   throwIfCancelled(signal);
-  const parsed = parseCodeToDiagram(source, { preferUndulate: entry.source === 'Undulate' });
+  const parsed = parseSampleSource(source, entry.file, entry.source === 'Undulate');
   if (parsed.ok === false) throw new Error(parsed.error);
   previewCache.set(key, parsed.diagram);
   while (previewCache.size > SAMPLE_PREVIEW_CACHE_LIMIT) {

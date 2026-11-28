@@ -44,7 +44,7 @@
       "name": "HSIZE[2:0]",
       "wave": "x.=.....x...",
       "data": [
-        "word (32-bit)"
+        "32-bit"
       ]
     },
     {
@@ -66,14 +66,14 @@
       "name": "HRDATA[31:0]",
       "wave": "x..=x=.=2x..",
       "data": [
-        "Data (0x20)",
-        "Data (0x24)",
-        "Data (0x28)",
-        "Data (0x2C)"
+        "0xA1",
+        "0xB2",
+        "0xC3",
+        "0xD4"
       ]
     }
   ],
   "foot": {
-    "text": "BUSY adds no data beat. HREADY=0 extends a data phase and holds the next address. Simplified teaching trace."
+    "text": "Read 0x20/24/28/2C \u2192 0xA1/B2/C3/D4. BUSY adds no beat; HREADY=0 holds the current data phase and next address."
   }
 }

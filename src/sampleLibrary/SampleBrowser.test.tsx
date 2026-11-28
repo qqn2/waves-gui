@@ -227,6 +227,6 @@ describe('sample browser interactions', () => {
     expect(host.querySelectorAll('[role="option"]')).toHaveLength(10);
     await search('no such sample');
     await click(button('Show all samples'));
-    expect(host.querySelectorAll('[role="option"]')).toHaveLength(19);
+    expect(host.querySelectorAll('[role="option"]')).toHaveLength(16);
   });
 });

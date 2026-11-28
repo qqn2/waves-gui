@@ -1,0 +1,12 @@
+{
+  "signal": [
+    { "name": "CS_n", "wave": "10................1." },
+    { "name": "SCLK", "wave": "0.1010101010101010..", "period": 1 },
+    { "name": "MOSI", "wave": "01.0.1.0...1.0.1..0." },
+    { "name": "MISO", "wave": "z0...1.......0....z." },
+    { "name": "BIT", "wave": "x=.=.=.=.=.=.=.=.x..", "data": ["b7", "b6", "b5", "b4", "b3", "b2", "b1", "b0"] }
+  ],
+  "config": { "hscale": 1.5 },
+  "head": { "text": "SPI Mode 0: MOSI 0xA5, MISO 0x3C; MSB first" },
+  "foot": { "text": "Each column is half an SCLK period. Sample at rising edges; launch at falling edges. BIT is a reading guide." }
+}

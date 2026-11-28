@@ -1,0 +1,59 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P............."
+    },
+    {
+      "name": "reset_n",
+      "wave": "0.1..........."
+    },
+    {
+      "name": "valid",
+      "wave": "0..1...01...0."
+    },
+    {
+      "name": "ready",
+      "wave": "0.1.0.1..0.1.."
+    },
+    {
+      "name": "data",
+      "wave": "x..==..x==..x.",
+      "data": [
+        "A0",
+        "A1",
+        "A2",
+        "A3"
+      ]
+    },
+    {
+      "name": "last",
+      "wave": "0........1..0."
+    },
+    {
+      "name": "accept",
+      "wave": "0..10.1010.10."
+    },
+    {
+      "name": "received",
+      "wave": "=...=..=.=..=.",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  ],
+  "config": {
+    "hscale": 3
+  },
+  "head": {
+    "text": "One packet, four accepted beats",
+    "tick": 0
+  },
+  "foot": {
+    "text": "Sample each cell at its right-hand rising edge. accept = reset_n & valid & ready; received shows the count before that edge."
+  }
+}

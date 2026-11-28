@@ -67,8 +67,8 @@ test('renders each bundled sample as a real waveform', async ({ page }) => {
   const library = await openLibrary(page);
   await library.getByRole('button', { name: /^All samples/ }).click();
   const options = library.getByRole('option');
-  await expect(options).toHaveCount(19);
-  for (let index = 0; index < 19; index++) {
+  await expect(options).toHaveCount(16);
+  for (let index = 0; index < 16; index++) {
     await options.nth(index).click();
     await expect(library.getByRole('img')).toBeVisible();
     await expect.poll(() => library.getByRole('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
@@ -132,6 +132,76 @@ test('continues the protocol learning path and resets walkthrough stages', async
   await expect(library.getByRole('heading', { name: 'APB read without wait states', exact: true })).toBeVisible();
   await expect(library.getByRole('button', { name: 'Previous stage', exact: true })).toBeDisabled();
   await expect(library.locator('[data-highlight-start]')).toHaveAttribute('data-highlight-start', '2');
+});
+
+test('teaches the packet and FIFO as two complete fundamentals lessons', async ({ page }) => {
+  const before = await page.locator('.cm-content').innerText();
+  const library = await openLibrary(page);
+  await library.getByRole('button', { name: /^Fundamentals/ }).click();
+  await expect(library.getByRole('option')).toHaveCount(2);
+  await library.getByRole('button', { name: /Hold A1 through backpressure/ }).click();
+  await expect(library.getByLabel('Current stage')).toContainText('data stays A1');
+  await expect(library.locator('[data-highlight-start]')).toHaveAttribute('data-highlight-start', '4');
+  await expect(library.locator('[data-highlight-start]')).toHaveAttribute('data-highlight-end', '6');
+  await library.getByRole('button', { name: /Next lesson.*FIFO/ }).click();
+  await expect(library.getByRole('button', { name: 'Previous stage', exact: true })).toBeDisabled();
+  await library.getByRole('button', { name: /Push and pop on the same edge/ }).click();
+  await expect(library.getByLabel('Current stage')).toContainText('Occupancy stays one');
+  expect(await page.locator('.cm-content').innerText()).toBe(before);
+  await library.getByRole('button', { name: 'Open copy', exact: true }).click();
+  await expect(page.locator('.cm-content')).toContainText('occupancy');
+  await expect(page.locator('.cm-content')).toContainText('"hscale": 3');
+});
+
+test('uses SPI sampling edges and SAR decision steps instead of AMBA cycle instructions', async ({ page }) => {
+  const library = await openLibrary(page);
+  await library.getByRole('button', { name: /^Undulate/ }).click();
+  await expect(library.getByRole('option')).toHaveCount(4);
+  await library.locator('[data-sample-id="undulate/spi-mode0"]').click();
+  await library.getByRole('button', { name: /Capture both directions together/ }).click();
+  await expect(library.getByLabel('Current stage')).toContainText('Half-cycle 2');
+  await expect(library.getByRole('region', { name: 'Waveform preview', exact: true }))
+    .toContainText('left boundaries of columns 2, 4');
+  await expect(library).not.toContainText('Columns are clock cycles');
+  await library.getByRole('button', { name: /Next lesson.*SAR ADC/ }).click();
+  await library.getByRole('button', { name: /Reject one trial and retain the next/ }).click();
+  await expect(library.getByLabel('Current stage')).toContainText('Steps 4–5');
+  await expect(library.getByLabel('Current stage')).toContainText('0xC0=0.75 V');
+  await expect(library.getByRole('img')).toBeVisible();
+  await expect.poll(() => library.getByRole('img').evaluate((img: HTMLImageElement) => img.complete && img.naturalHeight > 0)).toBe(true);
+  await library.getByRole('button', { name: 'Open copy', exact: true }).click();
+  await expect(page.locator('.cm-content')).toContainText('HELD (V)');
+  await expect(page.locator('.cm-content')).toContainText('"analogue"');
+});
+
+test('leads Undulate with complete annotated workflows and opens their native YAML', async ({ page }) => {
+  const before = await page.locator('.cm-content').innerText();
+  const library = await openLibrary(page);
+  await library.getByRole('button', { name: /^Undulate/ }).click();
+  await expect(library.getByRole('option').first()).toHaveAttribute('data-sample-id', 'undulate/conversion-average');
+  await expect(library.getByRole('heading', { name: 'Acquisition controller: settle, sample, average' })).toBeVisible();
+  await expect(library.getByRole('button', { name: 'All signals', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  const renderedSvg = () => library.getByRole('img').evaluate(async (img: HTMLImageElement) => (await fetch(img.src)).text());
+  await expect.poll(renderedSvg).toContain('32 settling ticks');
+  await library.getByRole('button', { name: /Wait for settling and readiness/ }).click();
+  await expect(library.getByLabel('Current stage')).toContainText('Positions 5–7');
+  await expect(library.getByLabel('Current stage')).toContainText('32 timer ticks');
+  await library.getByRole('button', { name: 'Stage signals', exact: true }).click();
+  await expect.poll(renderedSvg).toContain('32 settling ticks');
+  await expect(library.getByRole('region', { name: 'Waveform preview', exact: true })).toContainText('complete timing annotations');
+  expect(await page.locator('.cm-content').innerText()).toBe(before);
+
+  await library.getByRole('button', { name: /Next lesson.*Memory programming/ }).click();
+  await expect(library.getByRole('button', { name: 'All signals', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect.poll(renderedSvg).toContain('Supply setup');
+  await expect.poll(renderedSvg).toContain('Program pulse');
+  await library.getByRole('button', { name: /Accept the request, not its result/ }).click();
+  await expect(library.getByLabel('Current stage')).toContainText('DONE is still low');
+  await library.getByRole('button', { name: 'Open copy', exact: true }).click();
+  await expect(library).not.toBeVisible();
+  await expect(page.locator('.cm-content')).toContainText('REQ_VALID:');
+  await expect(page.locator('.cm-content')).toContainText('annotations:');
+  await expect(page.locator('.cm-content')).toContainText('hscale: 2');
 });
 
 test('preserves an invalid source draft when opening is declined', async ({ page }) => {

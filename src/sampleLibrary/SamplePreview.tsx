@@ -22,10 +22,11 @@ export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; le
   const [attempt, setAttempt] = useState(0);
   const [actualSize, setActualSize] = useState(true);
   const [stageIndex, setStageIndex] = useState(0);
-  const [focusSignals, setFocusSignals] = useState(true);
+  const [focusSignals, setFocusSignals] = useState(lesson?.overviewFirst !== true);
   const viewportRef = useRef<HTMLDivElement>(null);
   const stageTabsRef = useRef<HTMLDivElement>(null);
   const stage = lesson?.stages[stageIndex];
+  const stageLabel = stage ? stageCycleLabel(stage, lesson?.timeUnit) : '';
 
   useEffect(() => {
     const tabs = stageTabsRef.current;
@@ -96,7 +97,7 @@ export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; le
           </button>)}
         </div>
         <div className={styles.stageExplanation} aria-live="polite" aria-label="Current stage">
-          <span className={styles.stageCycle}>{stageCycleLabel(stage)}</span>
+          <span className={styles.stageCycle}>{stageLabel}</span>
           <h5>{stage.title}</h5>
           <p>{stage.description}</p>
           <span className={styles.watchSignals}>Watch: {stage.signals.join(', ')}</span>
@@ -117,7 +118,7 @@ export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; le
           {state.status === 'ready' ? <div className={actualSize ? styles.actualSurface : styles.fitSurface}
             style={{ width: state.width }}>
             <img key={state.url} className={styles.waveformImage} src={state.url} width={state.width} height={state.height}
-              alt={`${entry.title} waveform${stage ? ` — ${stage.title}, ${stageCycleLabel(stage).toLowerCase()}` : ''}`}
+              alt={`${entry.title} waveform${stage ? ` — ${stage.title}, ${stageLabel.toLowerCase()}` : ''}`}
               onError={() => setState({ status: 'error', message: 'The waveform image could not be displayed.' })} />
             {state.highlight && <svg className={styles.cycleOverlay} viewBox={`0 0 ${state.width} ${state.height}`} aria-hidden="true"
               data-highlight-start={stage?.start} data-highlight-end={stage?.end}>
@@ -135,7 +136,7 @@ export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; le
           </div> : <div className={styles.previewMessage} role="status">Loading waveform…</div>}
         </div>
         {state.status === 'ready' && <div className={styles.previewHint}>
-          {stage ? <><strong>{stageCycleLabel(stage)} highlighted.</strong> Columns are clock cycles; signals are sampled at the rising edge on each column’s right boundary. The dashed line marks the highlighted interval’s last boundary.</>
+          {stage ? <><strong>{stageLabel} highlighted.</strong> {lesson?.timingNote ?? 'Columns are clock cycles; signals are sampled at the rising edge on each column’s right boundary.'} The dashed line marks the highlighted interval’s last boundary. {lesson?.overviewFirst && focusSignals && 'Choose All signals for the complete timing annotations.'}</>
             : actualSize ? 'Scroll to explore the waveform. Choose Fit for an overview.' : 'Choose 100% to read signal labels and inspect timing.'}
         </div>}
       </section>

@@ -1,0 +1,73 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P............."
+    },
+    {
+      "name": "reset_n",
+      "wave": "0.1..........."
+    },
+    {
+      "name": "in_valid",
+      "wave": "0.1.....0.10.."
+    },
+    {
+      "name": "in_ready",
+      "wave": "0.1.0.1......."
+    },
+    {
+      "name": "in_data",
+      "wave": "x.===..=x.=x..",
+      "data": [
+        "A0",
+        "B0",
+        "C0",
+        "D0",
+        "E0"
+      ]
+    },
+    {
+      "name": "out_valid",
+      "wave": "0..1.....0.1.0"
+    },
+    {
+      "name": "out_ready",
+      "wave": "0....1.....01."
+    },
+    {
+      "name": "out_data",
+      "wave": "x..=..===x.=.x",
+      "data": [
+        "A0",
+        "B0",
+        "C0",
+        "D0",
+        "E0"
+      ]
+    },
+    {
+      "name": "occupancy",
+      "wave": "=..==.=..=.=.=",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "config": {
+    "hscale": 3
+  },
+  "head": {
+    "text": "A two-entry FIFO: fill, stall, and drain",
+    "tick": 0
+  },
+  "foot": {
+    "text": "State is shown before each right-hand rising edge. in_ready = reset_n & (occupancy < 2); no empty bypass or full replacement."
+  }
+}

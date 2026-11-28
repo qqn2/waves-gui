@@ -1,6 +1,6 @@
 import type { WdRoot } from '../wavedromBridge/wdTypes';
 
-/** Bundled “Clock and reset” starter (mirrors public/samples/clock-reset.json). */
+/** Minimal clock/reset starter for new documents. */
 export const CLOCK_RESET_SAMPLE: WdRoot = {
   signal: [
     { name: 'clk', wave: 'P........' },

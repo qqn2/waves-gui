@@ -1,6 +1,6 @@
 export interface LessonStage {
   title: string;
-  /** Waveform cells [start, end); a transfer is sampled at the right-hand edge. */
+  /** Global waveform columns [start, end), independent of the lesson's timing convention. */
   start: number;
   end: number;
   description: string;
@@ -8,7 +8,14 @@ export interface LessonStage {
 }
 
 export interface SampleLearningNotes {
-  protocol: 'APB' | 'AHB' | 'AXI';
+  protocol: 'APB' | 'AHB' | 'AXI' | 'Fundamentals' | 'Undulate';
+  level?: 'worked';
+  /** Start with the complete annotated sequence rather than a subset of lanes. */
+  overviewFirst?: boolean;
+  /** Defaults to clock cycles sampled at each column's right-hand rising edge. */
+  timeUnit?: 'cycle' | 'half-cycle' | 'step' | 'position';
+  timingNote?: string;
+  modelNote?: string;
   order: number;
   summary: string;
   objective: string;
@@ -16,5 +23,5 @@ export interface SampleLearningNotes {
   signals: Array<{ name: string; meaning: string }>;
   takeaway: string;
   exercise: { question: string; answer: string };
-  reference: { label: string; url: string };
+  reference?: { label: string; url: string };
 }

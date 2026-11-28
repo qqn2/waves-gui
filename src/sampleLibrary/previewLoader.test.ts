@@ -24,6 +24,27 @@ describe('sample previews', () => {
     expect(useStore.getState()).toBe(editor);
   });
 
+  it.each(['yaml', 'yml'])('previews native %s mappings without changing their format or editor state', async (extension) => {
+    const yaml = 'Conversion:\n  start:\n    wave: "01.."\n  result:\n    wave: "x.=."\n    data: ["0x2A"]\nannotations:\n  - shape: "|"\n    x: 2\n';
+    const entry = {
+      ...SAMPLE_LIBRARY_CATALOG[0]!, id: `undulate/native-${extension}`, source: 'Undulate' as const,
+      file: `undulate-native.${extension}`, assetUrl: `/samples/undulate-native.${extension}`,
+    };
+    const fetchMock = vi.fn().mockResolvedValue(new Response(yaml));
+    vi.stubGlobal('fetch', fetchMock);
+    const editor = useStore.getState();
+    const preview = await loadSamplePreview(entry);
+
+    expect(preview.compatibility?.sourceFormat).toBe('undulate-yaml');
+    expect(preview.signals[0]).toMatchObject({ type: 'group', name: 'Conversion', children: [
+      { name: 'start', type: 'bit' }, { name: 'result', type: 'vector' },
+    ] });
+    expect(preview.annotations).toMatchObject([{ type: 'vertical-line', x: 2 }]);
+    expect(useStore.getState()).toBe(editor);
+    await loadSamplePreview(entry);
+    expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
   it('evicts the least recently used preview and refreshes entries on cache hits', async () => {
     const fetchMock = vi.fn().mockImplementation(() => Promise.resolve(new Response(source)));
     vi.stubGlobal('fetch', fetchMock);

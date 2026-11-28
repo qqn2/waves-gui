@@ -33,7 +33,7 @@ than the manifest implementation at the branch tip.
 
 ## Guided AMBA learning pass
 
-The collection now has 19 samples: ten explained AMBA lessons plus the nine
+That pass grew the collection to 19 samples: ten explained AMBA lessons plus the nine
 existing fundamentals and Undulate examples. Four original APB traces add
 write waits, read waits, back-to-back transfers, and an error after a wait.
 The existing AHB and AXI traces gain staged explanations instead of duplicates.
@@ -54,7 +54,7 @@ read data need only be valid for completion, PREADY alone does not finish a
 transfer, each back-to-back access still needs SETUP, and an error does not
 promise rollback. AHB and AXI lessons reference IHI 0033C and IHI 0022H.c.
 
-All 19 assets were audited at their authored scales with browser font metrics:
+Those 19 assets were audited at their authored scales with browser font metrics:
 57 bus labels fit without font compression or overflow slack. APB read and both
 AHB examples now use hscale 4. The single AHB write uses 0x1234 because the
 previous 0xDEADBEEF did not fit one cell at the editor's maximum hscale. New APB
@@ -101,17 +101,83 @@ learning-pass files are:
 The full validation run also exposed an unrelated existing React-root teardown
 leak in `src/main.smoke.test.tsx`; the test now unmounts the real root under act.
 
+## Consolidated non-APB learning pass
+
+The consolidation produced **14 examples**. APB kept its six lessons;
+each other topic has two. The nine shallow fundamentals and Undulate demos have
+been replaced by four complete scenarios. The old handshake waveform survives
+only as a clock-resizing regression fixture, outside the shipped sample bundle.
+
+- Fundamentals: a four-beat ready/valid packet through stalls and a source bubble;
+  then a depth-two FIFO with full backpressure, simultaneous push/pop, and no
+  empty bypass. Observer lanes show acceptance counts and queue occupancy.
+- AHB: two pipelined writes where a data wait holds the following address; then
+  a four-word read burst that distinguishes a BUSY slot from an HREADY wait.
+- AXI4: a four-beat INCR read with source and receiver delays; then a write burst
+  whose first data beat precedes its address handshake, with byte strobes and
+  a delayed response. These replace the two single-transfer traces in place.
+- Serial & analog: a full-duplex SPI Mode 0 byte decoded at its actual sample
+  edges; then an ideal eight-bit SAR conversion with a held input, DAC trials,
+  comparator decisions, and a calculated digital result.
+
+Those examples gained ordered stages, signal definitions, an exercise, a primary
+reference, and explicit model assumptions. SPI labels columns as half-cycles;
+SAR uses uncalibrated decision steps. Their timing notes replace the synchronous
+right-edge convention used by AMBA and the fundamentals. Stage highlights use
+one common global column coordinate system without changing source timing.
+
+Past JSON/YAML waveform documents informed presentation ideas—bit indices next
+to serial lanes, and held analogue inputs beside DAC comparisons. The new
+examples are original generic traces, with no project-specific content copied
+into the public library.
+
+The trace checks cover actual accepted beats, held stalled payloads, AHB phase
+alignment, FIFO ordering and occupancy, SPI bit decoding, and SAR trial arithmetic.
+Rendering checks preserve authored hscale and verify bus labels in both generic
+and DejaVu Sans fonts without compression or overflow slack. Opening a lesson
+still loads the full source, independent of preview stage or signal filtering.
+
+## Rich Undulate workflows
+
+The collection now has **16 examples**, with two adapted controller sequences
+listed first in Undulate and the shorter SPI/SAR examples clearly marked Basics.
+The size of a category is not a quality target. A useful example can contain a
+complete multi-stage sequence when that is what makes its behavior understandable.
+
+- **Acquisition controller: settle, sample, average.** Adapted from a delayed
+  measurement-batch sequence. It retains the request/acknowledgement stages,
+  readiness, initial settling counter, causal arrows, and result publication.
+  This worked variant shows four complete acquisitions and a running sum; the
+  earlier diagram compressed a longer batch. Only the 32-tick settling interval
+  remains compressed, making the four-sample mean independently checkable.
+- **Memory programming: request to completion.** Adapted from a programming-loop
+  diagram. It retains early bus acknowledgement, supply preparation, array/target
+  setup, two bit-programming pulses, recovery, BUSY, and a completion interrupt.
+  Names, data and supply levels are generic. The schematic timeline and omitted
+  intervals do not specify physical pulse widths or device voltage requirements.
+
+Both are native YAML samples with their own ordered walkthroughs. Format-aware
+loading preserves YAML when previewing, opening, editing and serializing a copy.
+Legacy annotation anchors are normalized to supported syntax and logical-pixel
+offsets; tests require every declared arrow to resolve and verify timing bracket
+positions, rather than merely counting retained annotation objects.
+
+These workflows initially show all signals so annotations remain in context.
+Stage filtering keeps node/signal-anchored annotations and full-height timing
+markers, while omitting notes tied to fixed coordinates of the full composition.
+The full source remains unchanged. Stage badges say Positions for schematic or
+compressed diagrams, distinguishing column locations from elapsed clock cycles.
+
 ## Later slices
 
-1. Review this small learning experience with actual use. Improve explanation,
-   readability, and ordering before adding samples.
-2. Bring over one useful AMBA lesson at a time only when it teaches something
-   missing: for example, AXI address/data independence or a burst under
-   backpressure. Check the original specification and the trace together;
-   parser success alone is insufficient.
+1. Improve these worked examples through actual use before increasing the count.
+   A new sample needs a distinct learning objective and enough context to explain
+   its actual behavior clearly.
+2. Check the original specification and the trace together; parser success alone
+   does not establish correctness. Keep peripheral-specific assumptions explicit.
 3. Evaluate isolated Undulate/parser improvements separately, with their own
-   compatibility and regression evidence. Compatibility fixtures belong in
-   test coverage unless they are useful, explained learning examples.
+   compatibility and regression evidence. Feature showcases belong in test
+   coverage unless they form a useful, explained learning example.
 
 Do not import the generated curriculum, planned lessons, review labels,
 registries, or hundreds of thumbnails merely to fill the browser. Preserve the

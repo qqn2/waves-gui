@@ -1,0 +1,50 @@
+{
+  "signal": [
+    { "name": "CLK", "wave": "P............." },
+    { "name": "START", "wave": "0.10.........." },
+    {
+      "name": "VIN (V)",
+      "wave": "aaaa.s.s.s.s..",
+      "analogue": [
+        [[0, 0.15], [1, 0.3]],
+        [[0, 0.3], [1, 0.5]],
+        [[0, 0.5], [1, 0.626]],
+        [[0, 0.626], [1, 0.8]],
+        0.5, 0.4, 0.7, 0.9
+      ],
+      "vscale": 1.5,
+      "stroke": "#176b4b"
+    },
+    {
+      "name": "HELD (V)",
+      "wave": "aaa...........",
+      "analogue": [
+        [[0, 0.15], [1, 0.3]],
+        [[0, 0.3], [1, 0.5]],
+        [[0, 0.5], [1, 0.626]]
+      ],
+      "vscale": 2,
+      "overlay": true,
+      "order": 1,
+      "stroke": "#a04a06",
+      "stroke-dasharray": [5, 3]
+    },
+    {
+      "name": "DAC (V)",
+      "wave": "s..sssssssss..",
+      "analogue": [0, 0.5, 0.75, 0.625, 0.6875, 0.65625, 0.640625, 0.6328125, 0.62890625, 0.625],
+      "vscale": 2,
+      "order": 0,
+      "stroke": "#2457b2"
+    },
+    { "name": "BUSY", "wave": "0..1.......0.." },
+    { "name": "TRIAL[7:0]", "wave": "x..========x..", "data": ["0x80", "0xC0", "0xA0", "0xB0", "0xA8", "0xA4", "0xA2", "0xA1"] },
+    { "name": "KEEP", "wave": "x..1010....x.." },
+    { "name": "EOC", "wave": "0..........10." },
+    { "name": "DATA[7:0]", "wave": "x..........=..", "data": ["0xA0"] }
+  ],
+  "config": { "hscale": 3 },
+  "head": { "text": "Ideal 8-bit SAR: acquire 0.626 V, compare eight bits, return 0xA0" },
+  "foot": { "text": "Vref = 1 V. HELD is dashed orange; DAC is blue. One ideal comparison per step; illustrative internal signals." },
+  "x-waves-gui": { "analogueContext": { "vssa": 0, "vdda": 1 } }
+}

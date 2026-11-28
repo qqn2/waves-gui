@@ -1,53 +1,53 @@
 {
   "head": {
-    "text": "AXI4 single write \u2014 three channel handshakes",
+    "text": "AXI4 four-beat write \u2014 data before address and byte strobes",
     "tick": 0
   },
   "config": {
-    "hscale": 2
+    "hscale": 4
   },
   "signal": [
     [
       "Write address (AW)",
       {
         "name": "ACLK",
-        "wave": "P............."
+        "wave": "P............"
       },
       {
         "name": "AWADDR",
-        "wave": "x.=.x.........",
+        "wave": "x..=.x.......",
         "data": [
-          "0x40001000"
+          "0x1000"
         ]
       },
       {
         "name": "AWLEN",
-        "wave": "x.=.x.........",
+        "wave": "x..=.x.......",
         "data": [
-          "0"
+          "3"
         ]
       },
       {
         "name": "AWSIZE",
-        "wave": "x.=.x.........",
+        "wave": "x..=.x.......",
         "data": [
-          "2 (4 bytes)"
+          "2"
         ]
       },
       {
         "name": "AWBURST",
-        "wave": "x.=.x.........",
+        "wave": "x..=.x.......",
         "data": [
           "INCR"
         ]
       },
       {
         "name": "AWVALID",
-        "wave": "0.1.0........."
+        "wave": "0..1.0......."
       },
       {
         "name": "AWREADY",
-        "wave": "0..10........."
+        "wave": "0...10......."
       }
     ],
     {},
@@ -55,29 +55,34 @@
       "Write data (W)",
       {
         "name": "WDATA",
-        "wave": "x....=..x.....",
+        "wave": "x.==.==.x....",
         "data": [
-          "0xCAFEBABE"
+          "0x1111",
+          "0x2222",
+          "0xBEEF",
+          "0x4444"
         ]
       },
       {
         "name": "WSTRB",
-        "wave": "x....=..x.....",
+        "wave": "x.=..==.x....",
         "data": [
+          "0xF",
+          "0x3",
           "0xF"
         ]
       },
       {
         "name": "WLAST",
-        "wave": "0....1..0....."
+        "wave": "0.....1.0...."
       },
       {
         "name": "WVALID",
-        "wave": "0....1..0....."
+        "wave": "0.1.....0...."
       },
       {
         "name": "WREADY",
-        "wave": "0......10....."
+        "wave": "0.101.010...."
       }
     ],
     {},
@@ -85,22 +90,22 @@
       "Write response (B)",
       {
         "name": "BRESP",
-        "wave": "x........=.x..",
+        "wave": "x........=.x.",
         "data": [
           "OKAY"
         ]
       },
       {
         "name": "BVALID",
-        "wave": "0........1.0.."
+        "wave": "0........1.0."
       },
       {
         "name": "BREADY",
-        "wave": "0.........10.."
+        "wave": "0.........10."
       }
     ]
   ],
   "foot": {
-    "text": "Each VALID/READY pair accepts once. Hold payload while stalled; response follows accepted address and data. Simplified teaching trace."
+    "text": "W beats accepted at the right edges of cycles 2, 4, 5, 7; AW at 4. Beat 2 enables only two byte lanes. One B response completes at 10."
   }
 }

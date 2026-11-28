@@ -1,0 +1,127 @@
+# Adapted programming-controller sequence with generic names and data.
+# Timeline positions are schematic, not equal physical-time intervals.
+Host request:
+  REQ_VALID:
+    wave: l...h.l..............................
+  REQ_READY:
+    wave: l....hl..............................
+    node: '.....#............................... accepted'
+  REQ_ADDR:
+    wave: x...=.x..............................
+    data:
+    - '0x48'
+  REQ_DATA:
+    wave: x...=.x..............................
+    data:
+    - '0x0003'
+Controller status:
+  BUSY:
+    wave: l.....h...........................l..
+    node: '......#...........................#.. busy_start available'
+  DONE:
+    wave: l................................hl..
+    node: '.................................#... complete'
+Memory interface:
+  CS_n:
+    wave: 1.......0.......................1....
+    node: '........#.......................#.... selected deselected'
+  VPROG:
+    wave: cc.................................c.
+    analogue:
+    - 0.5
+    - 1
+    - 0.5
+    vscale: 2
+    stroke: '#176b4b'
+    node: ..#...#............................#. rail_ready supply_setup_done rail_standby
+  PGM_EN:
+    wave: 0.....1.........................0....
+    node: '......#...#.....................#..#. program_enable enable_setup_done program_disable recovery_done'
+  ROW:
+    wave: x.......=.........................x..
+    data:
+    - '0x12'
+  BIT:
+    wave: x.......=................=........x..
+    data:
+    - '0'
+    - '1'
+    node: '........#................#........... bit0 bit1'
+  PROG_CLK:
+    wave: 0.........H..........0.....H...0.....
+    node: '..........#..........#.....#...#..... pulse0 pulse0_end pulse1 pulse1_end'
+annotations:
+- shape: '||'
+  x: 2.5
+  from: 0%
+  to: 100%
+- shape: '||'
+  x: 26.5
+  from: 0%
+  to: 100%
+- shape: '||'
+  x: 31.5
+  from: 0%
+  to: 100%
+- shape: '|'
+  x: 6
+  from: 36%
+  to: 100%
+  stroke-dasharray:
+  - 2
+  - 4
+  stroke: '#7c8797'
+- shape: <->
+  from: rail_ready(-20,18)
+  to: supply_setup_done(-20,18)
+  text: Supply setup
+  font-size: 11px
+  dy: -8
+  stroke: '#176b4b'
+  fill: '#176b4b'
+  text_background: true
+- shape: <->
+  from: program_enable(-20,-24)
+  to: enable_setup_done(-20,-24)
+  text: Enable setup
+  font-size: 11px
+  dy: -8
+  text_background: true
+- shape: <->
+  from: pulse0(-20,0)
+  to: pulse0_end(-20,0)
+  text: Program pulse
+  font-size: 11px
+  dy: 0
+  text_background: true
+- shape: <->
+  from: pulse1(-20,0)
+  to: pulse1_end(-20,0)
+  text: Repeat pulse
+  font-size: 11px
+  dy: 0
+  text_background: true
+- shape: <->
+  from: program_disable(-20,-24)
+  to: recovery_done(-20,-24)
+  text: Recovery
+  font-size: 11px
+  dy: -8
+  text_background: true
+- shape: ->
+  from: accepted(-20,0)
+  to: busy_start(-20,0)
+  text: accepted, not finished
+  font-size: 11px
+  dx: 90
+  text_background: true
+config:
+  hscale: 2
+head:
+  text: 'A programming request: accept, prepare, pulse, repeat, recover'
+foot:
+  text: 'Not to scale: // marks omitted time. Pulse widths are schematic. REQ_READY accepts the request; DONE announces completion.'
+x-waves-gui:
+  analogueContext:
+    vssa: 0
+    vdda: 1

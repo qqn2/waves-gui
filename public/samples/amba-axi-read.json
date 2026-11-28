@@ -1,53 +1,53 @@
 {
   "head": {
-    "text": "AXI4 single read \u2014 address and data handshakes",
+    "text": "AXI4 four-beat read \u2014 backpressure, a bubble, and RLAST",
     "tick": 0
   },
   "config": {
-    "hscale": 2
+    "hscale": 4
   },
   "signal": [
     [
       "Read address (AR)",
       {
         "name": "ACLK",
-        "wave": "P..........."
+        "wave": "P............."
       },
       {
         "name": "ARADDR",
-        "wave": "x.=.x.......",
+        "wave": "x.=.x.........",
         "data": [
-          "0x07000100"
+          "0x1000"
         ]
       },
       {
         "name": "ARLEN",
-        "wave": "x.=.x.......",
+        "wave": "x.=.x.........",
         "data": [
-          "0"
+          "3"
         ]
       },
       {
         "name": "ARSIZE",
-        "wave": "x.=.x.......",
+        "wave": "x.=.x.........",
         "data": [
-          "2 (4 bytes)"
+          "2"
         ]
       },
       {
         "name": "ARBURST",
-        "wave": "x.=.x.......",
+        "wave": "x.=.x.........",
         "data": [
           "INCR"
         ]
       },
       {
         "name": "ARVALID",
-        "wave": "0.1.0......."
+        "wave": "0.1.0........."
       },
       {
         "name": "ARREADY",
-        "wave": "0..10......."
+        "wave": "0..10........."
       }
     ],
     {},
@@ -55,33 +55,37 @@
       "Read data and response (R)",
       {
         "name": "RDATA",
-        "wave": "x.....=..x..",
+        "wave": "x....==..x==.x",
         "data": [
-          "0x5A5A5A5A"
+          "0x11",
+          "0x22",
+          "0x33",
+          "0x44"
         ]
       },
       {
         "name": "RRESP",
-        "wave": "x.....=..x..",
+        "wave": "x....=...x=..x",
         "data": [
+          "OKAY",
           "OKAY"
         ]
       },
       {
         "name": "RLAST",
-        "wave": "0.....1..0.."
+        "wave": "0..........1.0"
       },
       {
         "name": "RVALID",
-        "wave": "0.....1..0.."
+        "wave": "0....1...01..0"
       },
       {
         "name": "RREADY",
-        "wave": "0.......10.."
+        "wave": "0...1.0.1..01."
       }
     ]
   ],
   "foot": {
-    "text": "ARLEN=0 requests one beat. RDATA, RRESP, and RLAST stay stable until RREADY accepts it. Simplified teaching trace."
+    "text": "ARLEN=3, ARSIZE=2: four 32-bit words at 0x1000, 0x1004, 0x1008, 0x100C. Accepted at the right edges of cycles 5, 8, 10, 12."
   }
 }

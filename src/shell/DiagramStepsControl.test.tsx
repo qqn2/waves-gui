@@ -12,7 +12,7 @@ import { DiagramStepsControl } from './DiagramStepsControl';
 describe('DiagramStepsControl', () => {
   it('the + button appends a dot to clock waves, not an explicit n', async () => {
     const rootJson = JSON.parse(
-      readFileSync(join(process.cwd(), 'public/samples/handshake.json'), 'utf8'),
+      readFileSync(join(process.cwd(), 'tests/fixtures/wavedrom/handshake.json'), 'utf8'),
     ) as WdRoot;
     useStore.getState().loadDiagram(fromWavedromJSON(rootJson));
     expect((toWavedromJSON(useStore.getState().diagram).signal[0] as { wave: string }).wave).toBe(

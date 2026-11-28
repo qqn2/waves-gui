@@ -2,11 +2,12 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, it, expect, vi } from 'vitest';
-import { parseCodeToDiagram } from '../codePanel/codeSync';
+import { diagramToCodeString } from '../codePanel/codeSync';
 import { createDefaultDiagram } from '../shared/defaultDiagram';
 import { useStore } from '../shared/store';
 import { forgetCurrentFileHandle, openDiagramFile, saveCurrentDiagramFile } from './FileOperations';
 import { SAMPLE_DIAGRAMS, SAMPLE_LIBRARY, collectSampleLeaves, loadSampleDiagram } from './samples';
+import { parseSampleSource } from './sampleSource';
 
 const samplesDir = join(process.cwd(), 'public', 'samples');
 
@@ -64,7 +65,7 @@ describe('opening a sample copy', () => {
     vi.mocked(window.confirm).mockReturnValue(false);
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(source)));
 
-    expect(await loadSampleDiagram('general/handshake')).toBe(false);
+    expect(await loadSampleDiagram('general/ready-valid')).toBe(false);
 
     expect(window.confirm).toHaveBeenCalledOnce();
     expect(useStore.getState()).toBe(before);
@@ -75,7 +76,7 @@ describe('opening a sample copy', () => {
     const before = useStore.getState();
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('{ invalid')));
 
-    await expect(loadSampleDiagram('general/handshake')).rejects.toThrow();
+    await expect(loadSampleDiagram('general/ready-valid')).rejects.toThrow();
 
     expect(window.confirm).not.toHaveBeenCalled();
     expect(useStore.getState()).toBe(before);
@@ -86,7 +87,7 @@ describe('opening a sample copy', () => {
     async (change) => {
       const pending = pendingResponse();
       vi.stubGlobal('fetch', vi.fn().mockReturnValue(pending.promise));
-      const loading = loadSampleDiagram('general/handshake');
+      const loading = loadSampleDiagram('general/ready-valid');
       if (change === 'diagram edit') useStore.getState().addSignal('bit');
       if (change === 'source edit') useStore.setState((state) => {
         state.view.sourceDraft = '{ newer draft';
@@ -107,8 +108,8 @@ describe('opening a sample copy', () => {
     const first = pendingResponse();
     const second = pendingResponse();
     vi.stubGlobal('fetch', vi.fn().mockReturnValueOnce(first.promise).mockReturnValueOnce(second.promise));
-    const older = loadSampleDiagram('general/handshake');
-    const newer = loadSampleDiagram('general/data-bus');
+    const older = loadSampleDiagram('general/ready-valid');
+    const newer = loadSampleDiagram('general/synchronous-fifo');
     second.resolve(new Response(source));
     expect(await newer).toBe(true);
     const afterNewer = useStore.getState();
@@ -116,7 +117,7 @@ describe('opening a sample copy', () => {
 
     expect(await older).toBe(false);
     expect(useStore.getState()).toBe(afterNewer);
-    expect(useStore.getState().view.fileName).toBe('data-bus.json');
+    expect(useStore.getState().view.fileName).toBe('synchronous-fifo.json');
   });
 
   it('cancels after fetching even if the fetch implementation ignores the signal', async () => {
@@ -124,7 +125,7 @@ describe('opening a sample copy', () => {
     vi.stubGlobal('fetch', vi.fn().mockReturnValue(pending.promise));
     const controller = new AbortController();
     const before = useStore.getState();
-    const loading = loadSampleDiagram('general/handshake', controller.signal);
+    const loading = loadSampleDiagram('general/ready-valid', controller.signal);
     controller.abort();
     pending.resolve(new Response(source));
 
@@ -138,7 +139,7 @@ describe('opening a sample copy', () => {
     const body = new Promise<string>((resolve) => { finishBody = resolve; });
     const readBody = vi.fn().mockReturnValue(body);
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, text: readBody }));
-    const loading = loadSampleDiagram('general/handshake');
+    const loading = loadSampleDiagram('general/ready-valid');
     await vi.waitFor(() => expect(readBody).toHaveBeenCalledOnce());
     useStore.setState((state) => {
       state.view.sourceDraft = '{ newer body-time draft';
@@ -167,11 +168,11 @@ describe('opening a sample copy', () => {
     });
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response(source)));
 
-    expect(await loadSampleDiagram('general/handshake')).toBe(true);
+    expect(await loadSampleDiagram('general/ready-valid')).toBe(true);
 
     expect(window.confirm).toHaveBeenCalledOnce();
     expect(useStore.getState().view).toMatchObject({
-      fileName: 'handshake.json', isDirty: false, sourceDraftDirty: false, sourceDraft: null,
+      fileName: 'ready-valid-pipeline.json', isDirty: false, sourceDraftDirty: false, sourceDraft: null,
     });
     const picker = vi.fn().mockRejectedValue(new DOMException('Cancelled', 'AbortError'));
     (window as PickerWindow).showSaveFilePicker = picker;
@@ -180,6 +181,36 @@ describe('opening a sample copy', () => {
     expect(picker).toHaveBeenCalledOnce();
     expect(previousWrite).not.toHaveBeenCalled();
   });
+
+  it('opens an authored YAML copy and retains YAML through editing and serialization', async () => {
+    const yaml = 'ready:\n  wave: "01.."\nannotations:\n  - shape: "|"\n    x: 1\n';
+    const sample = {
+      kind: 'sample' as const, id: 'undulate/yaml-loading-test', title: 'YAML loading test',
+      description: 'Temporary loader fixture', file: 'undulate-loading-test.yaml',
+    };
+    SAMPLE_LIBRARY.push(sample);
+    try {
+      const fetchMock = vi.fn().mockResolvedValue(new Response(yaml));
+      vi.stubGlobal('fetch', fetchMock);
+      expect(await loadSampleDiagram(sample.id)).toBe(true);
+      expect(fetchMock).toHaveBeenCalledWith(expect.stringContaining(sample.file), { signal: undefined });
+      const loaded = useStore.getState().diagram;
+      expect(loaded.compatibility?.sourceFormat).toBe('undulate-yaml');
+      expect(loaded.annotations).toHaveLength(1);
+      expect(useStore.getState().view).toMatchObject({ fileName: sample.file, isDirty: false });
+
+      useStore.getState().renameSignal(loaded.signals[0]!.id, 'ack');
+      const saved = diagramToCodeString(useStore.getState().diagram);
+      expect(saved).toContain('ack:');
+      const reparsed = parseSampleSource(saved, sample.file);
+      if (reparsed.ok === false) throw new Error(reparsed.error);
+      expect(reparsed.diagram.signals[0]?.name).toBe('ack');
+      expect(reparsed.diagram.compatibility?.sourceFormat).toBe('undulate-yaml');
+      expect(reparsed.diagram.annotations).toHaveLength(1);
+    } finally {
+      SAMPLE_LIBRARY.splice(SAMPLE_LIBRARY.indexOf(sample), 1);
+    }
+  });
 });
 
 describe('bundled sample diagrams', () => {
@@ -187,7 +218,7 @@ describe('bundled sample diagrams', () => {
     '%s validates and imports',
     (_id, file) => {
       const raw = readFileSync(join(samplesDir, file), 'utf8');
-      const parsed = parseCodeToDiagram(raw);
+      const parsed = parseSampleSource(raw, file);
       expect(parsed.ok).toBe(true);
       if (parsed.ok === false) throw new Error(parsed.error);
       const diagram = parsed.diagram;
@@ -196,13 +227,11 @@ describe('bundled sample diagrams', () => {
     },
   );
 
-  it('includes task-oriented coverage for the major Undulate workflows', () => {
+  it('includes two worked serial and analogue lessons', () => {
     const ids = collectSampleLeaves().map((sample) => sample.id);
     expect(ids).toEqual(expect.arrayContaining([
-      'undulate/fine-timing',
-      'undulate/analogue',
-      'undulate/annotations',
-      'undulate/states-and-style',
+      'undulate/spi-mode0',
+      'undulate/adc-conversion',
     ]));
   });
 });

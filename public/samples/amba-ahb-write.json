@@ -1,6 +1,6 @@
 {
   "head": {
-    "text": "AHB single write \u2014 address then data",
+    "text": "AHB pipelined writes \u2014 one wait holds two phases",
     "tick": 0
   },
   "config": {
@@ -15,11 +15,11 @@
       },
       {
         "name": "HSEL",
-        "wave": "0.10...."
+        "wave": "0.1..0.."
       },
       {
         "name": "HTRANS",
-        "wave": "2.32....",
+        "wave": "=.=..=..",
         "data": [
           "IDLE",
           "NONSEQ",
@@ -28,25 +28,26 @@
       },
       {
         "name": "HADDR",
-        "wave": "x.=x....",
+        "wave": "x.==.x..",
         "data": [
-          "0xA000"
+          "0x1000",
+          "0x1004"
         ]
       },
       {
         "name": "HWRITE",
-        "wave": "0.10...."
+        "wave": "0.1..0.."
       },
       {
         "name": "HSIZE",
-        "wave": "x.=x....",
+        "wave": "x.=..x..",
         "data": [
           "32-bit"
         ]
       },
       {
         "name": "HBURST",
-        "wave": "x.=x....",
+        "wave": "x.=..x..",
         "data": [
           "SINGLE"
         ]
@@ -57,14 +58,15 @@
       "Data phase",
       {
         "name": "HWDATA",
-        "wave": "x..=x...",
+        "wave": "x..=.=x.",
         "data": [
-          "0x1234"
+          "0x1111",
+          "0x2222"
         ]
       },
       {
         "name": "HREADY",
-        "wave": "1......."
+        "wave": "1..01..."
       },
       {
         "name": "HRESP",
@@ -73,6 +75,6 @@
     ]
   ],
   "foot": {
-    "text": "HWDATA follows its address by one cycle; HREADY=1 completes without a wait. Simplified teaching trace."
+    "text": "Two SINGLE writes. Wait in cycle 3 holds data for 0x1000 and address 0x1004; both advance at the end of cycle 4."
   }
 }

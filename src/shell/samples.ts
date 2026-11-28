@@ -1,5 +1,5 @@
 import { useStore } from '../shared/store';
-import { parseCodeToDiagram } from '../codePanel/codeSync';
+import { parseSampleSource } from './sampleSource';
 import { currentFileSession, forgetCurrentFileHandle } from './FileOperations';
 
 export interface SampleLeaf {
@@ -30,42 +30,21 @@ export type SampleDiagram = SampleLeaf;
 export const SAMPLE_LIBRARY: SampleTreeNode[] = [
   {
     kind: 'folder',
-    label: 'General',
+    label: 'Fundamentals',
     children: [
       {
         kind: 'sample',
-        id: 'general/clock-reset',
-        title: 'Clock and reset',
-        description: 'Clock (P, arrow), active-low reset, enable',
-        file: 'clock-reset.json',
+        id: 'general/ready-valid',
+        title: 'Ready/valid: a packet under pressure',
+        description: 'Follow a four-beat packet through a source bubble, receiver stalls, and a held final marker',
+        file: 'ready-valid-pipeline.json',
       },
       {
         kind: 'sample',
-        id: 'general/handshake',
-        title: 'Handshake',
-        description: 'req / gnt / valid / ready',
-        file: 'handshake.json',
-      },
-      {
-        kind: 'sample',
-        id: 'general/data-bus',
-        title: 'Address / data bus',
-        description: 'Vector addr and data with write enable',
-        file: 'data-bus.json',
-      },
-      {
-        kind: 'sample',
-        id: 'general/groups',
-        title: 'Grouped signals',
-        description: 'Nested WaveDrom groups and spacer row',
-        file: 'groups.json',
-      },
-      {
-        kind: 'sample',
-        id: 'general/undefined-states',
-        title: 'X / Z / U / D',
-        description: 'Undefined, high-Z, and meta states',
-        file: 'undefined-states.json',
+        id: 'general/synchronous-fifo',
+        title: 'FIFO: fill, stall, and drain',
+        description: 'Track a two-entry FIFO through full backpressure and simultaneous enqueue/dequeue',
+        file: 'synchronous-fifo.json',
       },
     ],
   },
@@ -128,15 +107,15 @@ export const SAMPLE_LIBRARY: SampleTreeNode[] = [
           {
             kind: 'sample',
             id: 'amba/ahb/write',
-            title: 'Single write',
-            description: 'A NONSEQ address followed by its write data one cycle later',
+            title: 'Pipelined writes with a wait',
+            description: 'Two writes: a stalled data phase holds the next address, then both advance together',
             file: 'amba-ahb-write.json',
           },
           {
             kind: 'sample',
             id: 'amba/ahb/transfer-types',
             title: 'Read burst: BUSY and wait states',
-            description: 'Four INCR read beats showing BUSY versus an HREADY wait',
+            description: 'Four returned words distinguish a manager’s BUSY slot from a subordinate’s wait',
             file: 'amba-ahb-transfer-types.json',
           },
         ],
@@ -148,15 +127,15 @@ export const SAMPLE_LIBRARY: SampleTreeNode[] = [
           {
             kind: 'sample',
             id: 'amba/axi/read',
-            title: 'Single read with backpressure',
-            description: 'ARLEN=0, then stable RDATA and RLAST while RREADY waits',
+            title: 'Four-beat read with backpressure',
+            description: 'An INCR burst with receiver stalls, a source bubble, and a held final RLAST beat',
             file: 'amba-axi-read.json',
           },
           {
             kind: 'sample',
             id: 'amba/axi/write',
-            title: 'Single write with backpressure',
-            description: 'Independent AW, W, and B handshakes with stable stalled payloads',
+            title: 'Write burst: data before address',
+            description: 'Four data beats, independent AW/W handshakes, byte strobes, and one final response',
             file: 'amba-axi-write.json',
           },
         ],
@@ -165,35 +144,35 @@ export const SAMPLE_LIBRARY: SampleTreeNode[] = [
   },
   {
     kind: 'folder',
-    label: 'Undulate tasks',
+    label: 'Undulate',
     children: [
       {
         kind: 'sample',
-        id: 'undulate/fine-timing',
-        title: 'Fine digital timing',
-        description: 'Sub-steps, per-cell periods, duty cycles, phase, and slew',
-        file: 'undulate-fine-timing.json',
+        id: 'undulate/conversion-average',
+        title: 'Acquisition controller: settle, sample, average',
+        description: 'Follow request and acknowledgement, settling delay, four conversions, and one averaged result',
+        file: 'undulate-conversion-average.yaml',
       },
       {
         kind: 'sample',
-        id: 'undulate/analogue',
-        title: 'Paint and overlay analogue',
-        description: 'Step, capacitive, sampled curves, expressions, and overlay groups',
-        file: 'undulate-analogue.json',
+        id: 'undulate/program-sequence',
+        title: 'Memory programming: request to completion',
+        description: 'Supply preparation, an early request acknowledgement, repeated programming pulses, recovery, and a later completion interrupt',
+        file: 'undulate-program-sequence.yaml',
       },
       {
         kind: 'sample',
-        id: 'undulate/annotations',
-        title: 'Place annotations',
-        description: 'Text, bounded lines, compression, and structured arrows',
-        file: 'undulate-annotations.json',
+        id: 'undulate/spi-mode0',
+        title: 'SPI Mode 0: exchange a byte',
+        description: 'Decode MOSI and MISO bit by bit; distinguish falling-edge launch from rising-edge sampling',
+        file: 'undulate-spi-mode0.json',
       },
       {
         kind: 'sample',
-        id: 'undulate/states-and-style',
-        title: 'Extended states and style',
-        description: 'Impulse, metastability, expanded nodes, marked edges, and safe styles',
-        file: 'undulate-states-style.json',
+        id: 'undulate/adc-conversion',
+        title: 'SAR ADC: from voltage to bits',
+        description: 'Follow an analogue sample through eight DAC trials, comparator decisions, and a digital result',
+        file: 'undulate-adc-conversion.json',
       },
     ],
   },
@@ -262,7 +241,7 @@ export async function loadSampleDiagram(sampleId: string, signal?: AbortSignal):
     if (!res.ok) throw new Error(`Could not load sample (${res.status})`);
     const source = await res.text();
     if (!isCurrent()) return false;
-    const parsed = parseCodeToDiagram(source, { preferUndulate: sample.id.startsWith('undulate/') });
+    const parsed = parseSampleSource(source, sample.file, sample.id.startsWith('undulate/'));
     if (parsed.ok === false) throw new Error(parsed.error);
     // Fetching or parsing must never discard the current source draft. Ask only
     // after the replacement is ready, and check again before committing it.

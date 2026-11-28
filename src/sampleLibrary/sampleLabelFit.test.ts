@@ -2,13 +2,13 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import sharp from 'sharp';
 import { describe, expect, it } from 'vitest';
-import { parseCodeToDiagram } from '../codePanel/codeSync';
+import { parseSampleSource } from '../shell/sampleSource';
 import { stepLogicalX, stepLogicalXEnd } from '../renderer/laneTiming';
 import { BUS_DIAGONAL, MAX_HSCALE, MIN_HSCALE, ROW_HEIGHT } from '../shared/constants';
 import type { Signal, SignalOrGroup } from '../shared/types';
 
 const sampleDirectory = join(process.cwd(), 'public/samples');
-const sampleFiles = readdirSync(sampleDirectory).filter((file) => file.endsWith('.json'));
+const sampleFiles = readdirSync(sampleDirectory).filter((file) => /\.(?:json|ya?ml|toml)$/i.test(file));
 
 function vectorSignals(items: SignalOrGroup[]): Signal[] {
   return items.flatMap((item) => item.type === 'group'
@@ -36,7 +36,7 @@ function textWidth(text: string, font: string): Promise<number> {
 describe('bundled sample label readability', () => {
   it.each(sampleFiles)('%s fits bus labels at its authored scale without compression', async (file) => {
     const source = readFileSync(join(sampleDirectory, file), 'utf8');
-    const parsed = parseCodeToDiagram(source, { preferUndulate: file.startsWith('undulate-') });
+    const parsed = parseSampleSource(source, file);
     if (parsed.ok === false) throw new Error(`${file}: ${parsed.error}`);
     const { diagram } = parsed;
     const hscale = diagram.config.hscale;

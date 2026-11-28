@@ -50,7 +50,7 @@ describe('bitStepResize via diagram step controls', () => {
 
   it('+ steps on handshake clk appends dot not n (P....... to P........)', () => {
     const raw = JSON.parse(
-      readFileSync(join(process.cwd(), 'public/samples/handshake.json'), 'utf8'),
+      readFileSync(join(process.cwd(), 'tests/fixtures/wavedrom/handshake.json'), 'utf8'),
     ) as WdRoot;
     useStore.getState().loadDiagram(fromWavedromJSON(raw));
     const before = (toWavedromJSON(useStore.getState().diagram).signal[0] as { wave: string })

@@ -1,11 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { parseCodeToDiagram } from '../codePanel/codeSync';
+import { parseSampleSource } from '../shell/sampleSource';
 import { defaultView } from '../shared/store/helpers';
 import type { DiagramState, Signal, SignalOrGroup } from '../shared/types';
 import { collectSampleLeaves } from '../shell/samples';
 import { fromWavedromJSON } from '../wavedromBridge';
+import { fromUndulateJSON } from '../undulateBridge';
+import { layoutArrowAnnotations } from '../renderer/annotationLayout';
+import { buildRowLayout } from '../renderer/rowLayout';
 import { SAMPLE_LEARNING_NOTES } from './learningNotes';
 import { lessonHighlight, lessonPreviewDiagram, stageCycleLabel } from './lessonPreview';
 import type { LessonStage } from './learningTypes';
@@ -14,7 +17,7 @@ function readLesson(id: string): DiagramState {
   const sample = collectSampleLeaves().find((entry) => entry.id === id);
   if (!sample) throw new Error(`Missing lesson asset: ${id}`);
   const source = readFileSync(join(process.cwd(), 'public/samples', sample.file), 'utf8');
-  const parsed = parseCodeToDiagram(source);
+  const parsed = parseSampleSource(source, sample.file);
   if (parsed.ok === false) throw new Error(parsed.error);
   return parsed.diagram;
 }
@@ -30,11 +33,15 @@ function freezeTree(value: unknown): void {
   Object.freeze(value);
 }
 
+function writeResponseStage(): LessonStage {
+  return SAMPLE_LEARNING_NOTES['amba/axi/write'].stages.find((stage) => stage.signals.includes('BRESP'))!;
+}
+
 describe('lesson preview projection', () => {
   it.each([true, false])('preserves source timing and hscale without mutation (focus=%s)', (focus) => {
     const source = readLesson('amba/axi/write');
     const before = structuredClone(source);
-    const stage = SAMPLE_LEARNING_NOTES['amba/axi/write'].stages[4];
+    const stage = writeResponseStage();
     freezeTree(source);
 
     const preview = lessonPreviewDiagram(source, stage, focus);
@@ -57,7 +64,7 @@ describe('lesson preview projection', () => {
   it('keeps the clock and selected signals inside their nested channel groups', () => {
     const source = readLesson('amba/axi/write');
     source.signals = [{ id: 'channels', type: 'group', name: 'AXI channels', children: source.signals }];
-    const stage = SAMPLE_LEARNING_NOTES['amba/axi/write'].stages[4];
+    const stage = writeResponseStage();
     expect(stage.signals).not.toContain('ACLK');
 
     const preview = lessonPreviewDiagram(source, stage, true);
@@ -76,13 +83,13 @@ describe('lesson preview projection', () => {
 
   it('restores the complete original signal tree in All signals mode', () => {
     const source = readLesson('amba/axi/write');
-    const stage = SAMPLE_LEARNING_NOTES['amba/axi/write'].stages[4];
+    const stage = writeResponseStage();
 
     const focused = lessonPreviewDiagram(source, stage, true);
     const full = lessonPreviewDiagram(source, stage, false);
 
     expect(lanes(focused.signals)).toHaveLength(4);
-    expect(lanes(full.signals)).toHaveLength(15);
+    expect(lanes(full.signals).length).toBeGreaterThan(lanes(focused.signals).length);
     expect(full.signals).toEqual(source.signals);
     expect(full.signals.some((signal) => signal.type === 'spacer')).toBe(true);
     expect(full.signals.some((signal) => signal.type === 'group' && signal.name === 'Write data (W)')).toBe(true);
@@ -115,14 +122,53 @@ describe('lesson preview projection', () => {
     const stage: LessonStage = { title: 'Access', start: 3, end: 4, description: '', signals: [] };
     expect(stageCycleLabel(stage)).toBe('Cycle 3');
     expect(stageCycleLabel({ ...stage, end: 6 })).toBe('Cycles 3–5');
+    expect(stageCycleLabel(stage, 'half-cycle')).toBe('Half-cycle 3');
+    expect(stageCycleLabel({ ...stage, end: 6 }, 'half-cycle')).toBe('Half-cycles 3–5');
+    expect(stageCycleLabel({ ...stage, end: 6 }, 'step')).toBe('Steps 3–5');
+    expect(stageCycleLabel({ ...stage, end: 6 }, 'position')).toBe('Positions 3–5');
+    expect(stageCycleLabel({ ...stage, start: 1.5, end: 2.5 }, 'step')).toBe('Step interval 1.5–2.5');
+  });
+
+  it('preserves full sequence annotations without attaching fixed diagram notes to filtered lanes', () => {
+    const source = fromUndulateJSON({
+      signal: [{ name: 'unused', wave: '01' }, { name: 'target', wave: '01', node: '.a' }],
+      annotations: [
+        { text: 'Full layout note', x: 1, y: 1.5 },
+        { shape: '<->', from: 'a', to: 'a(20,0)', text: 'Anchored interval' },
+        { shape: '|', x: 1 },
+        { shape: '||', x: 0.5, from: '0%', to: '100%' },
+        { shape: '|', x: 1.5, from: 1, to: 2 },
+      ],
+    });
+    const stage: LessonStage = { title: 'Target', start: 1, end: 2, description: '', signals: ['target'] };
+    const before = structuredClone(source);
+    freezeTree(source);
+    const full = lessonPreviewDiagram(source, stage, false);
+    expect(full.annotations).toEqual(source.annotations);
+    const focused = lessonPreviewDiagram(source, stage, true);
+    expect(focused.annotations).toHaveLength(3);
+    expect(focused.annotations?.some((annotation) => annotation.type === 'global-compression')).toBe(true);
+    const arrows = layoutArrowAnnotations(focused, buildRowLayout(focused.signals));
+    expect(arrows).toHaveLength(1);
+    expect(arrows[0].from.y).toBe(20);
+    expect(source).toEqual(before);
+  });
+
+  it('highlights global intervals independently of a lane’s fractional period', () => {
+    const source = fromUndulateJSON({ signal: [{ name: 'fast', wave: '01010101', period: 0.5 }], config: { hscale: 2 } });
+    const stage: LessonStage = { title: 'Fine timing', start: 1.5, end: 2.5, description: '', signals: ['fast'] };
+    const highlight = lessonHighlight(source, { ...defaultView(), labelWidth: 140 }, stage);
+    expect(highlight.x).toBe(260);
+    expect(highlight.width).toBe(80);
+    expect(source.config.totalSteps).toBe(4);
   });
 });
 
 describe('guided lesson source consistency', () => {
-  it('covers the ten curated AMBA samples', () => {
-    const ambaIds = collectSampleLeaves().filter((entry) => entry.id.startsWith('amba/')).map((entry) => entry.id);
-    expect(Object.keys(SAMPLE_LEARNING_NOTES)).toHaveLength(10);
-    expect(Object.keys(SAMPLE_LEARNING_NOTES).sort()).toEqual(ambaIds.sort());
+  it('gives every curated sample a complete walkthrough', () => {
+    const ids = collectSampleLeaves().map((entry) => entry.id);
+    expect(Object.keys(SAMPLE_LEARNING_NOTES)).toHaveLength(16);
+    expect(Object.keys(SAMPLE_LEARNING_NOTES).sort()).toEqual(ids.sort());
   });
 
   it.each(Object.entries(SAMPLE_LEARNING_NOTES))('%s uses valid ordered stages and source signal names', (id, lesson) => {
@@ -135,8 +181,8 @@ describe('guided lesson source consistency', () => {
     expect(lesson.stages.length).toBeGreaterThan(0);
     let end = 0;
     for (const stage of lesson.stages) {
-      expect(Number.isInteger(stage.start)).toBe(true);
-      expect(Number.isInteger(stage.end)).toBe(true);
+      expect(Number.isFinite(stage.start)).toBe(true);
+      expect(Number.isFinite(stage.end)).toBe(true);
       expect(stage.start).toBeGreaterThanOrEqual(end);
       expect(stage.end).toBeGreaterThan(stage.start);
       expect(stage.end).toBeLessThanOrEqual(source.config.totalSteps);
@@ -145,10 +191,6 @@ describe('guided lesson source consistency', () => {
       for (const name of stage.signals) expect(sourceNames, `${stage.title}: ${name}`).toContain(name);
       end = stage.end;
     }
-    // Cell-index highlights assume these teaching traces share an unshifted, one-cycle grid.
-    for (const lane of sourceLanes) {
-      expect(lane.period ?? 1).toBe(1);
-      expect(lane.phase ?? 0).toBe(0);
-    }
+    // Stage intervals use global columns; individual lanes may have fine timing.
   });
 });

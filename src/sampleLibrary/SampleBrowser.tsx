@@ -33,7 +33,9 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
   const selected = visibleEntries.find((entry) => entry.id === selectedId) ?? visibleEntries[0] ?? null;
   const categoryLabel = SAMPLE_LIBRARY_CATEGORIES.find((item) => item.id === category)?.label ?? 'All samples';
   const lesson = selected ? SAMPLE_LEARNING_NOTES[selected.id] : undefined;
-  const path = lesson ? protocolLessons(lesson.protocol) : [];
+  const learningPathLabel = lesson?.protocol === 'Undulate'
+    ? lesson.level === 'worked' ? 'Undulate workflows' : 'Serial & analog basics' : lesson?.protocol;
+  const path = lesson ? protocolLessons(lesson.protocol, lesson.level) : [];
   const nextLessonId = path[lesson?.order ?? 0]?.[0];
   const nextLesson = SAMPLE_LIBRARY_CATALOG.find(({ id }) => id === nextLessonId);
 
@@ -153,7 +155,11 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
               </button>
             ))}
           </nav>
-          <div className={styles.sidebarNote}><BookOpen size={18} aria-hidden /><p>Start with APB, then explore AHB pipelining and AXI’s independent channels.</p></div>
+          <div className={styles.sidebarNote}><BookOpen size={18} aria-hidden /><p>{category === 'general'
+            ? 'Start with accepted transfers, then follow the same handshake through a FIFO.'
+            : category === 'undulate'
+              ? 'Explore complete controller sequences, with timing constraints and result handling. The shorter basics are here for reference.'
+              : 'Start with APB, then explore AHB pipelining and AXI’s independent channels.'}</p></div>
         </aside>
         <section className={styles.browser} aria-label="Browse samples">
           <div className={styles.browserHeader}>
@@ -185,7 +191,7 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
                 className={styles.sample} onFocus={() => selectEntry(entry.id)} onClick={() => selectEntry(entry.id)}
                 onKeyDown={(event) => navigateResults(event, index)}>
                 <span className={styles.sampleMeta}>{SAMPLE_LEARNING_NOTES[entry.id]
-                  ? `${SAMPLE_LEARNING_NOTES[entry.id].protocol} · Lesson ${SAMPLE_LEARNING_NOTES[entry.id].order}`
+                  ? `${entry.category === 'amba' ? SAMPLE_LEARNING_NOTES[entry.id].protocol : entry.categoryLabel} · ${SAMPLE_LEARNING_NOTES[entry.id].level === 'worked' ? 'Worked sequence' : entry.category === 'undulate' ? 'Basics' : 'Lesson'} ${SAMPLE_LEARNING_NOTES[entry.id].order}`
                   : entry.source}</span>
                 <span className={styles.sampleTitle}>{entry.title}<ChevronRight size={15} aria-hidden /></span>
                 <span className={styles.sampleDescription}>{entry.description}</span>
@@ -202,7 +208,7 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
             <div className={styles.detailContent}>
             <div className={styles.detailHeading}>
               <span className={styles.eyebrow}>{lesson
-                ? `${lesson.protocol} learning path · Lesson ${lesson.order} of ${path.length}`
+                ? `${learningPathLabel} · ${lesson.level === 'worked' ? 'Worked sequence' : 'Lesson'} ${lesson.order} of ${path.length}`
                 : `${selected.categoryLabel} / ${selected.source}`}</span>
               <h3>{selected.title}</h3>
               <p>{lesson?.summary ?? selected.description}</p>
@@ -217,8 +223,8 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
               <div className={styles.exercise}><h4>Try it yourself</h4><p>{lesson.exercise.question}</p>
                 <details><summary>Reveal explanation</summary><p>{lesson.exercise.answer}</p></details>
               </div>
-              <a href={lesson.reference.url} target="_blank" rel="noreferrer">{lesson.reference.label}<ArrowUpRight size={14} aria-hidden /></a>
-              <p className={styles.modelNote}>Simplified teaching trace. Signals outside the lesson are omitted; x marks data that is not relevant to the illustrated transfer.</p>
+              {lesson.reference && <a href={lesson.reference.url} target="_blank" rel="noreferrer">{lesson.reference.label}<ArrowUpRight size={14} aria-hidden /></a>}
+              <p className={styles.modelNote}>{lesson.modelNote ?? 'Simplified teaching trace. Signals outside the lesson are omitted; x marks data that is not relevant to the illustrated transfer.'}</p>
               {nextLesson && <button type="button" className={styles.nextLesson} onClick={() => {
                 setQuery('');
                 selectEntry(nextLesson.id);

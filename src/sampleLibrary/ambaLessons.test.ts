@@ -57,7 +57,6 @@ function checkAXIChannel(trace: Trace, channel: string, payloads: string[]): num
     }
   }
   const accepted = acceptedCycles(trace, `${channel}VALID`, `${channel}READY`);
-  expect(accepted, `${channel} must transfer exactly once`).toHaveLength(1);
   return accepted;
 }
 
@@ -91,47 +90,79 @@ describe('AMBA teaching trace semantics', () => {
     expect(completion).toHaveLength(1);
   });
 
-  it('AHB single write places data in the cycle after its accepted address', () => {
+  it('AHB pipelines two SINGLE writes, retaining the next address during the first data wait', () => {
     const trace = readTrace('amba-ahb-write.json');
-    const addresses = trace.HTRANS.flatMap((kind, cycle) => (
-      kind === 'NONSEQ' && trace.HSEL[cycle] === '1' && trace.HREADY[cycle] === '1' ? [cycle] : []
-    ));
-    expect(addresses).toHaveLength(1);
-    const cycle = addresses[0];
-    expect(trace.HADDR[cycle]).toBe('0xA000');
-    expect(trace.HWRITE[cycle]).toBe('1');
-    expect(trace.HSIZE[cycle]).toBe('32-bit');
-    expect(trace.HBURST[cycle]).toBe('SINGLE');
-    expect(trace.HWDATA[cycle + 1]).toBe('0x1234');
-    expect(trace.HREADY[cycle + 1]).toBe('1');
-    expect(trace.HRESP[cycle + 1]).toBe('0');
-    expect(trace.HTRANS[cycle + 1]).toBe('IDLE');
-  });
-
-  it('AHB burst ignores BUSY and completes four ordered reads across a wait state', () => {
-    const trace = readTrace('amba-ahb-transfer-types.json');
-    const accepted: string[] = [];
-    const completed: string[] = [];
+    const accepted: Array<{ cycle: number; address: string }> = [];
+    const completed: Array<{ cycle: number; address: string; value: string }> = [];
     let pending: string | null = null;
-    let busyCount = 0;
-    let waits = 0;
+    const waits: number[] = [];
     for (let cycle = 0; cycle < trace.HCLK.length; cycle++) {
       if (trace.HREADY[cycle] === '0') {
-        waits++;
+        waits.push(cycle);
         expect(pending).not.toBeNull();
-        for (const name of ['HADDR', 'HTRANS', 'HWRITE', 'HSIZE', 'HBURST']) {
-          expect(trace[name][cycle + 1], `${name} stable during wait`).toBe(trace[name][cycle]);
+        for (const name of ['HSEL', 'HADDR', 'HTRANS', 'HWRITE', 'HSIZE', 'HBURST', 'HWDATA']) {
+          expect(trace[name][cycle + 1], `${name} stable through the waited write`).toBe(trace[name][cycle]);
         }
         continue;
       }
+      // At this cell's right-hand rising edge, finish the OLD data phase first.
+      // Accepting the new address below starts its data phase in the NEXT cell.
       if (pending) {
-        expect(trace.HRDATA[cycle]).toBe(`Data (${pending})`);
+        expect(trace.HRESP[cycle]).toBe('0');
+        completed.push({ cycle, address: pending, value: trace.HWDATA[cycle] });
+        pending = null;
+      }
+      if (trace.HSEL[cycle] === '1' && ['NONSEQ', 'SEQ'].includes(trace.HTRANS[cycle])) {
+        expect(trace.HTRANS[cycle]).toBe('NONSEQ');
+        expect(trace.HWRITE[cycle]).toBe('1');
+        expect(trace.HSIZE[cycle]).toBe('32-bit');
+        expect(trace.HBURST[cycle]).toBe('SINGLE');
+        pending = trace.HADDR[cycle];
+        accepted.push({ cycle, address: pending });
+      }
+    }
+    expect(waits).toEqual([3]);
+    expect(accepted).toEqual([{ cycle: 2, address: '0x1000' }, { cycle: 4, address: '0x1004' }]);
+    expect(completed).toEqual([
+      { cycle: 4, address: '0x1000', value: '0x1111' },
+      { cycle: 5, address: '0x1004', value: '0x2222' },
+    ]);
+    expect(trace.HADDR[3]).toBe('0x1004');
+    expect(trace.HWDATA[3]).toBe('0x1111');
+    expect(trace.HTRANS[5]).toBe('IDLE');
+    expect(trace.HWRITE[5]).toBe('0');
+    expect(pending).toBeNull();
+  });
+
+  it('AHB burst ignores BUSY and pairs four returned values with the preceding accepted addresses', () => {
+    const trace = readTrace('amba-ahb-transfer-types.json');
+    const accepted: string[] = [];
+    const completed: string[] = [];
+    const addressCycles: number[] = [];
+    const dataCycles: number[] = [];
+    const memory: Record<string, string> = { '0x20': '0xA1', '0x24': '0xB2', '0x28': '0xC3', '0x2C': '0xD4' };
+    let pending: string | null = null;
+    const busyCycles: number[] = [];
+    const waits: number[] = [];
+    for (let cycle = 0; cycle < trace.HCLK.length; cycle++) {
+      if (trace.HREADY[cycle] === '0') {
+        waits.push(cycle);
+        expect(pending).not.toBeNull();
+        for (const name of ['HSEL', 'HADDR', 'HTRANS', 'HWRITE', 'HSIZE', 'HBURST']) {
+          expect(trace[name][cycle + 1], `${name} stable during wait`).toBe(trace[name][cycle]);
+        }
+        // Read data is required at completion, not throughout an AHB read wait.
+        continue;
+      }
+      if (pending) {
+        expect(trace.HRDATA[cycle]).toBe(memory[pending]);
         expect(trace.HRESP[cycle]).toBe('0');
         completed.push(pending);
+        dataCycles.push(cycle);
         pending = null;
       }
       if (trace.HTRANS[cycle] === 'BUSY') {
-        busyCount++;
+        busyCycles.push(cycle);
         expect(trace.HADDR[cycle]).toBe(trace.HADDR[cycle + 1]);
         expect(trace.HREADY[cycle + 1]).toBe('1');
         expect(trace.HRESP[cycle + 1]).toBe('0');
@@ -140,45 +171,91 @@ describe('AMBA teaching trace semantics', () => {
       if (trace.HSEL[cycle] === '1' && ['NONSEQ', 'SEQ'].includes(trace.HTRANS[cycle])) {
         expect(trace.HTRANS[cycle]).toBe(accepted.length ? 'SEQ' : 'NONSEQ');
         expect(trace.HWRITE[cycle]).toBe('0');
-        expect(trace.HSIZE[cycle]).toBe('word (32-bit)');
+        expect(trace.HSIZE[cycle]).toBe('32-bit');
         expect(trace.HBURST[cycle]).toBe('INCR');
         pending = trace.HADDR[cycle];
         accepted.push(pending);
+        addressCycles.push(cycle);
       }
     }
     expect(accepted).toEqual(['0x20', '0x24', '0x28', '0x2C']);
     expect(completed).toEqual(accepted);
+    expect(addressCycles).toEqual([2, 4, 6, 7]);
+    expect(dataCycles).toEqual([3, 6, 7, 8]);
     expect(pending).toBeNull();
-    expect(busyCount).toBe(1);
-    expect(waits).toBe(1);
+    expect(busyCycles).toEqual([3]);
+    expect(waits).toEqual([5]);
   });
 
-  it('AXI write holds each channel until acceptance and responds after address and final data', () => {
+  it('AXI write accepts four stable beats, including data before AW, then a single response', () => {
     const trace = readTrace('amba-axi-write.json');
-    const [address] = checkAXIChannel(trace, 'AW', ['AWADDR', 'AWLEN', 'AWSIZE', 'AWBURST']);
-    const [data] = checkAXIChannel(trace, 'W', ['WDATA', 'WSTRB', 'WLAST']);
-    const [response] = checkAXIChannel(trace, 'B', ['BRESP']);
-    expect(trace.AWADDR[address]).toBe('0x40001000');
-    expect(trace.AWLEN[address]).toBe('0');
-    expect(trace.WDATA[data]).toBe('0xCAFEBABE');
-    expect(trace.WSTRB[data]).toBe('0xF');
-    expect(trace.WLAST[data]).toBe('1');
-    expect(trace.BRESP[response]).toBe('OKAY');
+    const addresses = checkAXIChannel(trace, 'AW', ['AWADDR', 'AWLEN', 'AWSIZE', 'AWBURST']);
+    const data = checkAXIChannel(trace, 'W', ['WDATA', 'WSTRB', 'WLAST']);
+    const responses = checkAXIChannel(trace, 'B', ['BRESP']);
+    expect(addresses).toEqual([4]);
+    expect(data).toEqual([2, 4, 5, 7]);
+    expect(responses).toEqual([10]);
+    const address = addresses[0];
+    expect(data[0]).toBeLessThan(trace.AWVALID.indexOf('1'));
+    expect(trace.AWLEN[address]).toBe('3');
+    expect(data).toHaveLength(Number(trace.AWLEN[address]) + 1);
+    expect(trace.AWSIZE[address]).toBe('2');
+    expect(trace.AWBURST[address]).toBe('INCR');
+    const bytesPerBeat = 2 ** Number(trace.AWSIZE[address]);
+    const beatAddresses = data.map((_, beat) => Number(trace.AWADDR[address]) + beat * bytesPerBeat);
+    expect(beatAddresses).toEqual([0x1000, 0x1004, 0x1008, 0x100C]);
+    expect(beatAddresses.every((value) => value % bytesPerBeat === 0)).toBe(true);
+    expect(new Set(beatAddresses.map((value) => value >>> 12)).size).toBe(1);
+    expect(data.map((cycle) => trace.WDATA[cycle])).toEqual(['0x1111', '0x2222', '0xBEEF', '0x4444']);
+    expect(data.map((cycle) => trace.WSTRB[cycle])).toEqual(['0xF', '0xF', '0x3', '0xF']);
+    expect(data.map((cycle) => trace.WLAST[cycle])).toEqual(['0', '0', '0', '1']);
+    expect(trace.WLAST.flatMap((value, cycle) => value === '1' ? [cycle] : [])).toEqual([6, 7]);
+    expect(trace.WREADY[6]).toBe('0');
+    expect(trace.BRESP[responses[0]]).toBe('OKAY');
     const responseStart = trace.BVALID.indexOf('1');
     expect(responseStart).toBeGreaterThan(address);
-    expect(responseStart).toBeGreaterThan(data);
+    expect(responseStart).toBeGreaterThan(data.at(-1)!);
+    expect(responseStart).toBeLessThan(responses[0]);
+
+    // Apply the accepted byte enables to verify the lesson's worked memory result.
+    const memory = new Map(beatAddresses.map((value) => [value, 0xAABBCCDD]));
+    data.forEach((cycle, beat) => {
+      const strobe = Number(trace.WSTRB[cycle]);
+      const value = Number(trace.WDATA[cycle]);
+      expect(strobe & ~0xF).toBe(0);
+      let mask = 0;
+      for (let lane = 0; lane < bytesPerBeat; lane++) {
+        if (strobe & (1 << lane)) mask |= 0xFF << (lane * 8);
+      }
+      const old = memory.get(beatAddresses[beat])!;
+      memory.set(beatAddresses[beat], ((old & ~mask) | (value & mask)) >>> 0);
+    });
+    expect([...memory.values()]).toEqual([0x00001111, 0x00002222, 0xAABBBEEF, 0x00004444]);
   });
 
-  it('AXI read keeps data, response, and LAST stable under backpressure', () => {
+  it('AXI read accepts four INCR words with a source bubble and a stalled final RLAST', () => {
     const trace = readTrace('amba-axi-read.json');
-    const [address] = checkAXIChannel(trace, 'AR', ['ARADDR', 'ARLEN', 'ARSIZE', 'ARBURST']);
-    const [data] = checkAXIChannel(trace, 'R', ['RDATA', 'RRESP', 'RLAST']);
-    expect(trace.ARADDR[address]).toBe('0x07000100');
-    expect(trace.ARLEN[address]).toBe('0');
-    expect(trace.RDATA[data]).toBe('0x5A5A5A5A');
-    expect(trace.RRESP[data]).toBe('OKAY');
-    expect(trace.RLAST[data]).toBe('1');
+    const addresses = checkAXIChannel(trace, 'AR', ['ARADDR', 'ARLEN', 'ARSIZE', 'ARBURST']);
+    const data = checkAXIChannel(trace, 'R', ['RDATA', 'RRESP', 'RLAST']);
+    expect(addresses).toEqual([3]);
+    expect(data).toEqual([5, 8, 10, 12]);
+    const address = addresses[0];
+    expect(trace.ARLEN[address]).toBe('3');
+    expect(data).toHaveLength(Number(trace.ARLEN[address]) + 1);
+    expect(trace.ARSIZE[address]).toBe('2');
+    expect(trace.ARBURST[address]).toBe('INCR');
+    const bytesPerBeat = 2 ** Number(trace.ARSIZE[address]);
+    const beatAddresses = data.map((_, beat) => Number(trace.ARADDR[address]) + beat * bytesPerBeat);
+    expect(beatAddresses).toEqual([0x1000, 0x1004, 0x1008, 0x100C]);
+    expect(beatAddresses.every((value) => value % bytesPerBeat === 0)).toBe(true);
+    expect(new Set(beatAddresses.map((value) => value >>> 12)).size).toBe(1);
+    expect(data.map((cycle) => trace.RDATA[cycle])).toEqual(['0x11', '0x22', '0x33', '0x44']);
+    expect(data.map((cycle) => trace.RRESP[cycle])).toEqual(['OKAY', 'OKAY', 'OKAY', 'OKAY']);
+    expect(data.map((cycle) => trace.RLAST[cycle])).toEqual(['0', '0', '0', '1']);
     expect(trace.RVALID.indexOf('1')).toBeGreaterThan(address);
-    expect(trace.RVALID.indexOf('1')).toBeLessThan(data);
+    expect(trace.RVALID[9]).toBe('0');
+    expect(trace.RREADY[9]).toBe('1');
+    expect(trace.RLAST.flatMap((value, cycle) => value === '1' ? [cycle] : [])).toEqual([11, 12]);
+    expect(trace.RREADY[11]).toBe('0');
   });
 });

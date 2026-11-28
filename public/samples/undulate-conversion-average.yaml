@@ -1,0 +1,127 @@
+# A configurable measurement sequencer: one delayed batch, four acquisitions.
+# Only the marked settling interval is time-compressed. No acquisition is omitted.
+Sequence:
+  phase:
+    wave: "=....=..=...............=.."
+    data: ["IDLE", "WAIT", "AVERAGE", "DONE"]
+    node: ".....#..#...............#.. wait_begin acquire_begin batch_end"
+
+Controller:
+  trim_code:
+    wave: "x=.......................=."
+    data: ["0x12", "0x13"]
+  trigger:
+    wave: "xl..hl....................."
+    node: "....#...................... trigger_p"
+  batch_req:
+    wave: "xl...h...l................."
+    node: ".....#..................... request_p"
+  batch_ack:
+    wave: "xh......l...............h.."
+
+Sequencer:
+  ready:
+    wave: "xl.....h..................."
+  delay:
+    wave: "x=........................."
+    data: ["31"]
+  counter:
+    wave: "x=...====...=...=...=...=.."
+    data: ["0", "0", "1", "31", "0", "1", "2", "3", "0"]
+  start:
+    wave: "xl......h.l.h.l.h.l.h.l...."
+    node: "........#.#.#.#.#.#.#.#.... start_1 release_1 start_2 release_2 start_3 release_3 start_4 release_4"
+
+Instrument:
+  done:
+    wave: "xh.......l.h.l.h.l.h.l.h..."
+    node: ".........#.#.#.#.#.#.#.#... busy_1 result_1 busy_2 result_2 busy_3 result_3 busy_4 result_4"
+  sample:
+    wave: "x..........=...=...=...=..."
+    data: ["0x101", "0x100", "0x103", "0x100"]
+
+Results:
+  sum:
+    wave: "x.......=...=...=...=...=.."
+    data: ["0", "0x101", "0x201", "0x304", "0x404"]
+  average:
+    wave: "x.......................=.."
+    data: ["0x101"]
+    node: "........................#.. mean_ready"
+
+annotations:
+  - shape: "|->"
+    from: "trigger_p"
+    to: "request_p"
+    stroke-dasharray: [2, 3]
+  - shape: "||"
+    x: 6.9
+  - shape: "|"
+    x: 5
+    stroke: "#9e3939"
+    stroke-dasharray: [2, 4]
+  - shape: "|"
+    x: 8
+    stroke: "#167561"
+    stroke-dasharray: [2, 4]
+  - shape: "|"
+    x: 24
+    stroke: "#167561"
+    stroke-dasharray: [2, 4]
+  - shape: "<->"
+    from: "wait_begin(-20,-20)"
+    to: "acquire_begin(-20,-20)"
+    text: "32 settling ticks"
+    dy: -8
+    font-size: 10
+    stroke: "#9e3939"
+  - shape: "<->"
+    from: "acquire_begin(-20,-20)"
+    to: "batch_end(-20,-20)"
+    text: "4 acquisitions, then one mean"
+    dy: -8
+    font-size: 10
+    stroke: "#167561"
+  - shape: "~->"
+    from: "start_1"
+    to: "busy_1"
+    stroke: "#167561"
+  - shape: "-~>"
+    from: "busy_1"
+    to: "release_1"
+    stroke: "#167561"
+  - shape: "~->"
+    from: "start_2"
+    to: "busy_2"
+    stroke: "#167561"
+  - shape: "-~>"
+    from: "busy_2"
+    to: "release_2"
+    stroke: "#167561"
+  - shape: "~->"
+    from: "start_3"
+    to: "busy_3"
+    stroke: "#167561"
+  - shape: "-~>"
+    from: "busy_3"
+    to: "release_3"
+    stroke: "#167561"
+  - shape: "~->"
+    from: "start_4"
+    to: "busy_4"
+    stroke: "#167561"
+  - shape: "-~>"
+    from: "busy_4"
+    to: "release_4"
+    stroke: "#167561"
+  - shape: "-|>"
+    from: "result_4"
+    to: "mean_ready"
+    stroke: "#2457b2"
+
+head:
+  text: "Settling and averaging: one batch, four completed measurements"
+foot:
+  text: "The break hides settling counts 2–30. All four acquisitions are shown; sum / 4 = 0x101."
+config:
+  hscale: 3

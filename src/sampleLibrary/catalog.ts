@@ -22,9 +22,9 @@ export interface SampleLibraryCategory {
 
 export const SAMPLE_LIBRARY_CATEGORIES: readonly SampleLibraryCategory[] = [
   { id: 'all', label: 'All samples', description: 'Every bundled waveform example' },
-  { id: 'general', label: 'Fundamentals', description: 'Clocks, handshakes, buses, and signal groups' },
+  { id: 'general', label: 'Fundamentals', description: 'Ready/valid transfers and a working FIFO' },
   { id: 'amba', label: 'AMBA protocols', description: 'APB, AHB, and AXI transaction examples' },
-  { id: 'undulate', label: 'Undulate tasks', description: 'Fine timing, analogue signals, annotations, and styles' },
+  { id: 'undulate', label: 'Undulate', description: 'Controller sequences, timing constraints, and analog behavior' },
 ];
 
 function collectCatalogEntries(nodes: readonly SampleTreeNode[], path: string[] = []): SampleLibraryEntry[] {
