@@ -87,9 +87,16 @@ export const SAMPLE_LIBRARY: SampleTreeNode[] = [
           {
             kind: 'sample',
             id: 'amba/apb/back-to-back',
-            title: 'Back-to-back transfers',
+            title: 'Back-to-back writes',
             description: 'Keep PSEL high while each write gets its own SETUP cycle',
             file: 'amba-apb-back-to-back.json',
+          },
+          {
+            kind: 'sample',
+            id: 'amba/apb/back-to-back-reads',
+            title: 'Back-to-back reads',
+            description: 'Read two registers from one peripheral without wait states',
+            file: 'amba-apb-back-to-back-reads.json',
           },
           {
             kind: 'sample',

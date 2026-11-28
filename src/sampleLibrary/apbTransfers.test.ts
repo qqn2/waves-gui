@@ -91,6 +91,10 @@ const cases: Array<{ name: string; expected: Transfer[] }> = [
     { setup: 2, completion: 3, waits: 0, address: '0x1000', data: '0x00000011', error: false },
     { setup: 4, completion: 5, waits: 0, address: '0x1004', data: '0x00000022', error: false },
   ] },
+  { name: 'back-to-back-reads', expected: [
+    { setup: 2, completion: 3, waits: 0, address: '0x2000', data: '0x0001', error: false },
+    { setup: 4, completion: 5, waits: 0, address: '0x2004', data: '0x002A', error: false },
+  ] },
   { name: 'error', expected: [{ setup: 2, completion: 4, waits: 1, address: '0x3000', data: '0x00000055', error: true }] },
 ];
 
@@ -113,8 +117,9 @@ describe('APB learning path', () => {
     expect(checkTransfers(trace)).toEqual(cases.find(({ name }) => name === 'read-wait')!.expected);
   });
 
-  it('keeps PSEL high but inserts a fresh SETUP between transfers to the same peripheral', () => {
-    const { trace } = readSample('back-to-back');
+  it.each(['back-to-back', 'back-to-back-reads'])('%s keeps PSEL high and inserts a fresh SETUP between transfers', (name) => {
+    const { trace } = readSample(name);
+    expect(new Set(trace.PREADY)).toEqual(new Set(['1']));
     expect(trace.PSEL.slice(2, 6)).toEqual(['1', '1', '1', '1']);
     expect(trace.PENABLE.slice(2, 6)).toEqual(['0', '1', '0', '1']);
     expect(trace.PADDR[3]).not.toBe(trace.PADDR[4]);
@@ -153,7 +158,7 @@ describe('APB learning path', () => {
     }
   });
 
-  it('orders six focused lessons from the basic phases to an error response', () => {
+  it('orders the lessons from the basic phases to an error response', () => {
     expect(Object.entries(APB_LESSONS).sort(([, a], [, b]) => a.order - b.order).map(([id]) => id))
       .toEqual(cases.map(({ name }) => `amba/apb/${name}`));
     expect(new Set(Object.values(APB_LESSONS).map(({ order }) => order)).size).toBe(cases.length);

@@ -155,7 +155,6 @@ describe('worked programming-controller sequence', () => {
     expect(roundTrip.diagram.annotations).toHaveLength(diagram.annotations!.length);
     expect(roundTrip.signals.find((signal) => signal.name === 'VPROG')!.analogueCells!.map((cell) => cell.value))
       .toEqual(signals.find((signal) => signal.name === 'VPROG')!.analogueCells!.map((cell) => cell.value));
-    expect(lesson.overviewFirst).toBe(true);
     expect(lesson.timeUnit).toBe('position');
     expect(lesson.timingNote).toContain('not physical durations');
     expect(lesson.signals.map((signal) => signal.name).sort()).toEqual(signals.map((signal) => signal.name).sort());

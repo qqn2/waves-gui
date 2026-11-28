@@ -18,12 +18,21 @@ test.beforeEach(async ({ page }) => {
 test('browses a small AMBA collection, previews without editing, and opens a copy', async ({ page }) => {
   const source = await page.locator('.cm-content').innerText();
   const library = await openLibrary(page);
-  await expect(library.getByRole('option')).toHaveCount(10);
+  await expect(library.getByRole('option')).toHaveCount(11);
   await expect(library.getByRole('heading', { name: 'Step by step' })).toBeVisible();
+  await expect(library.getByText(/^(Learning goal|Key idea|Next lesson|Stage signals|All signals)$/)).toHaveCount(0);
   await library.getByRole('button', { name: 'AXI', exact: true }).click();
   await expect(library.getByRole('option')).toHaveCount(2);
   await library.locator('[data-sample-id="amba/axi/read"]').click();
   await expect(library.getByRole('img', { name: /AXI .*read.*waveform/ })).toBeVisible();
+  const viewport = library.getByLabel('Scrollable waveform');
+  const scrollTop = await viewport.evaluate((el) => { el.scrollTop = el.scrollHeight; return el.scrollTop; });
+  expect(scrollTop).toBeGreaterThan(0);
+  const waveform = await library.getByRole('img').getAttribute('src');
+  await library.getByRole('button', { name: 'Next stage', exact: true }).click();
+  await expect(library.getByRole('button', { name: 'Previous stage', exact: true })).toBeEnabled();
+  expect(await library.getByRole('img').getAttribute('src')).toBe(waveform);
+  expect(await viewport.evaluate((el) => el.scrollTop)).toBe(scrollTop);
   expect(await page.locator('.cm-content').innerText()).toBe(source);
   await library.getByRole('button', { name: 'Open copy', exact: true }).click();
   await expect(library).not.toBeVisible();
@@ -55,7 +64,7 @@ test('keyboard navigation keeps selection and preview aligned and traps focus', 
   await expect(library).toBeVisible();
   await library.getByRole('button', { name: 'Open copy', exact: true }).focus();
   await page.keyboard.press('Tab');
-  await expect(library.getByRole('button', { name: 'Close sample library' })).toBeFocused();
+  await expect(library.getByRole('button', { name: 'Maximize sample library' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(library.getByRole('button', { name: 'Open copy', exact: true })).toBeFocused();
   await page.keyboard.press('Escape');
@@ -63,13 +72,38 @@ test('keyboard navigation keeps selection and preview aligned and traps focus', 
   await expect(page.getByRole('button', { name: 'Samples', exact: true })).toBeFocused();
 });
 
+test('maximizes and restores the current lesson at its authored scale', async ({ page }) => {
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  const library = await openLibrary(page);
+  await library.locator('[data-sample-id="amba/ahb/write"]').click();
+  await library.getByRole('button', { name: 'Next stage', exact: true }).click();
+  const image = library.getByRole('img');
+  await expect(image).toBeVisible();
+  const stage = await library.getByLabel('Current stage').innerText();
+  await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+  const naturalWidth = await image.evaluate((img: HTMLImageElement) => img.naturalWidth);
+  const viewport = library.getByLabel('Scrollable waveform');
+  const original = (await viewport.boundingBox())!;
+  await library.getByRole('button', { name: 'Maximize sample library' }).click();
+  const expanded = (await viewport.boundingBox())!;
+  expect(expanded.width).toBeGreaterThan(original.width + 500);
+  expect(expanded.height).toBeGreaterThan(original.height + 100);
+  await expect(library.getByRole('button', { name: '100%', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  expect((await image.boundingBox())!.width).toBe(naturalWidth);
+  await expect(library.getByLabel('Current stage')).toHaveText(stage, { useInnerText: true });
+  await library.getByRole('button', { name: 'Restore sample window size' }).press('Enter');
+  expect((await viewport.boundingBox())!.width).toBe(original.width);
+  expect((await viewport.boundingBox())!.height).toBe(original.height);
+  await expect(library.getByLabel('Current stage')).toHaveText(stage, { useInnerText: true });
+});
+
 test('renders each bundled sample as a real waveform', async ({ page }) => {
   const library = await openLibrary(page);
   await library.getByRole('button', { name: /^All samples/ }).click();
   const options = library.getByRole('option');
-  await expect(options).toHaveCount(16);
-  for (let index = 0; index < 16; index++) {
-    await options.nth(index).click();
+  await expect(options).toHaveCount(17);
+  for (const option of await options.all()) {
+    await option.click();
     await expect(library.getByRole('img')).toBeVisible();
     await expect.poll(() => library.getByRole('img').evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
   }
@@ -82,6 +116,7 @@ test('walks through wait states with aligned highlights, readable labels, and an
   const image = library.getByRole('img');
   const highlight = library.locator('[data-highlight-start]');
   await expect(highlight).toHaveAttribute('data-highlight-start', '2');
+  const fullWaveform = await image.getAttribute('src');
   await library.getByRole('button', { name: 'Next stage', exact: true }).click();
   await expect(highlight).toHaveAttribute('data-highlight-start', '3');
   await expect(highlight).toHaveAttribute('data-highlight-end', '5');
@@ -96,12 +131,7 @@ test('walks through wait states with aligned highlights, readable labels, and an
     return Math.abs(a.x - b.x) + Math.abs(a.y - b.y) + Math.abs(a.width - b.width) + Math.abs(a.height - b.height);
   });
   expect(alignment).toBeLessThan(1);
-  const focusedHeight = await image.getAttribute('height');
-  await library.getByRole('button', { name: 'All signals', exact: true }).click();
-  await expect.poll(() => image.getAttribute('height')).not.toBe(focusedHeight);
-  const fullHeight = Number(await image.getAttribute('height'));
-  expect(fullHeight).toBeGreaterThan(Number(focusedHeight));
-  await library.getByRole('button', { name: 'Stage signals', exact: true }).click();
+  expect(await image.getAttribute('src')).toBe(fullWaveform);
   await library.getByRole('button', { name: 'Next stage', exact: true }).click();
   await expect(highlight).toHaveAttribute('data-highlight-start', '5');
   await expect(library.getByLabel('Current stage')).toContainText('0xA5A5');
@@ -125,13 +155,22 @@ test('walks through wait states with aligned highlights, readable labels, and an
   await expect(page.locator('.cm-content')).toContainText('"hscale": 4');
 });
 
-test('continues the protocol learning path and resets walkthrough stages', async ({ page }) => {
+test('opens back-to-back reads from the list and follows both completion edges', async ({ page }) => {
   const library = await openLibrary(page);
   await library.getByRole('button', { name: 'Next stage', exact: true }).click();
-  await library.getByRole('button', { name: /Next lesson.*APB read without wait states/ }).click();
-  await expect(library.getByRole('heading', { name: 'APB read without wait states', exact: true })).toBeVisible();
+  await library.getByRole('option', { name: /APB back-to-back reads/i }).click();
+  await expect(library.getByRole('heading', { name: 'APB back-to-back reads', exact: true })).toBeVisible();
   await expect(library.getByRole('button', { name: 'Previous stage', exact: true })).toBeDisabled();
   await expect(library.locator('[data-highlight-start]')).toHaveAttribute('data-highlight-start', '2');
+  const next = library.getByRole('button', { name: 'Next stage', exact: true });
+  for (const [cycle, signal] of [[3, '0x0001'], [4, '0x2004'], [5, '0x002A']] as const) {
+    await next.click();
+    await expect(library.locator('[data-highlight-start]')).toHaveAttribute('data-highlight-start', String(cycle));
+    await expect(library.getByLabel('Current stage')).toContainText(signal);
+  }
+  await library.getByRole('button', { name: 'Open copy', exact: true }).click();
+  await expect(page.locator('.cm-content')).toContainText('PRDATA');
+  await expect(page.locator('.cm-content')).toContainText('0x002A');
 });
 
 test('teaches the packet and FIFO as two complete fundamentals lessons', async ({ page }) => {
@@ -143,7 +182,7 @@ test('teaches the packet and FIFO as two complete fundamentals lessons', async (
   await expect(library.getByLabel('Current stage')).toContainText('data stays A1');
   await expect(library.locator('[data-highlight-start]')).toHaveAttribute('data-highlight-start', '4');
   await expect(library.locator('[data-highlight-start]')).toHaveAttribute('data-highlight-end', '6');
-  await library.getByRole('button', { name: /Next lesson.*FIFO/ }).click();
+  await library.locator('[data-sample-id="general/synchronous-fifo"]').click();
   await expect(library.getByRole('button', { name: 'Previous stage', exact: true })).toBeDisabled();
   await library.getByRole('button', { name: /Push and pop on the same edge/ }).click();
   await expect(library.getByLabel('Current stage')).toContainText('Occupancy stays one');
@@ -163,7 +202,7 @@ test('uses SPI sampling edges and SAR decision steps instead of AMBA cycle instr
   await expect(library.getByRole('region', { name: 'Waveform preview', exact: true }))
     .toContainText('left boundaries of columns 2, 4');
   await expect(library).not.toContainText('Columns are clock cycles');
-  await library.getByRole('button', { name: /Next lesson.*SAR ADC/ }).click();
+  await library.locator('[data-sample-id="undulate/adc-conversion"]').click();
   await library.getByRole('button', { name: /Reject one trial and retain the next/ }).click();
   await expect(library.getByLabel('Current stage')).toContainText('Steps 4–5');
   await expect(library.getByLabel('Current stage')).toContainText('0xC0=0.75 V');
@@ -215,27 +254,28 @@ test('leads Undulate with complete annotated workflows and opens their native YA
   await library.getByRole('button', { name: /^Undulate/ }).click();
   await expect(library.getByRole('option').first()).toHaveAttribute('data-sample-id', 'undulate/conversion-average');
   await expect(library.getByRole('heading', { name: 'Acquisition controller: settle, sample, average' })).toBeVisible();
-  await expect(library.getByRole('button', { name: 'All signals', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  const renderedSvg = () => library.getByRole('img').evaluate(async (img: HTMLImageElement) => (await fetch(img.src)).text());
-  await expect.poll(renderedSvg).toContain('32 settling ticks');
+  const acquisition = library.getByRole('img', { name: /Acquisition controller/ });
+  await expect(acquisition).toBeVisible();
+  await acquisition.evaluate((img: HTMLImageElement) => img.decode());
+  const fullTrace = await acquisition.getAttribute('src');
   await library.getByRole('button', { name: /Wait for settling and readiness/ }).click();
   await expect(library.getByLabel('Current stage')).toContainText('Positions 5–7');
   await expect(library.getByLabel('Current stage')).toContainText('32 timer ticks');
-  await library.getByRole('button', { name: 'Stage signals', exact: true }).click();
-  await expect.poll(renderedSvg).toContain('32 settling ticks');
-  await expect(library.getByRole('region', { name: 'Waveform preview', exact: true })).toContainText('complete timing annotations');
+  expect(await acquisition.getAttribute('src')).toBe(fullTrace);
   expect(await page.locator('.cm-content').innerText()).toBe(before);
 
-  await library.getByRole('button', { name: /Next lesson.*Memory programming/ }).click();
-  await expect(library.getByRole('button', { name: 'All signals', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await expect.poll(renderedSvg).toContain('Supply setup');
-  await expect.poll(renderedSvg).toContain('Program pulse');
+  await library.locator('[data-sample-id="undulate/program-sequence"]').click();
+  const programming = library.getByRole('img', { name: /Memory programming/ });
+  await expect(programming).toBeVisible();
+  await programming.evaluate((img: HTMLImageElement) => img.decode());
   await library.getByRole('button', { name: /Accept the request, not its result/ }).click();
   await expect(library.getByLabel('Current stage')).toContainText('DONE is still low');
   await library.getByRole('button', { name: 'Open copy', exact: true }).click();
   await expect(library).not.toBeVisible();
   await expect(page.locator('.cm-content')).toContainText('REQ_VALID:');
   await expect(page.locator('.cm-content')).toContainText('annotations:');
+  await expect(page.locator('.cm-content')).toContainText('Supply setup');
+  await expect(page.locator('.cm-content')).toContainText('Program pulse');
   await expect(page.locator('.cm-content')).toContainText('hscale: 2');
 });
 
@@ -284,6 +324,7 @@ test('shows a retryable preview error without inventing a waveform', async ({ pa
 test('fits narrow screens and keeps learning notes and opening reachable', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   const library = await openLibrary(page);
+  await expect(library.getByRole('button', { name: 'Maximize sample library' })).toBeHidden();
   await library.getByRole('button', { name: 'AHB', exact: true }).click();
   await expect(library.getByRole('option')).toHaveCount(2);
   await library.getByRole('option').last().click();

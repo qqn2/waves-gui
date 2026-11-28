@@ -14,6 +14,8 @@
   font-size: calc(13px * var(--ui-font-scale, 1));
 }
 .dialog[open] { display: flex; flex-direction: column; }
+.dialog[data-maximized='true'] { box-sizing: border-box; width: 100%; height: 100dvh; border: 0; border-radius: 0; }
+.dialog[data-maximized='true'] .waveformViewport { max-height: max(380px, 65dvh); }
 .dialog::backdrop { background: #11182788; backdrop-filter: blur(3px); }
 .dialog * { box-sizing: border-box; }
 .dialog button, .dialog input { font: inherit; }
@@ -25,6 +27,7 @@
 .mark { display: grid; place-items: center; width: 44px; height: 44px; flex-shrink: 0; border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent); border-radius: 11px; background: color-mix(in srgb, var(--accent) 9%, var(--bg-panel)); color: var(--accent-ink); }
 .header h2 { font-size: 20px; line-height: 1.2; letter-spacing: -.4px; margin: 0 0 5px; }
 .header p { margin: 0; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+.windowControls { display: flex; gap: 6px; }
 .iconButton { display: grid; place-items: center; width: 34px; height: 34px; flex-shrink: 0; border: 1px solid var(--border-subtle); border-radius: 6px; background: transparent; }
 .iconButton:hover { background: var(--bg-hover); }
 .workspace { flex: 1; min-height: 0; display: grid; grid-template-columns: 180px 286px minmax(0, 1fr); }
@@ -63,7 +66,7 @@
 .detailHeading .eyebrow { font-size: 9px; }
 .detailHeading .eyebrow span { padding: 0 6px; opacity: .5; }
 .waveform { border: 1px solid var(--border-subtle); border-radius: 8px; overflow: hidden; flex-shrink: 0; }
-.waveformToolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-panel); font-size: 10px; color: var(--text-secondary); }
+.waveformToolbar { display: flex; justify-content: flex-end; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border-subtle); background: var(--bg-panel); font-size: 10px; color: var(--text-secondary); }
 .scaleControls { display: flex; gap: 3px; }
 .scaleControls button { border: 1px solid transparent; border-radius: 4px; background: transparent; padding: 3px 7px; font-size: 10px; }
 .scaleControls button[aria-pressed='true'] { background: var(--bg-canvas); color: var(--text-primary); border-color: var(--border-subtle); }
@@ -108,6 +111,7 @@
 }
 @media (max-width: 620px) {
   .dialog { width: 100vw; height: 100dvh; border: 0; border-radius: 0; }
+  .resizeButton { display: none; }
   .header { padding: 14px; }
   .header h2 { font-size: 18px; }
   .header p, .mark { display: none; }
@@ -127,14 +131,12 @@
   .sampleDescription { font-size: 11px; }
   .detail { flex-shrink: 0; overflow: visible; }
   .detailContent { flex: none; overflow: visible; padding: 20px 14px; }
-  .waveformViewport { max-height: 300px; min-height: 170px; padding: 12px 0; }
+  .waveformViewport { max-height: 65dvh; min-height: 170px; padding: 12px 0; }
   .detailFooter { padding: 16px 14px; }
   .footer { padding: 9px 12px; font-size: 9px; }
   .footer > span:last-child { display: none; }
 }
 
-.objective { margin: 0 0 22px; font-size: 12px; line-height: 1.65; color: var(--text-secondary); }
-.objective strong { display: block; color: var(--text-primary); font-size: 11px; margin-bottom: 4px; }
 .walkthrough { min-width: 0; }
 .walkthroughHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
 .walkthroughHeader h4 { margin: 0; font-size: 13px; }
@@ -156,10 +158,8 @@
 .fitSurface { max-width: 100%; }
 .waveformViewport .waveformImage { display: block; width: 100%; height: auto; }
 .cycleOverlay { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent-ink); pointer-events: none; }
-.takeaway { padding: 14px 16px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 5%, var(--bg-panel)); border-radius: 0 6px 6px 0; }
-.lesson .takeaway h4 { margin-bottom: 6px; }
 .lesson p { font-size: 12px; line-height: 1.7; color: var(--text-secondary); margin: 0; }
-.signalGuide { margin: 18px 0; border-block: 1px solid var(--border-subtle); padding: 12px 0; }
+.signalGuide { margin: 0 0 18px; border-block: 1px solid var(--border-subtle); padding: 12px 0; }
 .lesson summary { cursor: pointer; font-size: 12px; font-weight: 600; color: var(--accent-ink); }
 .dialog summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .signalGuide dl { margin: 14px 0 0; font-size: 11px; line-height: 1.65; }
@@ -171,9 +171,6 @@
 .exercise details { margin-top: 10px; }
 .exercise details p { margin-top: 8px; }
 .lesson .modelNote { margin-top: 12px; font-size: 10px; }
-.nextLesson { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; margin-top: 22px; padding: 13px; border: 1px solid var(--border-subtle); border-radius: 6px; background: var(--bg-panel); text-align: left; }
-.nextLesson span { font-size: 10px; color: var(--text-secondary); }
-.nextLesson strong { display: block; margin-top: 5px; font-size: 12px; color: var(--text-primary); }
 @media (max-width: 620px) {
   .waveformToolbar { gap: 4px; padding-inline: 6px; }
   .scaleControls button { padding-inline: 5px; }

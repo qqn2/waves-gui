@@ -1,0 +1,15 @@
+{
+  "head": { "text": "APB back-to-back reads from one peripheral", "tick": 0 },
+  "config": { "hscale": 3 },
+  "signal": [
+    { "name": "PCLK",    "wave": "P........" },
+    { "name": "PSEL",    "wave": "0.1...0.." },
+    { "name": "PENABLE", "wave": "0..1010.." },
+    { "name": "PWRITE",  "wave": "0........" },
+    { "name": "PADDR",   "wave": "x.=.2.x..", "data": ["0x2000", "0x2004"] },
+    { "name": "PRDATA",  "wave": "x..=x2x..", "data": ["0x0001", "0x002A"] },
+    { "name": "PREADY",  "wave": "1........" },
+    { "name": "PSLVERR", "wave": "0........" }
+  ],
+  "foot": { "text": "The requester samples PRDATA at the ends of cycles 3 and 5." }
+}

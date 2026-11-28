@@ -15,7 +15,6 @@ export const AXI_AHB_LESSONS: Record<string, SampleLearningNotes> = {
     protocol: 'AHB',
     order: 1,
     summary: 'Write 0x1111 to 0x1000, then 0x2222 to 0x1004. A wait on the first write holds the second address in place.',
-    objective: 'Track two overlapping transfers and identify the edge that completes one data phase while accepting the next address.',
     stages: [
       {
         title: 'Start from an idle bus',
@@ -65,7 +64,6 @@ export const AXI_AHB_LESSONS: Record<string, SampleLearningNotes> = {
       { name: 'HREADY', meaning: 'Combined subordinate response through the interconnect: 1 completes the current data phase and allows the next address to be accepted.' },
       { name: 'HRESP', meaning: 'Subordinate → manager through the interconnect: 0 is OKAY; 1 is ERROR.' },
     ],
-    takeaway: 'During cycles 3–4, HADDR and HWDATA belong to different writes. HREADY=0 freezes both phases; HREADY=1 lets one edge finish the old transfer and launch the next.',
     exercise: {
       question: 'At the end of cycle 4, does 0x1111 get written to the visible address 0x1004? When does 0x1004 receive its own data?',
       answer: 'No. 0x1111 belongs to 0x1000, accepted at the end of cycle 2. Cycle 4 accepts the next address, 0x1004; its own value 0x2222 is written at the end of cycle 5. Pair data with the preceding accepted address.',
@@ -76,7 +74,6 @@ export const AXI_AHB_LESSONS: Record<string, SampleLearningNotes> = {
     protocol: 'AHB',
     order: 2,
     summary: 'Read four words: 0x20→0xA1, 0x24→0xB2, 0x28→0xC3 and 0x2C→0xD4. Compare a manager’s BUSY slot with a subordinate’s wait.',
-    objective: 'Track overlapping address and data phases without counting BUSY or a held address as another read.',
     stages: [
       {
         title: 'Start the incrementing burst',
@@ -133,7 +130,6 @@ export const AXI_AHB_LESSONS: Record<string, SampleLearningNotes> = {
       { name: 'HRESP', meaning: 'Subordinate → manager through the interconnect: 0 indicates OKAY throughout this example.' },
       { name: 'HRDATA[31:0]', meaning: 'Subordinate → manager: actual returned word, with leading zeros omitted. 0xA1 means 0x000000A1, not address 0xA1.' },
     ],
-    takeaway: 'BUSY creates an empty request slot while older data can complete. HREADY=0 delays a pending data transfer and its following address. Count accepted transfers, not visible address cycles.',
     exercise: {
       question: 'Address 0x28 is visible in cycles 5 and 6. How many times is it requested, and when is its value 0xC3 received?',
       answer: 'Once. HREADY=0 prevents acceptance at the end of cycle 5; address 0x28 is accepted at the end of cycle 6. Its data phase then returns 0xC3 at the end of cycle 7, while the visible address has already advanced to 0x2C.',
@@ -144,7 +140,6 @@ export const AXI_AHB_LESSONS: Record<string, SampleLearningNotes> = {
     protocol: 'AXI',
     order: 1,
     summary: 'Read four 32-bit words with one address request, then distinguish receiver backpressure, a source bubble and the final RLAST beat.',
-    objective: 'Count VALID/READY handshakes, derive each beat’s address, and keep a stalled payload separate from a newly accepted beat.',
     stages: [
       {
         title: 'Request four incrementing words',
@@ -203,7 +198,6 @@ export const AXI_AHB_LESSONS: Record<string, SampleLearningNotes> = {
       { name: 'RVALID', meaning: 'Subordinate → manager: RDATA, RRESP and RLAST form a valid offered beat.' },
       { name: 'RREADY', meaning: 'Manager → subordinate: the read-data receiver can accept the offered beat.' },
     ],
-    takeaway: 'One AR handshake launches four R handshakes. RREADY=0 holds an offered beat; RVALID=0 offers no beat. Count only accepted beats, and accept RLAST with the fourth one.',
     exercise: {
       question: 'Why is cycle 8 only the second received word, and which address supplies the last word?',
       answer: 'The only earlier handshake was cycle 5. Cycles 6–7 hold the same unaccepted beat, so cycle 8 receives beat 1 at 0x1004. The final beat is beat 3: 0x1000 + 3×4 = 0x100C, accepted with RLAST at the end of cycle 12.',
@@ -214,7 +208,6 @@ export const AXI_AHB_LESSONS: Record<string, SampleLearningNotes> = {
     protocol: 'AXI',
     order: 2,
     summary: 'Send four write beats with data arriving before the address, mask two byte lanes in one beat, and wait for the burst’s single response.',
-    objective: 'Separate AW, W and B handshakes while tracking beat addresses, byte enables and the prerequisites for a write response.',
     stages: [
       {
         title: 'Accept data before the address',
@@ -276,7 +269,6 @@ export const AXI_AHB_LESSONS: Record<string, SampleLearningNotes> = {
       { name: 'BVALID', meaning: 'Subordinate → manager: the response is available only after the address and final data handshakes.' },
       { name: 'BREADY', meaning: 'Manager → subordinate: the response receiver can accept the burst result.' },
     ],
-    takeaway: 'AW and W advance independently; beat order associates the data with derived addresses. WSTRB selects bytes within a beat. Only after address and final data acceptance may BVALID report the whole burst.',
     exercise: {
       question: 'For little-endian memory, if the old word at 0x1008 were 0xAABBCCDD, what would it become? Could BVALID appear immediately after cycle 4?',
       answer: 'With lane 0 as the lowest byte, WSTRB=0x3 replaces only 0xCCDD with 0xBEEF, producing 0xAABBBEEF. No response is permitted after cycle 4 yet: the last data beat is accepted only at the end of cycle 7. The response is offered in cycle 9 and accepted in cycle 10.',

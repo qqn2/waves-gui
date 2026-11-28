@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from 'react';
-import { ArrowUpRight, BookOpen, ChevronRight, Search, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ChevronRight, Maximize, Minimize, Search, X } from 'lucide-react';
 import { loadSampleDiagram } from '../shell/samples';
 import {
   filterSampleLibrary,
@@ -18,6 +18,8 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
   const [protocol, setProtocol] = useState<Protocol>('all');
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState('amba/apb/write');
+  const [maximized, setMaximized] = useState(false);
+  const sizeAction = maximized ? 'Restore sample window size' : 'Maximize sample library';
   const [opening, setOpening] = useState(false);
   const [openError, setOpenError] = useState<string | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -36,8 +38,6 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
   const learningPathLabel = lesson?.protocol === 'Undulate'
     ? lesson.level === 'worked' ? 'Undulate workflows' : 'Serial & analog basics' : lesson?.protocol;
   const path = lesson ? protocolLessons(lesson.protocol, lesson.level) : [];
-  const nextLessonId = path[lesson?.order ?? 0]?.[0];
-  const nextLesson = SAMPLE_LIBRARY_CATALOG.find(({ id }) => id === nextLessonId);
 
   useEffect(() => {
     const dialog = dialogRef.current!;
@@ -103,7 +103,7 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
   };
 
   return (
-    <dialog ref={dialogRef} className={styles.dialog} aria-modal="true" aria-labelledby="sample-library-title"
+    <dialog ref={dialogRef} className={styles.dialog} data-maximized={maximized} aria-modal="true" aria-labelledby="sample-library-title"
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return;
@@ -143,7 +143,13 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
           <span className={styles.mark}><BookOpen size={22} aria-hidden /></span>
           <div><h2 id="sample-library-title">Sample library</h2><p>Explore a waveform. Understand the timing. Make it your own.</p></div>
         </div>
-        <button type="button" className={styles.iconButton} onClick={onClose} aria-label="Close sample library"><X size={20} /></button>
+        <div className={styles.windowControls}>
+          <button type="button" className={`${styles.iconButton} ${styles.resizeButton}`} title={sizeAction} aria-label={sizeAction}
+            onClick={() => setMaximized((value) => !value)}>
+            {maximized ? <Minimize size={17} aria-hidden /> : <Maximize size={17} aria-hidden />}
+          </button>
+          <button type="button" className={styles.iconButton} onClick={onClose} aria-label="Close sample library"><X size={20} /></button>
+        </div>
       </header>
       <div className={styles.workspace}>
         <aside className={styles.sidebar}>
@@ -213,10 +219,8 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
               <h3>{selected.title}</h3>
               <p>{lesson?.summary ?? selected.description}</p>
             </div>
-            {lesson && <p className={styles.objective}><strong>Learning goal</strong> {lesson.objective}</p>}
             <SamplePreview key={selected.id} entry={selected} lesson={lesson} />
             {lesson && <section key={`${selected.id}-notes`} className={styles.lesson} aria-label="Lesson notes">
-              <div className={styles.takeaway}><h4>Key idea</h4><p>{lesson.takeaway}</p></div>
               <details className={styles.signalGuide}><summary>Signal guide</summary>
                 <dl>{lesson.signals.map((signal) => <div key={signal.name}><dt>{signal.name}</dt><dd>{signal.meaning}</dd></div>)}</dl>
               </details>
@@ -225,11 +229,6 @@ export function SampleBrowser({ onClose }: { onClose: () => void }) {
               </div>
               {lesson.reference && <a href={lesson.reference.url} target="_blank" rel="noreferrer">{lesson.reference.label}<ArrowUpRight size={14} aria-hidden /></a>}
               <p className={styles.modelNote}>{lesson.modelNote ?? 'Simplified teaching trace. Signals outside the lesson are omitted; x marks data that is not relevant to the illustrated transfer.'}</p>
-              {nextLesson && <button type="button" className={styles.nextLesson} onClick={() => {
-                setQuery('');
-                selectEntry(nextLesson.id);
-                dialogRef.current?.querySelector(`.${styles.detailContent}`)?.scrollTo({ top: 0 });
-              }}><span>Next lesson<strong>{nextLesson.title}</strong></span><ChevronRight size={18} aria-hidden /></button>}
             </section>}
             </div>
             <footer className={styles.detailFooter}>

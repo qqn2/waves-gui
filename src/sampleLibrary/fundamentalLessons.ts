@@ -12,7 +12,6 @@ export const FUNDAMENTAL_LESSONS: Record<string, SampleLearningNotes> = {
   'general/ready-valid': {
     protocol: 'Fundamentals', order: 1,
     summary: 'Follow one four-beat packet through a source bubble and receiver backpressure. Only A0, A1, A2, and A3 are received, once each.',
-    objective: 'Identify accepted beats from valid AND ready, and keep a stalled payload and its final-beat marker together.',
     modelNote: 'This is a synchronous packet interface using ready/valid rules, not a complete AXI-Stream interface. The source holds valid, data, and last until acceptance. last marks the packet’s final beat. accept is a derived observation; received is the cumulative accepted-beat count before the cell’s ending edge. x means unspecified data while valid=0.',
     stages: [
       { title: 'Reset, then become ready', start: 0, end: 3, signals: ['reset_n', 'valid', 'ready', 'accept', 'received'],
@@ -39,14 +38,12 @@ export const FUNDAMENTAL_LESSONS: Record<string, SampleLearningNotes> = {
       { name: 'accept', meaning: 'Derived teaching lane: reset_n AND valid AND ready. A high cell denotes one transfer at its ending edge.' },
       { name: 'received', meaning: 'Observer register counting accepted beats. Its visible value changes in the cell after acceptance; it is not part of the interface.' },
     ],
-    takeaway: 'An offered beat is a promise to hold its payload until acceptance. Backpressure and source bubbles change timing, not packet contents or beat count.',
     exercise: { question: 'If ready stayed low for cell 11 as well, what would have to move?', answer: 'Keep valid=1, data=A3, and last=1 through cell 11 and onward until a rising edge samples ready=1. Delay the final accept and the received=4 update. The source cannot enter idle while that last beat is pending.' },
     reference: handshakeReference,
   },
   'general/synchronous-fifo': {
     protocol: 'Fundamentals', order: 2,
     summary: 'Store five words in a two-entry FIFO without loss or reordering, even when the consumer pauses and the producer runs out of room.',
-    objective: 'Track occupancy from accepted pushes and pops, and explain what happens at full, empty, and simultaneous-transfer boundaries.',
     modelNote: 'This original FIFO model has two storage entries and synchronous active-low reset. Outside reset, in_ready=(occupancy<2) and out_valid=(occupancy>0). out_data shows the oldest stored word. There is no empty bypass or same-edge replacement when full: a push into an empty FIFO becomes readable in the following cell, and a full FIFO accepts input only in the cell after a pop. occupancy shows stored words before the cell’s ending edge.',
     stages: [
       { title: 'Put A0 into an empty FIFO', start: 1, end: 3, signals: ['reset_n', 'in_valid', 'in_ready', 'in_data', 'out_valid', 'occupancy'],
@@ -74,7 +71,6 @@ export const FUNDAMENTAL_LESSONS: Record<string, SampleLearningNotes> = {
       { name: 'out_data', meaning: 'Oldest stored word, held stable while the output is stalled. x marks an empty output.' },
       { name: 'occupancy', meaning: 'Stored-word count before the ending edge. Next count = count + accepted push − accepted pop; reset clears it.' },
     ],
-    takeaway: 'Count handshakes, not requests. A simultaneous push and pop preserves occupancy while advancing the queue; full and empty behavior depends on the stated FIFO design.',
     exercise: { question: 'Why is C0 not accepted in cell 5, even though A0 is removed at that edge?', answer: 'This FIFO computes in_ready only from its occupancy before the edge. It starts cell 5 full, so in_ready=0 and C0 waits. A design with full replacement could accept both, but would need a different ready rule; that behavior must not be assumed here.' },
     reference: { ...handshakeReference, label: 'Arm AXI IHI 0022H.c · §A3.2.1 · interface rules; FIFO storage model stated above' },
   },

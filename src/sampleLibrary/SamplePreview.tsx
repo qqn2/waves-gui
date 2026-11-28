@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { buildSVGString } from '../exportEngine/exportSVG';
-import { computeExportDimensions } from '../exportEngine/exportDimensions';
+import { computeExportDimensions, type ExportDimensions } from '../exportEngine/exportDimensions';
 import { defaultView } from '../shared/store/helpers';
 import { useStore } from '../shared/store';
 import type { SampleLibraryEntry } from './catalog';
@@ -11,8 +11,7 @@ import { loadSamplePreview } from './previewLoader';
 import styles from './SampleBrowser.module.css';
 
 type PreviewState = { status: 'loading' } | { status: 'error'; message: string }
-  | { status: 'ready'; url: string; signals: number; steps: number; width: number; height: number;
-    highlight: ReturnType<typeof lessonHighlight> | null };
+  | { status: 'ready'; url: string; dims: ExportDimensions; hscale: number };
 
 export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; lesson?: SampleLearningNotes }) {
   const theme = useStore((state) => state.view.theme);
@@ -22,11 +21,12 @@ export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; le
   const [attempt, setAttempt] = useState(0);
   const [actualSize, setActualSize] = useState(true);
   const [stageIndex, setStageIndex] = useState(0);
-  const [focusSignals, setFocusSignals] = useState(lesson?.overviewFirst !== true);
   const viewportRef = useRef<HTMLDivElement>(null);
   const stageTabsRef = useRef<HTMLDivElement>(null);
   const stage = lesson?.stages[stageIndex];
   const stageLabel = stage ? stageCycleLabel(stage, lesson?.timeUnit) : '';
+  const highlight = useMemo(() => state.status === 'ready' && stage
+    ? lessonHighlight(state.dims, state.hscale, stage) : null, [state, stage]);
 
   useEffect(() => {
     const tabs = stageTabsRef.current;
@@ -41,17 +41,12 @@ export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; le
     setState({ status: 'loading' });
     void loadSamplePreview(entry, controller.signal).then((source) => {
       if (controller.signal.aborted) return;
-      const diagram = stage ? lessonPreviewDiagram(source, stage, focusSignals) : source;
+      const diagram = lesson ? lessonPreviewDiagram(source) : source;
       const view = { ...defaultView(), labelWidth: 140, theme };
       const svg = buildSVGString(diagram, view);
       const dims = computeExportDimensions(diagram, view);
       url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-      const countSignals = (signals: typeof diagram.signals): number => signals.reduce(
-        (count, signal) => count + (signal.type === 'group'
-          ? countSignals(signal.children) : signal.type === 'spacer' ? 0 : 1), 0,
-      );
-      setState({ status: 'ready', url, signals: countSignals(diagram.signals), steps: diagram.config.totalSteps,
-        width: dims.totalWidth, height: dims.totalHeight, highlight: stage ? lessonHighlight(diagram, view, stage) : null });
+      setState({ status: 'ready', url, dims, hscale: diagram.config.hscale });
     }).catch((error: unknown) => {
       if (!controller.signal.aborted) setState({
         status: 'error', message: error instanceof Error ? error.message : 'Could not load this waveform.',
@@ -61,23 +56,21 @@ export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; le
       controller.abort();
       if (url) URL.revokeObjectURL(url);
     };
-  }, [entry, theme, accent, canvas, attempt, stage, focusSignals]);
+  }, [entry, lesson, theme, accent, canvas, attempt]);
 
   useEffect(() => {
     const viewport = viewportRef.current;
     if (!viewport || state.status !== 'ready') return;
-    const highlight = state.highlight;
     const centerStage = () => {
       viewport.scrollLeft = actualSize && highlight
-        ? Math.max(0, highlight.x + highlight.width / 2 - (viewport.clientWidth + 140) / 2) : 0;
+        ? Math.max(0, highlight.x + highlight.width / 2 - (viewport.clientWidth + state.dims.labelWidth) / 2) : 0;
     };
     centerStage();
-    viewport.scrollTop = 0;
     if (typeof ResizeObserver === 'undefined') return;
     const observer = new ResizeObserver(centerStage);
     observer.observe(viewport);
     return () => observer.disconnect();
-  }, [state, actualSize]);
+  }, [state, actualSize, highlight]);
 
   return (
     <section className={styles.walkthrough} aria-label={lesson ? 'Step-by-step walkthrough' : 'Waveform preview'}>
@@ -105,30 +98,26 @@ export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; le
       </>}
       <section className={styles.waveform} aria-label="Waveform preview">
         <div className={styles.waveformToolbar}>
-          {stage ? <div className={styles.scaleControls} aria-label="Visible signals">
-            <button type="button" aria-pressed={focusSignals} onClick={() => setFocusSignals(true)}>Stage signals</button>
-            <button type="button" aria-pressed={!focusSignals} onClick={() => setFocusSignals(false)}>All signals</button>
-          </div> : <span>{state.status === 'ready' ? `${state.signals} signals · ${state.steps} steps` : 'Waveform'}</span>}
-          <div className={styles.scaleControls} aria-label="Preview scale">
+          <div className={styles.scaleControls} role="group" aria-label="Preview scale">
             <button type="button" aria-pressed={!actualSize} onClick={() => setActualSize(false)}>Fit</button>
             <button type="button" aria-pressed={actualSize} onClick={() => setActualSize(true)}>100%</button>
           </div>
         </div>
         <div ref={viewportRef} className={styles.waveformViewport} tabIndex={0} aria-label="Scrollable waveform">
           {state.status === 'ready' ? <div className={actualSize ? styles.actualSurface : styles.fitSurface}
-            style={{ width: state.width }}>
-            <img key={state.url} className={styles.waveformImage} src={state.url} width={state.width} height={state.height}
+            style={{ width: state.dims.totalWidth }}>
+            <img key={state.url} className={styles.waveformImage} src={state.url} width={state.dims.totalWidth} height={state.dims.totalHeight}
               alt={`${entry.title} waveform${stage ? ` — ${stage.title}, ${stageLabel.toLowerCase()}` : ''}`}
               onError={() => setState({ status: 'error', message: 'The waveform image could not be displayed.' })} />
-            {state.highlight && <svg className={styles.cycleOverlay} viewBox={`0 0 ${state.width} ${state.height}`} aria-hidden="true"
+            {highlight && <svg className={styles.cycleOverlay} viewBox={`0 0 ${state.dims.totalWidth} ${state.dims.totalHeight}`} aria-hidden="true"
               data-highlight-start={stage?.start} data-highlight-end={stage?.end}>
-              <rect x={state.highlight.x} y={state.highlight.y} width={state.highlight.width} height={state.highlight.height} fill="currentColor" opacity="0.1" />
-              <line x1={state.highlight.x + state.highlight.width} x2={state.highlight.x + state.highlight.width}
-                y1={state.highlight.y} y2={state.highlight.y + state.highlight.height} stroke="currentColor" strokeWidth="2" strokeDasharray="5 3" />
+              <rect x={highlight.x} y={highlight.y} width={highlight.width} height={highlight.height} fill="currentColor" opacity="0.1" />
+              <line x1={highlight.x + highlight.width} x2={highlight.x + highlight.width}
+                y1={highlight.y} y2={highlight.y + highlight.height} stroke="currentColor" strokeWidth="2" strokeDasharray="5 3" />
             </svg>}
             {actualSize && <div className={styles.pinnedLabels} aria-hidden="true"
-              style={{ width: 140, height: state.height, marginTop: -state.height }}>
-              <img className={styles.pinnedLabelImage} src={state.url} width={state.width} height={state.height} alt="" />
+              style={{ width: state.dims.labelWidth, height: state.dims.totalHeight, marginTop: -state.dims.totalHeight }}>
+              <img className={styles.pinnedLabelImage} src={state.url} width={state.dims.totalWidth} height={state.dims.totalHeight} alt="" />
             </div>}
           </div> : state.status === 'error' ? <div className={styles.previewMessage}>
             <strong role="alert">Preview unavailable</strong><p>{state.message}</p>
@@ -136,7 +125,7 @@ export function SamplePreview({ entry, lesson }: { entry: SampleLibraryEntry; le
           </div> : <div className={styles.previewMessage} role="status">Loading waveform…</div>}
         </div>
         {state.status === 'ready' && <div className={styles.previewHint}>
-          {stage ? <><strong>{stageLabel} highlighted.</strong> {lesson?.timingNote ?? 'Columns are clock cycles; signals are sampled at the rising edge on each column’s right boundary.'} The dashed line marks the highlighted interval’s last boundary. {lesson?.overviewFirst && focusSignals && 'Choose All signals for the complete timing annotations.'}</>
+          {stage ? <>{lesson?.timingNote ?? 'Each column is one clock cycle. Signals are sampled at the rising edge on its right boundary.'} The dashed line marks the end of the highlighted interval.</>
             : actualSize ? 'Scroll to explore the waveform. Choose Fit for an overview.' : 'Choose 100% to read signal labels and inspect timing.'}
         </div>}
       </section>

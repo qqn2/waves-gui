@@ -3,9 +3,8 @@ import type { SampleLearningNotes } from './learningTypes';
 /** Adapted controller timing: settling, level handshakes, repeated acquisition, then a result. */
 export const CONVERSION_AVERAGE_LESSONS: Record<string, SampleLearningNotes> = {
   'undulate/conversion-average': {
-    protocol: 'Undulate', level: 'worked', order: 1, overviewFirst: true,
+    protocol: 'Undulate', level: 'worked', order: 1,
     summary: 'Follow a complete measurement batch: wait for settling and readiness, acquire four samples through request/completion handshakes, then publish their average.',
-    objective: 'Connect controller requests, an initial settling counter, repeated instrument handshakes, accumulation, and the point at which a batch result becomes usable.',
     timeUnit: 'position',
     timingNote: 'Columns locate illustrated events; transitions occur at the start of the named position. The break between positions 6 and 7 hides settling counts 2–30. This is not a uniform clock-cycle axis: positions 5–7 represent 32 timer ticks, while all four acquisition handshakes are shown.',
     modelNote: 'Illustrative configurable controller, not a specific chip interface. start is held until the instrument lowers done; done rises when that measurement and its sample are complete. batch_ack is high while idle and again after the final accumulation; this trace lowers it at the first acquisition, after initial settling. Earlier samples and partial sums are not completed batch results. phase and sum expose the controller’s progress for explanation. x means unspecified before the first valid value.',
@@ -56,7 +55,6 @@ export const CONVERSION_AVERAGE_LESSONS: Record<string, SampleLearningNotes> = {
       { name: 'sum', meaning: 'Accumulator after each completed sample is captured: 0x101, 0x201, 0x304, then 0x404. It remains a partial sum until the fourth result.' },
       { name: 'average', meaning: 'Completed four-sample mean, published as 0x101 together with batch_ack. Earlier partial calculations are intentionally unspecified.' },
     ],
-    takeaway: 'One controller request produces four instrument handshakes and one usable batch result. Settling, readiness, request acknowledgement, measurement completion, and result publication are different events.',
     exercise: {
       question: 'If the fourth sample were 0x104 instead of 0x100, what sum and average should appear in position 24? Would batch_ack rise at position 23?',
       answer: 'The first three samples sum to 0x304 (772). Adding 0x104 (260) gives 0x408 (1032), and dividing by four gives 0x102 (258). batch_ack still rises in position 24, after the position-23 completion has been captured into the final sum; the measurement edge alone is not publication of the aggregate.',

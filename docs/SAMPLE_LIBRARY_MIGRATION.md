@@ -38,13 +38,12 @@ existing fundamentals and Undulate examples. Four original APB traces add
 write waits, read waits, back-to-back transfers, and an error after a wait.
 The existing AHB and AXI traces gain staged explanations instead of duplicates.
 
-- APB: write → read → write waits → read waits → back-to-back → error.
+- APB: write → read → write waits → read waits → back-to-back writes → back-to-back reads → error.
 - AHB: separate address/data phases → burst pipelining with BUSY and a wait.
 - AXI: read address/data handshakes → independent write address/data/response.
 
-Each lesson includes an objective, cycle highlights, focused signals with a
-full-signal toggle, signal definitions, a takeaway, a question with a revealed
-answer, and an official Arm reference. Cycle numbers label columns; acceptance
+Each lesson includes cycle highlights, signal definitions, a question with a
+revealed answer, and an official Arm reference. Cycle numbers label columns. Acceptance
 is described at the right-hand rising edge. Preview projections never change
 the source opened in the editor. Full-size previews retain authored hscale and
 keep signal names visible while scrolling.
@@ -88,6 +87,7 @@ learning-pass files are:
 - `public/samples/amba-apb-write-wait.json`
 - `public/samples/amba-apb-read-wait.json`
 - `public/samples/amba-apb-back-to-back.json`
+- `public/samples/amba-apb-back-to-back-reads.json`
 - `public/samples/amba-apb-error.json`
 - `src/sampleLibrary/SampleBrowser.test.tsx`
 - `src/sampleLibrary/catalog.test.ts`
@@ -135,11 +135,11 @@ The trace checks cover actual accepted beats, held stalled payloads, AHB phase
 alignment, FIFO ordering and occupancy, SPI bit decoding, and SAR trial arithmetic.
 Rendering checks preserve authored hscale and verify bus labels in both generic
 and DejaVu Sans fonts without compression or overflow slack. Opening a lesson
-still loads the full source, independent of preview stage or signal filtering.
+loads the full source from any step.
 
 ## Rich Undulate workflows
 
-The collection now has **16 examples**, with two adapted controller sequences
+This pass brought the collection to **16 examples**, with two adapted controller sequences
 listed first in Undulate and the shorter SPI/SAR examples clearly marked Basics.
 The size of a category is not a quality target. A useful example can contain a
 complete multi-stage sequence when that is what makes its behavior understandable.
@@ -162,10 +162,10 @@ Legacy annotation anchors are normalized to supported syntax and logical-pixel
 offsets; tests require every declared arrow to resolve and verify timing bracket
 positions, rather than merely counting retained annotation objects.
 
-These workflows initially show all signals so annotations remain in context.
-Stage filtering keeps node/signal-anchored annotations and full-height timing
-markers, while omitting notes tied to fixed coordinates of the full composition.
-The full source remains unchanged. Stage badges say Positions for schematic or
+Every walkthrough keeps the complete waveform in view as its cycle highlight
+moves, preserving signal order and timing annotations. The sample window can
+be maximized to see more rows and cycles at the authored scale.
+Stage badges say Positions for schematic or
 compressed diagrams, distinguishing column locations from elapsed clock cycles.
 
 ## Later slices

@@ -3,10 +3,9 @@ import type { SampleLearningNotes } from './learningTypes';
 /** Adapted controller sequence: generic interface, normalized rail, schematic timing. */
 export const PROGRAM_SEQUENCE_LESSONS: Record<string, SampleLearningNotes> = {
   'undulate/program-sequence': {
-    protocol: 'Undulate', level: 'worked', order: 2, overviewFirst: true,
+    protocol: 'Undulate', level: 'worked', order: 2,
     timeUnit: 'position',
     summary: 'Follow one accepted write through supply preparation, two bit-programming pulses, recovery, and a later completion interrupt.',
-    objective: 'Separate request acceptance from operation completion, and explain why supply, selection, address, and pulse timing must be coordinated.',
     timingNote: 'Position numbers locate events in this schematic timeline. The // compression marks omit elapsed time; column counts and the two drawn pulse widths are not physical durations. Timing arrows name the setup, programming, and recovery intervals.',
     modelNote: 'Adapted from a programming-controller timing sequence using generic names, addresses, and normalized supply levels. A 32-bit logical word at byte address 0x48 maps to row 0x12; request bits 0 and 1 ask the model to program those bit locations. REQ_READY acknowledges the captured command, not successful programming. The supply is prepared before the request; readback verification, error handling, and device-specific voltage/timing limits are outside this trace.',
     stages: [
@@ -46,7 +45,6 @@ export const PROGRAM_SEQUENCE_LESSONS: Record<string, SampleLearningNotes> = {
       { name: 'BIT', meaning: 'Bit location selected for the current pulse. It changes only while PROG_CLK is low, with setup before the next assertion.' },
       { name: 'PROG_CLK', meaning: 'Two programming pulses for two selected bit locations. This is a controlled pulse output, not a free-running clock or a timing ruler.' },
     ],
-    takeaway: 'A short command handshake can launch a long physical sequence. Follow the captured target and the supply/selection/pulse conditions until DONE; an early acknowledgement proves only that the controller accepted the work.',
     exercise: {
       question: 'Could the host power the programming rail down as soon as REQ_READY asserts at position 5? Could BIT advance while the first pulse is high?',
       answer: 'Neither is valid for this model. REQ_READY only captures the command; the rail is still required for both later pulses and the recovery ordering. BIT must remain stable during an asserted pulse, then change in the low interval with setup before the next pulse. The depicted return to standby happens only after PGM_EN falls and CS_n rises.',
