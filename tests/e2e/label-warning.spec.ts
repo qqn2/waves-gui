@@ -31,9 +31,10 @@ test('explains yellow warnings and widens columns without changing signal timing
   await warning.click();
   await explanation.getByRole('button', { name: 'Increase hscale', exact: true }).click();
   await expect(warning).toHaveCount(0);
+  await expect.poll(async () => JSON.parse(await editor.innerText()).config.hscale)
+    .toBeGreaterThan(before.config.hscale);
   const after = JSON.parse(await editor.innerText());
   expect(after.signal).toEqual(before.signal);
-  expect(after.config.hscale).toBeGreaterThan(before.config.hscale);
   await page.getByRole('button', { name: 'Undo', exact: true }).click();
   await expect(warning).toBeVisible();
 });
