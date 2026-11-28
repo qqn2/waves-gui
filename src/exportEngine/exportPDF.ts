@@ -9,7 +9,7 @@ function bytes(value: string): Uint8Array {
   return encoder.encode(value);
 }
 
-function concat(parts: Uint8Array[]): Uint8Array {
+function concat(parts: Uint8Array[]): Uint8Array<ArrayBuffer> {
   const length = parts.reduce((total, part) => total + part.length, 0);
   const output = new Uint8Array(length);
   let offset = 0;
@@ -25,7 +25,7 @@ export function buildRasterPdf(
   jpeg: Uint8Array,
   pixelWidth: number,
   pixelHeight: number,
-): Uint8Array {
+): Uint8Array<ArrayBuffer> {
   const width = Math.max(1, Math.round(pixelWidth));
   const height = Math.max(1, Math.round(pixelHeight));
   const content = bytes(`q\n${width} 0 0 ${height} 0 0 cm\n/Im0 Do\nQ\n`);

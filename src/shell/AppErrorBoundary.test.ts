@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isReactDispatcherError } from './AppErrorBoundary';
+import { isReactDispatcherError } from './renderError';
 
 describe('AppErrorBoundary recovery guidance', () => {
   it('recognizes Firefox and React invalid-hook dispatcher failures', () => {

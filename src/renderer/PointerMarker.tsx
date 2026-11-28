@@ -184,9 +184,8 @@ export function PointerMarker({
     );
   }
 
-  let signalName = hit.signalId;
+  const signalName = targetSignal.name;
   let current: BitState | null = null;
-  signalName = targetSignal.name;
   if (targetSignal.type === 'bit') current = targetSignal.states[hit.step];
 
   const paintHint =

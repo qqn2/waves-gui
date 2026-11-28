@@ -227,10 +227,9 @@ export function expandWaveToColumns(
   }
   columns.push(...firstCols);
 
-  let top = next;
   let subCycle = false;
   while (stack.length) {
-    top = next;
+    const top = next;
     next = stack.shift()!;
     if (next === '<') {
       subCycle = true;
