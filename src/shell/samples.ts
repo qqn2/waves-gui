@@ -113,6 +113,27 @@ export const SAMPLE_LIBRARY: SampleTreeNode[] = [
         children: [
           {
             kind: 'sample',
+            id: 'amba/ahb/single-read',
+            title: 'Single NONSEQ read',
+            description: 'Accept one address, then read its word on the next rising edge',
+            file: 'amba-ahb-single-read.json',
+          },
+          {
+            kind: 'sample',
+            id: 'amba/ahb/single-write',
+            title: 'Single NONSEQ write',
+            description: 'Match write data to the address accepted one clock earlier',
+            file: 'amba-ahb-single-write.json',
+          },
+          {
+            kind: 'sample',
+            id: 'amba/ahb/error',
+            title: 'Two-cycle ERROR response',
+            description: 'Follow a rejected write and cancel the pending address',
+            file: 'amba-ahb-error.json',
+          },
+          {
+            kind: 'sample',
             id: 'amba/ahb/write',
             title: 'Pipelined writes with a wait',
             description: 'Two writes: a stalled data phase holds the next address, then both advance together',
@@ -124,6 +145,13 @@ export const SAMPLE_LIBRARY: SampleTreeNode[] = [
             title: 'Read burst: BUSY and wait states',
             description: 'Four returned words distinguish a manager’s BUSY slot from a subordinate’s wait',
             file: 'amba-ahb-transfer-types.json',
+          },
+          {
+            kind: 'sample',
+            id: 'amba/ahb/wrap4',
+            title: 'WRAP4 write burst',
+            description: 'Track four words across a wrap boundary and a first-beat wait',
+            file: 'amba-ahb-wrap4.json',
           },
         ],
       },

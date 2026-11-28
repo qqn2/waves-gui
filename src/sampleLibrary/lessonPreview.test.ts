@@ -111,7 +111,7 @@ describe('lesson preview projection', () => {
 describe('guided lesson source consistency', () => {
   it('gives every curated sample a complete walkthrough', () => {
     const ids = collectSampleLeaves().map((entry) => entry.id);
-    expect(Object.keys(SAMPLE_LEARNING_NOTES)).toHaveLength(17);
+    expect(Object.keys(SAMPLE_LEARNING_NOTES)).toHaveLength(21);
     expect(Object.keys(SAMPLE_LEARNING_NOTES).sort()).toEqual(ids.sort());
   });
 

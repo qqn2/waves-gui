@@ -1,0 +1,15 @@
+{
+  "head": { "text": "AHB single write without wait states", "tick": 0 },
+  "config": { "hscale": 3 },
+  "signal": [
+    { "name": "HCLK",   "wave": "P....." },
+    { "name": "HSEL",   "wave": "0.1.0." },
+    { "name": "HTRANS", "wave": "=.=2..", "data": ["IDLE", "NONSEQ", "IDLE"] },
+    { "name": "HADDR",  "wave": "x.=2x.", "data": ["0x40", "0x44"] },
+    { "name": "HWRITE", "wave": "0.10.." },
+    { "name": "HWDATA", "wave": "x..=x.", "data": ["0x55"] },
+    { "name": "HREADY", "wave": "1....." },
+    { "name": "HRESP",  "wave": "0....." }
+  ],
+  "foot": { "text": "Cycle 2 accepts the address and write direction. Cycle 3 delivers 0x55 to 0x40." }
+}

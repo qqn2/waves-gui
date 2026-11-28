@@ -43,6 +43,11 @@ function acceptedCycles(trace: Trace, valid: string, ready: string): number[] {
   return trace[valid].flatMap((value, cycle) => value === '1' && trace[ready][cycle] === '1' ? [cycle] : []);
 }
 
+function ahbAddressEdges(trace: Trace): number[] {
+  return acceptedCycles(trace, 'HSEL', 'HREADY')
+    .filter((cycle) => ['NONSEQ', 'SEQ'].includes(trace.HTRANS[cycle]));
+}
+
 function checkAXIChannel(trace: Trace, channel: string, payloads: string[]): number[] {
   const valid = trace[`${channel}VALID`];
   const ready = trace[`${channel}READY`];
@@ -88,6 +93,53 @@ describe('AMBA teaching trace semantics', () => {
     }
     expect(setup).toHaveLength(1);
     expect(completion).toHaveLength(1);
+  });
+
+  it.each([
+    ['read', '0', 'HRDATA', '0x2A'],
+    ['write', '1', 'HWDATA', '0x55'],
+  ])('AHB single %s accepts one NONSEQ address, then completes its data in an IDLE address slot', (name, direction, data, word) => {
+    const trace = readTrace(`amba-ahb-single-${name}.json`);
+    expect(ahbAddressEdges(trace)).toEqual([2]);
+    expect([trace.HTRANS[2], trace.HADDR[2], trace.HWRITE[2]]).toEqual(['NONSEQ', '0x40', direction]);
+    expect([trace.HTRANS[3], trace.HADDR[3], trace.HSEL[3]]).toEqual(['IDLE', '0x44', '1']);
+    expect(trace[data].slice(2, 5)).toEqual(['x', word, 'x']);
+    expect(new Set(trace.HREADY)).toEqual(new Set(['1']));
+    expect(new Set(trace.HRESP)).toEqual(new Set(['0']));
+  });
+
+  it('AHB reports an ordinary wait, then both ERROR cycles for the first write and cancels the next address', () => {
+    const trace = readTrace('amba-ahb-error.json');
+    expect(ahbAddressEdges(trace)).toEqual([2]);
+    expect([trace.HADDR[2], trace.HWRITE[2], trace.HTRANS[2]]).toEqual(['0x80', '1', 'NONSEQ']);
+    // The visible address in the data phase is the proposed follow-up write.
+    expect(trace.HADDR.slice(3, 6)).toEqual(['0x84', '0x84', '0x84']);
+    expect(trace.HWDATA.slice(3, 6)).toEqual(['0xDEAD', '0xDEAD', '0xDEAD']);
+    expect(trace.HTRANS.slice(3, 6)).toEqual(['NONSEQ', 'NONSEQ', 'IDLE']);
+    expect(trace.HREADY.slice(3, 7)).toEqual(['0', '0', '1', '1']);
+    expect(trace.HRESP.slice(3, 7)).toEqual(['0', '1', '1', '0']);
+  });
+
+  it('AHB WRAP4 wraps four 32-bit writes within one aligned block and holds the first payload during its wait', () => {
+    const trace = readTrace('amba-ahb-wrap4.json');
+    const addressEdges = ahbAddressEdges(trace);
+    expect(addressEdges).toEqual([2, 4, 5, 6]);
+    expect(addressEdges.map((cycle) => trace.HTRANS[cycle])).toEqual(['NONSEQ', 'SEQ', 'SEQ', 'SEQ']);
+    const dataEdges = addressEdges.map((cycle) => trace.HREADY.indexOf('1', cycle + 1));
+    expect(dataEdges).toEqual([4, 5, 6, 7]);
+    expect(dataEdges.map((cycle) => trace.HWDATA[cycle])).toEqual(['0xA1', '0xB2', '0xC3', '0xD4']);
+    const first = 0x38;
+    const blockBase = first - first % 16;
+    for (const [beat, cycle] of addressEdges.entries()) {
+      expect(Number(trace.HADDR[cycle])).toBe(blockBase + (first - blockBase + beat * 4) % 16);
+      expect([trace.HBURST[cycle], trace.HSIZE[cycle], trace.HWRITE[cycle]]).toEqual(['WRAP4', '32-bit', '1']);
+      expect(trace.HRESP[dataEdges[beat]]).toBe('0');
+    }
+    expect(trace.HTRANS[7]).toBe('IDLE');
+    expect(trace.HREADY.flatMap((level, cycle) => level === '0' ? [cycle] : [])).toEqual([3]);
+    for (const lane of ['HTRANS', 'HADDR', 'HSEL', 'HWRITE', 'HBURST', 'HSIZE', 'HWDATA']) {
+      expect(trace[lane][3], lane).toBe(trace[lane][4]);
+    }
   });
 
   it('AHB pipelines two SINGLE writes, retaining the next address during the first data wait', () => {
@@ -180,11 +232,11 @@ describe('AMBA teaching trace semantics', () => {
     }
     expect(accepted).toEqual(['0x20', '0x24', '0x28', '0x2C']);
     expect(completed).toEqual(accepted);
-    expect(addressCycles).toEqual([2, 4, 6, 7]);
-    expect(dataCycles).toEqual([3, 6, 7, 8]);
+    expect(addressCycles).toEqual([2, 4, 5, 7]);
+    expect(dataCycles).toEqual([3, 5, 7, 8]);
     expect(pending).toBeNull();
     expect(busyCycles).toEqual([3]);
-    expect(waits).toEqual([5]);
+    expect(waits).toEqual([6]);
   });
 
   it('AXI write accepts four stable beats, including data before AW, then a single response', () => {

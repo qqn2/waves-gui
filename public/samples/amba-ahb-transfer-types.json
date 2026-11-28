@@ -28,7 +28,7 @@
     },
     {
       "name": "HADDR[31:0]",
-      "wave": "x.=2.3.4x...",
+      "wave": "x.=2.34.x...",
       "data": [
         "0x20",
         "0x24",
@@ -56,7 +56,7 @@
     },
     {
       "name": "HREADY",
-      "wave": "1....01....."
+      "wave": "1.....01...."
     },
     {
       "name": "HRESP",
@@ -64,7 +64,7 @@
     },
     {
       "name": "HRDATA[31:0]",
-      "wave": "x..=x=.=2x..",
+      "wave": "x..=x=x=2x..",
       "data": [
         "0xA1",
         "0xB2",
@@ -74,6 +74,6 @@
     }
   ],
   "foot": {
-    "text": "Read 0x20/24/28/2C \u2192 0xA1/B2/C3/D4. BUSY adds no beat; HREADY=0 holds the current data phase and next address."
+    "text": "BUSY inserts an empty slot. A wait on 0x28 holds the last address, 0x2C, through cycle 7."
   }
 }

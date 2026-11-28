@@ -18,7 +18,7 @@ test.beforeEach(async ({ page }) => {
 test('browses a small AMBA collection, previews without editing, and opens a copy', async ({ page }) => {
   const source = await page.locator('.cm-content').innerText();
   const library = await openLibrary(page);
-  await expect(library.getByRole('option')).toHaveCount(11);
+  await expect(library.getByRole('option')).toHaveCount(15);
   await expect(library.getByRole('heading', { name: 'Step by step' })).toBeVisible();
   await expect(library.getByText(/^(Learning goal|Key idea|Next lesson|Stage signals|All signals)$/)).toHaveCount(0);
   await library.getByRole('button', { name: 'AXI', exact: true }).click();
@@ -101,7 +101,7 @@ test('renders each bundled sample as a real waveform', async ({ page }) => {
   const library = await openLibrary(page);
   await library.getByRole('button', { name: /^All samples/ }).click();
   const options = library.getByRole('option');
-  await expect(options).toHaveCount(17);
+  await expect(options).toHaveCount(21);
   for (const option of await options.all()) {
     await option.click();
     await expect(library.getByRole('img')).toBeVisible();
@@ -171,6 +171,23 @@ test('opens back-to-back reads from the list and follows both completion edges',
   await library.getByRole('button', { name: 'Open copy', exact: true }).click();
   await expect(page.locator('.cm-content')).toContainText('PRDATA');
   await expect(page.locator('.cm-content')).toContainText('0x002A');
+});
+
+test('starts AHB with a single read and walks through a two-cycle error', async ({ page }) => {
+  const library = await openLibrary(page);
+  await library.getByRole('button', { name: 'AHB', exact: true }).click();
+  await expect(library.getByRole('heading', { name: 'AHB single NONSEQ read' })).toBeVisible();
+  await library.getByRole('button', { name: 'Next stage', exact: true }).click();
+  await expect(library.getByLabel('Current stage')).toContainText('0x2A');
+  await library.getByRole('option', { name: /two-cycle ERROR response/i }).click();
+  await library.getByRole('button', { name: /See the first ERROR cycle/ }).click();
+  await expect(library.locator('[data-highlight-start]')).toHaveAttribute('data-highlight-start', '4');
+  await library.getByRole('button', { name: 'Next stage', exact: true }).click();
+  await expect(library.getByLabel('Current stage')).toContainText('0x84 never starts a data phase');
+  await expect(library.getByRole('link', { name: /fig. 5-1/ })).toHaveAttribute('href', /#page=61$/);
+  await library.getByRole('button', { name: 'Open copy', exact: true }).click();
+  await expect(page.locator('.cm-content')).toContainText('HRESP');
+  await expect(page.locator('.cm-content')).toContainText('0xDEAD');
 });
 
 test('teaches the packet and FIFO as two complete fundamentals lessons', async ({ page }) => {
@@ -326,7 +343,7 @@ test('fits narrow screens and keeps learning notes and opening reachable', async
   const library = await openLibrary(page);
   await expect(library.getByRole('button', { name: 'Maximize sample library' })).toBeHidden();
   await library.getByRole('button', { name: 'AHB', exact: true }).click();
-  await expect(library.getByRole('option')).toHaveCount(2);
+  await expect(library.getByRole('option')).toHaveCount(6);
   await library.getByRole('option').last().click();
   await expect(library.getByRole('img')).toBeVisible();
   expect(await library.evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth)).toBe(true);

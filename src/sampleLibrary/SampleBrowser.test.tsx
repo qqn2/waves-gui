@@ -224,9 +224,9 @@ describe('sample browser interactions', () => {
     await act(async () => input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })));
     expect(closed).not.toHaveBeenCalled();
     expect(input.value).toBe('');
-    expect(host.querySelectorAll('[role="option"]')).toHaveLength(11);
+    expect(host.querySelectorAll('[role="option"]')).toHaveLength(15);
     await search('no such sample');
     await click(button('Show all samples'));
-    expect(host.querySelectorAll('[role="option"]')).toHaveLength(17);
+    expect(host.querySelectorAll('[role="option"]')).toHaveLength(21);
   });
 });

@@ -1,5 +1,6 @@
 import { APB_LESSONS } from './apbLessons';
-import { AXI_AHB_LESSONS } from './axiAhbLessons';
+import { AHB_LESSONS } from './ahbLessons';
+import { AXI_LESSONS } from './axiLessons';
 import { FUNDAMENTAL_LESSONS } from './fundamentalLessons';
 import { UNDULATE_LESSONS } from './undulateLessons';
 import { CONVERSION_AVERAGE_LESSONS } from './conversionAverageLesson';
@@ -11,7 +12,8 @@ export type { SampleLearningNotes } from './learningTypes';
 /** A small collection of worked traces, ordered within each learning path. */
 export const SAMPLE_LEARNING_NOTES: Record<string, SampleLearningNotes> = {
   ...APB_LESSONS,
-  ...AXI_AHB_LESSONS,
+  ...AHB_LESSONS,
+  ...AXI_LESSONS,
   ...FUNDAMENTAL_LESSONS,
   ...UNDULATE_LESSONS,
   ...CONVERSION_AVERAGE_LESSONS,

@@ -39,7 +39,7 @@ write waits, read waits, back-to-back transfers, and an error after a wait.
 The existing AHB and AXI traces gain staged explanations instead of duplicates.
 
 - APB: write → read → write waits → read waits → back-to-back writes → back-to-back reads → error.
-- AHB: separate address/data phases → burst pipelining with BUSY and a wait.
+- AHB: single NONSEQ read → single NONSEQ write → two-cycle ERROR → pipelined writes with a wait → INCR reads with BUSY → WRAP4 writes.
 - AXI: read address/data handshakes → independent write address/data/response.
 
 Each lesson includes cycle highlights, signal definitions, a question with a
@@ -79,7 +79,8 @@ learning-pass files are:
 - `src/sampleLibrary/learningTypes.ts`
 - `src/sampleLibrary/learningNotes.ts`
 - `src/sampleLibrary/apbLessons.ts`
-- `src/sampleLibrary/axiAhbLessons.ts`
+- `src/sampleLibrary/ahbLessons.ts`
+- `src/sampleLibrary/axiLessons.ts`
 - `src/sampleLibrary/lessonPreview.ts`
 - `public/samples/amba-apb-read.json`
 - `public/samples/amba-ahb-write.json`
@@ -167,6 +168,20 @@ moves, preserving signal order and timing annotations. The sample window can
 be maximized to see more rows and cycles at the authored scale.
 Stage badges say Positions for schematic or
 compressed diagrams, distinguishing column locations from elapsed clock cycles.
+
+## AHB figure references
+
+The six AHB lessons use the page numbers in Arm IHI 0033C. Each opens with a
+full waveform and links to the corresponding page of the specification.
+
+| Lesson | Arm figure | What to follow |
+| --- | --- | --- |
+| Single NONSEQ read | 3-1, p. 28 | Address acceptance, then the returned word on HRDATA. |
+| Single NONSEQ write | 3-2, p. 28 | The write direction is captured one cycle before HWDATA completes. |
+| Two-cycle ERROR | 5-1, p. 61 | An ordinary wait precedes ERROR. The manager cancels the following address. |
+| Pipelined writes | 3-5, p. 29 | A two-write variation isolates the overlap of one data phase and the next address phase. |
+| INCR reads with BUSY | 3-6, p. 31 | BUSY follows the first address. The subordinate waits on the third word. |
+| WRAP4 writes | 3-8, p. 37 | A first-beat wait holds the pipeline. The address wraps from 0x3C to 0x30. |
 
 ## Later slices
 
