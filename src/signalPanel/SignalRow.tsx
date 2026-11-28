@@ -11,6 +11,8 @@ import { runAfterSourceFlush } from '../codePanel/sourceMutationGuard';
 export interface SignalRowProps {
   signal: Signal;
   zoom: number;
+  /** Label's share of the shared renderer row, in logical pixels. */
+  displayHeight?: number;
   depth: number;
   selected: boolean;
   dropHighlight: boolean;
@@ -26,6 +28,7 @@ export interface SignalRowProps {
 
 function typeBadge(type: Signal['type']): string {
   if (type === 'vector') return 'BUS';
+  if (type === 'analogue') return 'ANA';
   if (type === 'spacer') return '—';
   return 'BIT';
 }
@@ -33,6 +36,7 @@ function typeBadge(type: Signal['type']): string {
 export function SignalRow({
   signal,
   zoom,
+  displayHeight,
   depth,
   selected,
   dropHighlight,
@@ -52,7 +56,7 @@ export function SignalRow({
     if (forceEdit) setEditing(true);
   }, [forceEdit]);
 
-  const h = signal.rowHeight * zoom;
+  const h = (displayHeight ?? signal.rowHeight) * zoom;
   const rowClass = [
     styles.row,
     selected ? styles.rowSelected : '',
@@ -69,6 +73,7 @@ export function SignalRow({
     <div
       className={rowClass}
       data-signal-row="true"
+      data-signal-id={signal.id}
       style={{ height: h, paddingLeft: 8 + depth * 12 }}
       onDragOver={(e) => onDragOver(e, signal.id)}
       onDrop={(e) => onDrop(e, signal.id)}

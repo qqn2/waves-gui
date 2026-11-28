@@ -174,6 +174,41 @@ test('uses SPI sampling edges and SAR decision steps instead of AMBA cycle instr
   await expect(page.locator('.cm-content')).toContainText('"analogue"');
 });
 
+test('keeps opened SAR signal labels aligned with canvas targets after the analogue overlay', async ({ page }) => {
+  const library = await openLibrary(page);
+  await library.getByRole('button', { name: /^Undulate/ }).click();
+  await library.locator('[data-sample-id="undulate/adc-conversion"]').click();
+  await library.getByRole('button', { name: 'Open copy', exact: true }).click();
+  await page.getByTitle('Show or hide source editor', { exact: true }).click();
+  await page.getByRole('button', { name: 'Select', exact: true }).click();
+  const row = (name: string) => page.locator('[data-signal-row="true"]').filter({ hasText: name });
+  await expect(row('HELD (V)')).toContainText('ANA');
+  await expect(row('DAC (V)')).toContainText('ANA');
+  const canvas = page.getByRole('grid', { name: /Waveform editor/ });
+
+  async function selectAtLabelHeight(name: string) {
+    await row(name).scrollIntoViewIfNeeded();
+    const label = await row(name).boundingBox();
+    const grid = await canvas.boundingBox();
+    await canvas.click({ position: { x: 20, y: label!.y + label!.height / 2 - grid!.y } });
+    await expect(row(name)).toHaveClass(/rowSelected/);
+  }
+
+  for (const name of ['BUSY', 'TRIAL[7:0]', 'KEEP', 'EOC', 'DATA[7:0]']) await selectAtLabelHeight(name);
+  await row('DAC (V)').click();
+  await selectAtLabelHeight('DAC (V)');
+  await row('HELD (V)').click();
+  await selectAtLabelHeight('HELD (V)');
+
+  await page.setViewportSize({ width: 1100, height: 650 });
+  await page.getByTitle('Zoom in', { exact: true }).click();
+  await page.getByTitle('Zoom in', { exact: true }).click();
+  const rail = page.getByRole('region', { name: 'Scroll waveform signals vertically' });
+  await rail.evaluate((el) => { el.scrollTop = el.scrollHeight; });
+  await expect.poll(() => rail.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+  for (const name of ['BUSY', 'TRIAL[7:0]', 'KEEP', 'EOC', 'DATA[7:0]']) await selectAtLabelHeight(name);
+});
+
 test('leads Undulate with complete annotated workflows and opens their native YAML', async ({ page }) => {
   const before = await page.locator('.cm-content').innerText();
   const library = await openLibrary(page);

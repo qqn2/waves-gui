@@ -100,9 +100,14 @@ export function hitTest(
 
   const signalById = buildSignalById(diagram.signals);
   const totalSteps = diagram.config.totalSteps;
+  const hitRows = rows.filter((row) => logicalY >= row.y && logicalY < row.y + row.height);
+  // Overlay members share one canvas row. A lane selected in the signal list
+  // must remain the editing target instead of silently painting the first one.
+  const selectedOverlayRow = hitRows.length > 1 && view.activeSignalIds.length === 1
+    ? hitRows.find((row) => row.type === 'analogue' && row.id === view.activeSignalIds[0])
+    : undefined;
 
-  for (const row of rows) {
-    if (logicalY < row.y || logicalY >= row.y + row.height) continue;
+  for (const row of selectedOverlayRow ? [selectedOverlayRow] : hitRows) {
 
     if (row.type === 'group') {
       const raw = Math.floor(logicalX / CELL_WIDTH);

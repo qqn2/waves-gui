@@ -9,6 +9,7 @@ import {
 import { Search, X } from 'lucide-react';
 import { useStore } from '../shared/store';
 import { getSignalRowsTopInsetPx } from '../renderer/renderHeadFoot';
+import { buildRowLayout } from '../renderer/rowLayout';
 import { countSignals } from '../shell/statusUtils';
 import type { Signal, SignalOrGroup } from '../shared/types';
 import type { ScrollSyncHandles } from './scrollSyncTypes';
@@ -46,6 +47,7 @@ function renderTree(
   depth: number,
   activeIds: string[],
   collapsedGroupIds: readonly string[],
+  rowHeights: ReadonlyMap<string, number>,
   dropTargetId: string | null,
   dragHandlers: {
     onDragStart: (e: React.DragEvent, id: string) => void;
@@ -87,6 +89,7 @@ function renderTree(
             depth + 1,
             activeIds,
             collapsedGroupIds,
+            rowHeights,
             dropTargetId,
             dragHandlers,
             renameId,
@@ -100,6 +103,7 @@ function renderTree(
           key={item.id}
           signal={item}
           zoom={zoom}
+          displayHeight={rowHeights.get(item.id)}
           depth={depth}
           selected={activeIds.includes(item.id)}
           dropHighlight={dropTargetId === item.id}
@@ -157,6 +161,14 @@ export function SignalPanel({ scrollSync, panelScrollRef }: SignalPanelProps) {
     ),
     [collapsedGroupIds, filterText, filteredSignals],
   );
+  const rowHeights = useMemo(() => {
+    const rows = buildRowLayout(filteredSignals, filterText.trim() ? [] : collapsedGroupIds);
+    const members = new Map<number, number>();
+    for (const row of rows) members.set(row.y, (members.get(row.y) ?? 0) + 1);
+    // Overlay members share one canvas lane. Give each name its own selectable
+    // slice of that lane instead of adding another full-height row to the list.
+    return new Map(rows.map((row) => [row.id, row.height / members.get(row.y)!]));
+  }, [filteredSignals, filterText, collapsedGroupIds]);
 
   const scrollRef = panelScrollRef;
 
@@ -312,6 +324,7 @@ export function SignalPanel({ scrollSync, panelScrollRef }: SignalPanelProps) {
           0,
           activeIds,
           filterText.trim() ? [] : collapsedGroupIds,
+          rowHeights,
           dropTargetId,
           {
             onDragStart,

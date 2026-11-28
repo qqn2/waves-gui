@@ -3,6 +3,7 @@ import type { BitState, DiagramState, ViewState } from '../shared/types';
 import { CELL_WIDTH, ROW_HEIGHT, TIME_AXIS_HEIGHT } from '../shared/constants';
 import { hitTest } from './hitTest';
 import { buildNodeIndex, parseEdge, resolveEdgeAnchors } from './edgeLayout';
+import { fromUndulateJSON } from '../undulateBridge';
 
 function bitDiagram(steps = 20): DiagramState {
   const states = Array<BitState>(steps).fill('0');
@@ -63,6 +64,34 @@ function defaultView(overrides: Partial<ViewState> = {}): ViewState {
 }
 
 describe('hitTest', () => {
+  function overlayDiagram() {
+    return fromUndulateJSON({ signal: [
+      { name: 'HELD', wave: 's...', analogue: [0.6], overlay: true, vscale: 2 },
+      { name: 'DAC', wave: 's...', analogue: [0.5], period: 2 },
+      { name: 'BUSY', wave: '0.......' },
+    ] });
+  }
+
+  it('targets the selected overlay member using its own timing under zoom and scroll', () => {
+    const diagram = overlayDiagram();
+    const [held, dac, busy] = diagram.signals;
+    const view = defaultView({ activeSignalIds: [dac.id], zoom: 2, scrollX: 20, scrollY: 12 });
+    const hit = hitTest(CELL_WIDTH * 3 * 2 - 20 + 5, TIME_AXIS_HEIGHT + 20, diagram, view);
+    expect(hit).toMatchObject({ signalId: dac.id, signalType: 'analogue', step: 1 });
+    expect(hitTest(10, TIME_AXIS_HEIGHT + 20, diagram, { ...view, activeSignalIds: [held.id] }).signalId)
+      .toBe(held.id);
+    // The shared analogue band is 80 logical pixels high; downstream lanes do not move.
+    expect(hitTest(10, TIME_AXIS_HEIGHT + 80 * 2 - 12 + 10, diagram, view).signalId).toBe(busy.id);
+  });
+
+  it('keeps the first overlay member as the default for no selection, unrelated selection, or multiselection', () => {
+    const diagram = overlayDiagram();
+    const [held, dac, busy] = diagram.signals;
+    for (const activeSignalIds of [[], [busy.id], [held.id, dac.id], [dac.id, busy.id]]) {
+      expect(hitTest(10, TIME_AXIS_HEIGHT + 10, diagram, defaultView({ activeSignalIds })).signalId).toBe(held.id);
+    }
+  });
+
   it('always exposes the fixed time axis hit region', () => {
     const diagram = bitDiagram();
     const hit = hitTest(CELL_WIDTH * 2 + 5, TIME_AXIS_HEIGHT / 2, diagram, defaultView());
