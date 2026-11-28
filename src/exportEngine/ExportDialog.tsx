@@ -5,6 +5,7 @@ import { exportSVG, buildSVGString } from './exportSVG';
 import { exportPDF } from './exportPDF';
 import { exportEPS } from './exportEPS';
 import { exportTerminal } from './exportTerminal';
+import { buildHdlComment, type CommentLanguage } from './hdlComment';
 import {
   exportUndulateJSON,
   exportUndulateTOML,
@@ -36,6 +37,7 @@ export type ExportFormat =
   | 'pdf'
   | 'eps'
   | 'terminal'
+  | 'hdl-comment'
   | 'json'
   | 'undulate-json'
   | 'undulate-yaml'
@@ -78,6 +80,9 @@ export function ExportDialog({
   view,
 }: ExportDialogProps) {
   const [format, setFormat] = useState<ExportFormat>('png');
+  const [language, setLanguage] = useState<CommentLanguage>('systemverilog');
+  const commentRef = useRef<HTMLTextAreaElement>(null);
+  const hdlComment = open && format === 'hdl-comment' ? buildHdlComment(diagram, language) : '';
   const [scale, setScale] = useState(1);
   const [background, setBackground] = useState(defaultBackground);
   const [busy, setBusy] = useState(false);
@@ -102,7 +107,7 @@ export function ExportDialog({
     const dialog = dialogRef.current;
     if (!dialog) return;
     const focusable = () => Array.from(dialog.querySelectorAll<HTMLElement>(
-      'button:not([disabled]), select:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      'button:not([disabled]), select:not([disabled]), input:not([disabled]), textarea, [tabindex]:not([tabindex="-1"])',
     ));
     const first = focusable()[0] ?? dialog;
     first.focus();
@@ -160,6 +165,17 @@ export function ExportDialog({
     setBusy(true);
     setError(null);
     try {
+      if (format === 'hdl-comment') {
+        try {
+          await navigator.clipboard.writeText(hdlComment);
+          setCopied('HDL comment');
+        } catch {
+          commentRef.current?.focus();
+          commentRef.current?.select();
+          setError('The comment is selected. Use your keyboard’s Copy command.');
+        }
+        return;
+      }
       if (format === 'svg') {
         exportSVG(diagram, view);
       } else if (format === 'pdf') {
@@ -192,7 +208,7 @@ export function ExportDialog({
     } finally {
       setBusy(false);
     }
-  }, [background, diagram, format, onClose, scale, view]);
+  }, [background, diagram, format, hdlComment, onClose, scale, view]);
 
   const handleCopyPNG = useCallback(async () => {
     setBusy(true);
@@ -266,7 +282,7 @@ export function ExportDialog({
     >
       <div
         ref={dialogRef}
-        className={styles.dialog}
+        className={format === 'hdl-comment' ? `${styles.dialog} ${styles.commentDialog}` : styles.dialog}
         role="dialog"
         aria-modal="true"
         aria-labelledby="export-dialog-title"
@@ -285,7 +301,11 @@ export function ExportDialog({
             id="export-format"
             className={styles.select}
             value={format}
-            onChange={(e) => setFormat(e.target.value as ExportFormat)}
+            onChange={(e) => {
+              setFormat(e.target.value as ExportFormat);
+              setCopied(null);
+              setError(null);
+            }}
           >
             <option value="png">PNG</option>
             <option value="svg">SVG</option>
@@ -293,6 +313,7 @@ export function ExportDialog({
             <option value="pdf">PDF</option>
             <option value="eps">EPS</option>
             <option value="terminal">Terminal text</option>
+            <option value="hdl-comment">HDL comment (ASCII)</option>
             <option value="json">WaveDrom JSON</option>
             <option value="undulate-json">Undulate JSON</option>
             <option value="undulate-yaml">Undulate YAML</option>
@@ -300,6 +321,27 @@ export function ExportDialog({
             <option value="wavedrom-editor">Open in WaveDrom Editor (online)</option>
           </select>
         </div>
+
+        {format === 'hdl-comment' && (
+          <>
+            <div className={styles.field}>
+              <label className={styles.label} htmlFor="comment-language">Language</label>
+              <select id="comment-language" className={styles.select} value={language}
+                onChange={(event) => {
+                  setLanguage(event.target.value as CommentLanguage);
+                  setCopied(null);
+                  setError(null);
+                }}
+              >
+                <option value="systemverilog">Verilog / SystemVerilog (//)</option>
+                <option value="vhdl">VHDL (--)</option>
+              </select>
+            </div>
+            <label className={styles.label} htmlFor="hdl-comment-preview">Comment preview</label>
+            <textarea id="hdl-comment-preview" ref={commentRef} className={styles.commentPreview}
+              readOnly wrap="off" spellCheck={false} value={hdlComment} />
+          </>
+        )}
 
         {compatibilityFindings.length > 0 && (
           <div className={styles.compatibility} role="status">
@@ -348,11 +390,11 @@ export function ExportDialog({
           </>
         )}
 
-        {error && <p className={styles.error}>{error}</p>}
-        {copied && <p className={styles.copied}>✓ Copied as {copied}!</p>}
+        {error && <p className={styles.error} role="alert">{error}</p>}
+        {copied && <p className={styles.copied} role="status">✓ Copied as {copied}!</p>}
 
         <div className={styles.actions}>
-          {clipboardAvailable && (
+          {clipboardAvailable && format !== 'hdl-comment' && (
             <>
               <button
                 type="button"
@@ -377,7 +419,7 @@ export function ExportDialog({
             </>
           )}
           <button type="button" className={styles.btn} onClick={onClose}>
-            Cancel
+            {format === 'hdl-comment' ? 'Close' : 'Cancel'}
           </button>
           <button
             type="button"
@@ -389,6 +431,7 @@ export function ExportDialog({
               ? 'Exporting…'
               : format === 'wavedrom-editor'
                 ? 'Review warning & open'
+                : format === 'hdl-comment' ? 'Copy HDL comment'
                 : format === 'json' && compatibilityFindings.length > 0
                   ? 'Export compatible subset'
                   : 'Export'}
