@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { findSignal, useStore } from '../shared/store';
+import { useWaveSourceGuide } from '../shared/waveSourceGuide';
 import { CanvasRenderer } from './CanvasRenderer';
 import { hitTest, type HitTestResult } from './hitTest';
 import { buildRowLayout } from './rowLayout';
-import { stepLogicalX, stepLogicalXEnd } from './laneTiming';
+import { stepFromLogicalX, stepLogicalCellWidth, stepLogicalX, stepLogicalXEnd } from './laneTiming';
 import { canvasWheelDelta, clampCanvasScroll, measureCanvasViewport, revealCanvasCell } from './canvasViewport';
 import './WaveformCanvas.css';
 
@@ -116,6 +117,27 @@ export function WaveformCanvas({
   ).filter((row) => row.type === 'bit' || row.type === 'vector' || row.type === 'analogue'),
   [diagram.signals, view.collapsedGroupIds]);
 
+  const sourceCell = useWaveSourceGuide((s) => s.cell);
+  const sourceRow = focusableRows.find((row) => row.id === sourceCell?.lane.signal.id);
+  const scaleX = diagram.config.hscale * view.zoom;
+  const guideBounds = useMemo(() => {
+    if (!sourceCell || !sourceRow) return null;
+    const { lane, step } = sourceCell;
+    return {
+      left: stepLogicalX(lane.signal, step) * scaleX,
+      right: stepLogicalXEnd(lane.signal, step) * scaleX,
+      top: sourceRow.y * view.zoom,
+      bottom: (sourceRow.y + sourceRow.height) * view.zoom,
+    };
+  }, [sourceCell, sourceRow, scaleX, view.zoom]);
+
+  useLayoutEffect(() => {
+    if (!guideBounds) return;
+    const { scrollX: x, scrollY: y } = useStore.getState().view;
+    const scroll = revealCanvasCell(guideBounds, { x, y }, viewport);
+    if (scroll.x !== x || scroll.y !== y) applyScroll(scroll.x, scroll.y);
+  }, [guideBounds, viewport, applyScroll]);
+
   const setKeyboardPosition = useCallback((rowIndex: number, step: number, reveal = true) => {
     const row = focusableRows[rowIndex];
     if (!row) return;
@@ -224,6 +246,33 @@ export function WaveformCanvas({
     [diagram, view, onPointerEvent],
   );
 
+  let sourceOverlay = null;
+  if (sourceCell && guideBounds) {
+    const { lane, step } = sourceCell;
+    const width = guideBounds.right - guideBounds.left;
+    const first = Math.max(0, stepFromLogicalX(view.scrollX / scaleX, lane.signal));
+    let left = stepLogicalX(lane.signal, first) * scaleX - view.scrollX;
+    const symbols = [];
+    for (let i = first; i < lane.cellCount && left < viewport.width; i++) {
+      const cellWidth = stepLogicalCellWidth(lane.signal, i) * scaleX;
+      symbols.push(
+        <span className="waveSourceSymbol" data-active={i === step} key={i}
+          style={{ left, width: cellWidth }}><b>{lane.wave[i % lane.wave.length]}</b></span>,
+      );
+      left += cellWidth;
+    }
+    sourceOverlay = (
+      <div className="waveSourceLayer" aria-hidden="true" style={{ top: viewport.waveformTop }}>
+        <div className="waveSourceRow" style={{
+          top: guideBounds.top - view.scrollY, height: guideBounds.bottom - guideBounds.top,
+        }}>
+          <div className="waveSourceCell" style={{ left: guideBounds.left - view.scrollX, width }} />
+          {symbols}
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="waveformViewport">
       <canvas
@@ -247,6 +296,7 @@ export function WaveformCanvas({
           onContextMenu(e.nativeEvent, hit);
         }}
       />
+      {sourceOverlay}
       <div
         ref={horizontalRailRef}
         className="waveformScrollRail waveformScrollRail--horizontal"

@@ -17,6 +17,10 @@ import {
   type DiagramCodeFormat,
 } from './codeSync';
 import { redoDocument, undoDocument } from './documentHistory';
+import { useStore } from '../shared/store';
+import { useWaveSourceGuide } from '../shared/waveSourceGuide';
+import { waveSourceLanes } from './waveSourceMap';
+import { waveSourceExtension } from './waveSourceExtension';
 import styles from './CodePanel.module.css';
 
 export interface CodeEditorProps {
@@ -74,6 +78,10 @@ function editorTheme(): Extension {
       '.cm-activeLine': {
         backgroundColor: 'color-mix(in srgb, var(--accent, #4a9eff) 8%, transparent)',
       },
+      '.cm-waveSourceChar': {
+        color: 'var(--bg-panel)', backgroundColor: 'var(--accent)',
+        borderRadius: '2px', outline: '1px solid var(--accent)',
+      },
       '.cm-cursor': {
         borderLeftColor: 'var(--text-primary, #e8e8e8)',
       },
@@ -120,6 +128,10 @@ export function CodeEditor({
   const viewRef = useRef<EditorView | null>(null);
   const lintCompartmentRef = useRef(new Compartment());
   const languageCompartmentRef = useRef(new Compartment());
+  const guideCompartment = useRef(new Compartment());
+  const signals = useStore((s) => s.diagram.signals);
+  const draftDirty = useStore((s) => s.view.sourceDraftDirty);
+  const cell = useWaveSourceGuide((s) => s.cell);
   const onChangeRef = useRef(onChange);
   const onBlurRef = useRef(onBlur);
   const syncingRef = useRef(false);
@@ -135,6 +147,7 @@ export function CodeEditor({
       state: EditorState.create({
         doc: code,
         extensions: [
+          guideCompartment.current.of([]),
           lineNumbers(),
           highlightActiveLine(),
           languageCompartmentRef.current.of(codeLanguage(format)),
@@ -191,6 +204,18 @@ export function CodeEditor({
     });
   }, [format]);
 
+  useEffect(() => {
+    const view = viewRef.current;
+    if (!view) return;
+    const lanes = !error && !draftDirty
+      ? waveSourceLanes(view.state.doc.toString(), signals, format)
+      : [];
+    const guide = lanes.length ? waveSourceExtension(view, lanes) : null;
+    view.dispatch({ effects: guideCompartment.current.reconfigure(guide?.extension ?? []) });
+    useWaveSourceGuide.setState({ selectInSource: guide?.selectInSource ?? null });
+    return () => { useWaveSourceGuide.setState({ cell: null, selectInSource: null }); };
+  }, [code, signals, format, error, draftDirty]);
+
   const statusClass = error ? styles.statusError : styles.statusOk;
 
   return (
@@ -201,7 +226,10 @@ export function CodeEditor({
         role={error ? 'alert' : 'status'}
         aria-live="polite"
       >
-        {error ? error : '✓ Valid'}
+        <span>{error ?? '✓ Valid'}</span>
+        {cell && <span className={styles.wavePosition}>
+          {cell.lane.signal.name} · cell {cell.step + 1} · <code>{cell.lane.wave[cell.step % cell.lane.wave.length]}</code>
+        </span>}
       </div>
     </div>
   );

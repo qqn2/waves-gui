@@ -35,12 +35,12 @@ export function stepLogicalWidth(signal: Signal): number {
   return CELL_WIDTH * lanePeriod(signal);
 }
 
-function timingCellWidth(signal: Signal, step: number): number | null {
+export function stepLogicalCellWidth(signal: Signal, step: number): number {
   const timing = signalTiming(signal);
   const cell = timing?.cells[step];
   return timing && cell
     ? CELL_WIDTH * cell.durationTicks / timing.ticksPerStep
-    : null;
+    : stepLogicalWidth(signal);
 }
 
 /** Logical X at the left edge of `step` for this lane (before hscale/zoom). */
@@ -60,7 +60,7 @@ export function stepLogicalX(signal: Signal, step: number): number {
 /** Logical X at the right edge of `step`. */
 export function stepLogicalXEnd(signal: Signal, step: number): number {
   return stepLogicalX(signal, step)
-    + (timingCellWidth(signal, step) ?? stepLogicalWidth(signal));
+    + stepLogicalCellWidth(signal, step);
 }
 
 /** Center of step column in logical coordinates. */
