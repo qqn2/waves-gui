@@ -257,3 +257,13 @@
   flex-direction: column;
   overflow: hidden;
 }
+
+.wavePosition {
+  margin-inline-start: 1em;
+  color: var(--text-primary);
+}
+
+.wavePosition code {
+  color: var(--accent);
+  font-weight: 700;
+}

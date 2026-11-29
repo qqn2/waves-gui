@@ -5,6 +5,7 @@ import {
   TIME_AXIS_HEIGHT,
 } from '../shared/constants';
 import { findSignal, isDocumentDirty, useStore } from '../shared/store';
+import { useWaveSourceGuide } from '../shared/waveSourceGuide';
 import { buildRowLayout } from '../renderer/rowLayout';
 import {
   canvasToLogicalX,
@@ -121,6 +122,7 @@ function applyRectSelection(
 }
 
 function applyClickSelection(hit: HitTestResult, diagram: DiagramState): void {
+  useWaveSourceGuide.getState().selectInSource?.(hit.annotationId ? null : hit.signalId, hit.step);
   if (hit.annotationId) {
     useStore.getState().setActiveAnnotationId(hit.annotationId);
     useStore.getState().setActiveTimingCellIndex(null);

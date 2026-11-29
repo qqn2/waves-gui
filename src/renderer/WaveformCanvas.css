@@ -71,3 +71,45 @@
   z-index: 6;
   background: var(--bg-panel);
 }
+
+.waveSourceLayer {
+  position: absolute;
+  inset: 0 var(--waveform-scrollbar-size) var(--waveform-scrollbar-size) 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.waveSourceRow {
+  position: absolute;
+  width: 100%;
+  overflow: hidden;
+}
+
+.waveSourceCell {
+  position: absolute;
+  inset-block: 0;
+  box-sizing: border-box;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+.waveSourceSymbol {
+  position: absolute;
+  bottom: 0;
+  text-align: center;
+  font: 600 10px/12px ui-monospace, monospace;
+  color: var(--text-secondary);
+}
+
+.waveSourceSymbol b {
+  display: inline-block;
+  min-width: 1.5em;
+  border-radius: 2px;
+  background: var(--bg-panel);
+}
+
+.waveSourceSymbol[data-active="true"] b {
+  color: var(--bg-panel);
+  background: var(--accent);
+}
