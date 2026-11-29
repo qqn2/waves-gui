@@ -79,6 +79,8 @@ browser, including incomplete source edits. Source undo/redo works even while
 the source contains syntax errors. Editing shortcuts include **A** for Edge,
 **T** for Span, and **Shift+T** for Invert.
 
+For an editable SVG, choose **File → Export → SVG → Include editable source**. The image contains the diagram source, including source comments. Open the exported `.svg` through **File → Open document** to edit it again. Saving a reopened SVG updates both its drawing and its embedded source.
+
 ## Product scope
 
 waves-gui is designed for one engineer working locally. Open or create a

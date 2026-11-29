@@ -80,6 +80,7 @@ export function ExportDialog({
   view,
 }: ExportDialogProps) {
   const [format, setFormat] = useState<ExportFormat>('png');
+  const [includeSource, setIncludeSource] = useState(false);
   const [language, setLanguage] = useState<CommentLanguage>('systemverilog');
   const commentRef = useRef<HTMLTextAreaElement>(null);
   const hdlComment = open && format === 'hdl-comment' ? buildHdlComment(diagram, language) : '';
@@ -97,6 +98,7 @@ export function ExportDialog({
         ? document.activeElement
         : null;
       setBackground(defaultBackground());
+      setIncludeSource(false);
       setError(null);
       setCopied(null);
     }
@@ -177,7 +179,7 @@ export function ExportDialog({
         return;
       }
       if (format === 'svg') {
-        exportSVG(diagram, view);
+        exportSVG(diagram, view, includeSource);
       } else if (format === 'pdf') {
         await exportPDF(diagram, view, background);
       } else if (format === 'eps') {
@@ -208,7 +210,7 @@ export function ExportDialog({
     } finally {
       setBusy(false);
     }
-  }, [background, diagram, format, hdlComment, onClose, scale, view]);
+  }, [background, diagram, format, hdlComment, includeSource, onClose, scale, view]);
 
   const handleCopyPNG = useCallback(async () => {
     setBusy(true);
@@ -259,7 +261,7 @@ export function ExportDialog({
     setBusy(true);
     setError(null);
     try {
-      const svgString = buildSVGString(diagram, view);
+      const svgString = buildSVGString(diagram, view, format === 'svg' && includeSource);
       await navigator.clipboard.writeText(svgString);
       setCopied('SVG');
       setTimeout(() => setCopied(null), 2000);
@@ -268,7 +270,7 @@ export function ExportDialog({
     } finally {
       setBusy(false);
     }
-  }, [diagram, view]);
+  }, [diagram, format, includeSource, view]);
 
   if (!open) return null;
 
@@ -321,6 +323,20 @@ export function ExportDialog({
             <option value="wavedrom-editor">Open in WaveDrom Editor (online)</option>
           </select>
         </div>
+
+        {format === 'svg' && (
+          <div className={styles.field}>
+            <label className={styles.sourceOption}>
+              <input type="checkbox" checked={includeSource}
+                aria-describedby="svg-source-hint"
+                onChange={(event) => setIncludeSource(event.target.checked)} />
+              Include editable source
+            </label>
+            <p id="svg-source-hint" className={styles.sourceHint}>
+              Reopen the SVG with File → Open document. Anyone with the SVG can read the source, including comments.
+            </p>
+          </div>
+        )}
 
         {format === 'hdl-comment' && (
           <>

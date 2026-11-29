@@ -59,6 +59,7 @@ import {
   analogueValueRatio,
 } from '../renderer/analogueGeometry';
 import { fillHexForWaveChar } from '../shared/vectorSegments';
+import { checkEditableSvgSize, editableSvgMetadata } from './editableSvgSource';
 
 function esc(s: string): string {
   return s
@@ -810,7 +811,7 @@ function walkSignalSvg(
   return parts.join('\n');
 }
 
-export function buildSVGString(diagram: DiagramState, view: ViewState): string {
+export function buildSVGString(diagram: DiagramState, view: ViewState, includeSource = false): string {
   const dims = computeExportDimensions(diagram, view);
   const rows = buildRowLayout(diagram.signals);
   const contentH = totalContentHeight(rows);
@@ -862,8 +863,8 @@ export function buildSVGString(diagram: DiagramState, view: ViewState): string {
   const edgeSvg = svgEdges(diagram, view, 0);
   if (edgeSvg) waveformParts.push(edgeSvg);
 
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${dims.totalWidth}" height="${dims.totalHeight}" viewBox="0 0 ${dims.totalWidth} ${dims.totalHeight}">
+  const svg = `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${dims.totalWidth}" height="${dims.totalHeight}" viewBox="0 0 ${dims.totalWidth} ${dims.totalHeight}">${includeSource ? '\n  ' + editableSvgMetadata(diagram) : ''}
   <defs>
     <pattern id="hatch-x" width="8" height="8" patternUnits="userSpaceOnUse">
       <path d="M0,8 L8,0" stroke="${esc(X_STROKE)}" stroke-width="1"/>
@@ -875,10 +876,12 @@ export function buildSVGString(diagram: DiagramState, view: ViewState): string {
     ${waveformParts.join('\n')}
   </g>
 </svg>`;
+  if (includeSource) checkEditableSvgSize(new Blob([svg]).size);
+  return svg;
 }
 
-export function exportSVG(diagram: DiagramState, view: ViewState): void {
-  const svg = buildSVGString(diagram, view);
+export function exportSVG(diagram: DiagramState, view: ViewState, includeSource = false): void {
+  const svg = buildSVGString(diagram, view, includeSource);
   const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
   saveAs(blob, `${exportBaseName(view)}.svg`);
 }

@@ -74,7 +74,7 @@ export function switchCurrentDiagramFileFormat(
     if (!name) return;
     const base = name
       .replace(/\.undulate\.(?:json(?:ml)?|ya?ml|toml)$/i, '')
-      .replace(/\.(?:json(?:ml)?|wp|ya?ml|toml)$/i, '');
+      .replace(/\.(?:json(?:ml)?|wp|ya?ml|toml|svg)$/i, '');
     state.view.fileName =
       format === 'undulate-yaml'
         ? `${base}.undulate.yaml`
@@ -295,6 +295,19 @@ function readFileAsText(file: File): Promise<string> {
   });
 }
 
+async function readDiagramFile(file: File, kind: 'document' | 'vcd') {
+  try {
+    if (kind === 'document' && /\.svg$/i.test(file.name)) {
+      const { checkEditableSvgSize, readEditableSvg } = await import('../exportEngine/editableSvgSource');
+      checkEditableSvgSize(file.size);
+      return readEditableSvg(await readFileAsText(file));
+    }
+    return await parseDiagramFile(file, await readFileAsText(file), kind);
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : 'Could not open file' };
+  }
+}
+
 async function openFile(kind: 'document' | 'vcd'): Promise<void> {
   const w = window as FilePickerWindow;
   if (w.showOpenFilePicker) {
@@ -310,13 +323,13 @@ async function openFile(kind: 'document' | 'vcd'): Promise<void> {
               'application/json': ['.json', '.jsonml', '.wp'],
               'application/yaml': ['.yaml', '.yml'],
               'application/toml': ['.toml'],
+              'image/svg+xml': ['.svg'],
             },
           },
         ],
       });
       const file = await handle.getFile();
-      const text = await readFileAsText(file);
-      const parsed = await parseDiagramFile(file, text, kind);
+      const parsed = await readDiagramFile(file, kind);
       if ('error' in parsed) {
         window.alert(parsed.error);
         return;
@@ -344,7 +357,7 @@ async function openFile(kind: 'document' | 'vcd'): Promise<void> {
     input.type = 'file';
     input.accept = kind === 'vcd'
       ? '.vcd,text/plain'
-      : '.json,.jsonml,.wp,.yaml,.yml,.toml,application/json,application/yaml,application/toml';
+      : '.json,.jsonml,.wp,.yaml,.yml,.toml,.svg,application/json,application/yaml,application/toml,image/svg+xml';
     input.onchange = async () => {
       const file = input.files?.[0];
       if (!file) {
@@ -352,8 +365,7 @@ async function openFile(kind: 'document' | 'vcd'): Promise<void> {
         return;
       }
       try {
-        const text = await readFileAsText(file);
-        const parsed = await parseDiagramFile(file, text, kind);
+        const parsed = await readDiagramFile(file, kind);
         if ('error' in parsed) window.alert(parsed.error);
         else {
           if (!confirmDiscardUnsavedWork()) {
@@ -396,6 +408,9 @@ export async function saveDiagramFile(
   useFileStatus.setState({ phase: 'saving', error: null });
   const w = window as FilePickerWindow;
   const format = saveFormatForDiagram(diagram);
+  const targetName = (!options.saveAs && retainedFileHandle?.name) || existingName || '';
+  const saveSvg = /\.svg$/i.test(targetName);
+  const view = useStore.getState().view;
   const suggestedName = existingName?.replace(/\.vcd$/i, '.json') ?? (
     format === 'undulate-yaml' ? 'diagram.undulate.yaml'
       : format === 'undulate-toml' ? 'diagram.undulate.toml'
@@ -403,7 +418,13 @@ export async function saveDiagramFile(
   );
 
   try {
-    const blob = await diagramBlob(diagram, format);
+    let blob: Blob;
+    if (saveSvg) {
+      const { buildSVGString } = await import('../exportEngine/exportSVG');
+      blob = new Blob([buildSVGString(diagram, view, true)], { type: 'image/svg+xml;charset=utf-8' });
+    } else {
+      blob = await diagramBlob(diagram, format);
+    }
     if (session !== fileSession) return;
     if (retainedFileHandle && !options.saveAs) {
       await writeDiagramToHandle(retainedFileHandle, blob);
@@ -417,7 +438,10 @@ export async function saveDiagramFile(
       const handle = await w.showSaveFilePicker({
         suggestedName,
         types: [
-          {
+          saveSvg ? {
+            description: 'Editable SVG',
+            accept: { 'image/svg+xml': ['.svg'] },
+          } : {
             description: 'Waveform document',
             accept: {
               'application/json': ['.json', '.jsonml'],
