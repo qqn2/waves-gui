@@ -49,6 +49,19 @@
   margin-bottom: 14px;
 }
 
+.sourceOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sourceHint {
+  margin: 6px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
 .label {
   display: block;
   margin-bottom: 6px;

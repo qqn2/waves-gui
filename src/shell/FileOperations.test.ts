@@ -14,6 +14,8 @@ import {
 import { DRAFT_STORAGE_KEY, saveDraft } from './soloDesk/localDraft';
 import { useFileStatus } from './fileStatus';
 import { useRecoveryStatus } from './soloDesk/recoveryStatus';
+import { buildSVGString } from '../exportEngine/exportSVG';
+import { readEditableSvg } from '../exportEngine/editableSvgSource';
 
 type PickerWindow = Window & {
   showOpenFilePicker?: () => Promise<FileSystemFileHandle[]>;
@@ -42,6 +44,33 @@ describe('FileOperations', () => {
     delete (window as PickerWindow).showOpenFilePicker;
     delete (window as PickerWindow).showSaveFilePicker;
     vi.restoreAllMocks();
+  });
+
+  it('opens an editable SVG and writes the edited drawing and source back as SVG', async () => {
+    const write = vi.fn();
+    const handle = fileHandle('figure.svg', write);
+    const { diagram, view } = useStore.getState();
+    vi.mocked(handle.getFile).mockResolvedValue(new File([buildSVGString(diagram, view, true)], handle.name));
+    (window as PickerWindow).showOpenFilePicker = vi.fn().mockResolvedValue([handle]);
+    await openDiagramFile();
+    expect(useStore.getState().view.fileName).toBe('figure.svg');
+    useStore.getState().setHscale(3);
+    await saveCurrentDiagramFile();
+    const blob = write.mock.calls[0]![0] as Blob;
+    expect(blob.type).toContain('image/svg+xml');
+    expect(readEditableSvg(await blob.text()).diagram.config.hscale).toBe(3);
+  });
+
+  it('leaves the current diagram intact when an ordinary SVG is opened', async () => {
+    const handle = fileHandle('plain.svg', vi.fn());
+    vi.mocked(handle.getFile).mockResolvedValue(new File(['<svg xmlns="http://www.w3.org/2000/svg"/>'], handle.name));
+    (window as PickerWindow).showOpenFilePicker = vi.fn().mockResolvedValue([handle]);
+    const alert = vi.fn();
+    Object.defineProperty(window, 'alert', { configurable: true, value: alert });
+    const diagram = useStore.getState().diagram;
+    await openDiagramFile();
+    expect(alert).toHaveBeenCalledWith(expect.stringContaining('no editable source'));
+    expect(useStore.getState().diagram).toBe(diagram);
   });
 
   it('keeps the recovery draft and dirty state for fallback downloads', async () => {
