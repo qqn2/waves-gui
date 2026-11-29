@@ -28,6 +28,7 @@ safety boundaries, and intentional exclusions.
 - Import VCD traces through the dedicated **Open VCD** action.
 - Render locally and export SVG, PNG, JPEG, PDF, EPS, terminal text, WaveDrom
   JSON, or Undulate JSON/YAML/TOML.
+- Copy a digital waveform as a Verilog, SystemVerilog, or VHDL comment from **File → Export → HDL comment (ASCII)**.
 - Check compatibility before converting an Undulate document to WaveDrom.
 
 ## Formats
