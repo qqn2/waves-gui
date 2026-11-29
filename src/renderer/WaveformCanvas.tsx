@@ -4,7 +4,7 @@ import { useWaveSourceGuide } from '../shared/waveSourceGuide';
 import { CanvasRenderer } from './CanvasRenderer';
 import { hitTest, type HitTestResult } from './hitTest';
 import { buildRowLayout } from './rowLayout';
-import { stepLogicalX, stepLogicalXEnd } from './laneTiming';
+import { stepFromLogicalX, stepLogicalCellWidth, stepLogicalX, stepLogicalXEnd } from './laneTiming';
 import { canvasWheelDelta, clampCanvasScroll, measureCanvasViewport, revealCanvasCell } from './canvasViewport';
 import './WaveformCanvas.css';
 
@@ -250,19 +250,24 @@ export function WaveformCanvas({
   if (sourceCell && guideBounds) {
     const { lane, step } = sourceCell;
     const width = guideBounds.right - guideBounds.left;
-    const start = stepLogicalX(lane.signal, 0) * scaleX - view.scrollX;
-    const first = Math.max(0, Math.floor(-start / width));
-    const end = Math.min(lane.wave.length, Math.ceil((viewport.width - start) / width));
+    const first = Math.max(0, stepFromLogicalX(view.scrollX / scaleX, lane.signal));
+    let left = stepLogicalX(lane.signal, first) * scaleX - view.scrollX;
+    const symbols = [];
+    for (let i = first; i < lane.cellCount && left < viewport.width; i++) {
+      const cellWidth = stepLogicalCellWidth(lane.signal, i) * scaleX;
+      symbols.push(
+        <span className="waveSourceSymbol" data-active={i === step} key={i}
+          style={{ left, width: cellWidth }}><b>{lane.wave[i % lane.wave.length]}</b></span>,
+      );
+      left += cellWidth;
+    }
     sourceOverlay = (
       <div className="waveSourceLayer" aria-hidden="true" style={{ top: viewport.waveformTop }}>
         <div className="waveSourceRow" style={{
           top: guideBounds.top - view.scrollY, height: guideBounds.bottom - guideBounds.top,
         }}>
           <div className="waveSourceCell" style={{ left: guideBounds.left - view.scrollX, width }} />
-          {lane.wave.slice(first, Math.max(first, end)).split('').map((symbol, i) => (
-            <span className="waveSourceSymbol" data-active={first + i === step} key={first + i}
-              style={{ left: start + (first + i) * width, width }}><b>{symbol}</b></span>
-          ))}
+          {symbols}
         </div>
       </div>
     );

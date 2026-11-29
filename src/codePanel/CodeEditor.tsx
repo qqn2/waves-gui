@@ -207,8 +207,8 @@ export function CodeEditor({
   useEffect(() => {
     const view = viewRef.current;
     if (!view) return;
-    const lanes = format === 'wavedrom' && !error && !draftDirty
-      ? waveSourceLanes(view.state.doc.toString(), signals)
+    const lanes = !error && !draftDirty
+      ? waveSourceLanes(view.state.doc.toString(), signals, format)
       : [];
     const guide = lanes.length ? waveSourceExtension(view, lanes) : null;
     view.dispatch({ effects: guideCompartment.current.reconfigure(guide?.extension ?? []) });
@@ -228,7 +228,7 @@ export function CodeEditor({
       >
         <span>{error ?? '✓ Valid'}</span>
         {cell && <span className={styles.wavePosition}>
-          {cell.lane.signal.name} · cell {cell.step + 1} · <code>{cell.lane.wave[cell.step]}</code>
+          {cell.lane.signal.name} · cell {cell.step + 1} · <code>{cell.lane.wave[cell.step % cell.lane.wave.length]}</code>
         </span>}
       </div>
     </div>

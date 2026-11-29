@@ -1,38 +1,54 @@
 import { tokenize } from 'jju/lib/parse.js';
+import { signalTiming } from '../shared/fineTiming';
 import type { SignalOrGroup } from '../shared/types';
 import type { WaveSourceCell, WaveSourceLane } from '../shared/waveSourceGuide';
 import { decodeWaveDetail } from '../wavedromBridge/waveStringCodec';
+import type { DiagramCodeFormat } from './codeSync';
+import { mappingWaveLiterals, type WaveLiteral } from './mappingWaveSource';
 
-export function waveSourceLanes(code: string, signals: SignalOrGroup[]): WaveSourceLane[] {
-  const lanes: WaveSourceLane[] = [];
+function jsonWaveLiterals(code: string): WaveLiteral[] {
+  const literals: WaveLiteral[] = [];
   let offset = 0;
-  try {
-    for (const token of tokenize(code, { mode: 'json5', reserved_keys: 'throw' })) {
-      const from = offset + 1;
-      offset += token.raw.length;
-      const path: readonly (string | number)[] = token.stack;
-      const wave: unknown = token.value;
-      if (token.type !== 'literal' || path[0] !== 'signal' || path.at(-1) !== 'wave'
-        || typeof wave !== 'string' || !wave.length || /[<>]/.test(wave)
-        || wave !== token.raw.slice(1, -1)) continue;
+  for (const token of tokenize(code, { mode: 'json5', reserved_keys: 'throw' })) {
+    const from = offset + 1;
+    offset += token.raw.length;
+    const path: readonly (string | number)[] = token.stack;
+    const wave: unknown = token.value;
+    if (token.type !== 'literal' || path[0] !== 'signal' || path.at(-1) !== 'wave'
+      || typeof wave !== 'string' || !wave || wave !== token.raw.slice(1, -1)) continue;
+    const indexes = path.slice(1, -1);
+    if (indexes.every((part): part is number => typeof part === 'number')) {
+      // The first item inside each WaveDrom group is its label.
+      literals.push({ wave, from, path: indexes.map((n, i) => i ? n - 1 : n) });
+    }
+  }
+  return literals;
+}
 
-      // WaveDrom groups use their first array entry for the group label.
-      let entries = signals;
-      let signal: SignalOrGroup | undefined;
+export function waveSourceLanes(code: string, signals: SignalOrGroup[], format: DiagramCodeFormat = 'wavedrom'): WaveSourceLane[] {
+  const lanes: WaveSourceLane[] = [];
+  try {
+    const literals = format === 'undulate-yaml' || format === 'undulate-toml'
+      ? mappingWaveLiterals(code, format === 'undulate-toml')
+      : jsonWaveLiterals(code);
+    for (const { path, wave, from } of literals) {
+      let signal = signals[path[0]!];
       const parents: string[] = [];
-      for (let i = 1; i < path.length - 1; i++) {
-        const index = path[i];
-        if (typeof index !== 'number') { signal = undefined; break; }
-        signal = entries[index - (i === 1 ? 0 : 1)];
-        if (i === path.length - 2) break;
+      for (const index of path.slice(1)) {
         if (signal?.type !== 'group') { signal = undefined; break; }
         parents.push(signal.id);
-        entries = signal.children;
+        signal = signal.children[index];
       }
-      if (!signal || (signal.type !== 'bit' && signal.type !== 'vector')
-        || signal.digitalTiming || signal.vectorTiming || signal.sourceWaveData) continue;
-      if (signal.type === 'bit' && decodeWaveDetail(wave).states.length !== wave.length) continue;
-      lanes.push({ signal, wave, from, parents });
+      if (!signal || signal.type === 'group' || signal.type === 'spacer' || /[<>]/.test(wave)) continue;
+      if (format === 'wavedrom' && (signal.sourceWaveData || signal.type === 'analogue')) continue;
+      const repeat = signal.undulateRepeat ?? signal.undulateAnalogueRepeat;
+      const cellCount = wave.length * (repeat?.wave === wave ? repeat.repeat : 1);
+      const timing = signalTiming(signal);
+      if (timing) {
+        if (timing.cells.length !== cellCount) continue;
+      } else if (signal.type === 'bit' && decodeWaveDetail(wave).states.length !== wave.length) continue;
+      if (signal.type === 'analogue' && (signal.analogueCells?.length ?? 0) < cellCount) continue;
+      lanes.push({ signal, wave, from, parents, cellCount });
     }
   } catch {
     return [];

@@ -6,6 +6,8 @@ export interface WaveSourceLane {
   parents: string[];
   wave: string;
   from: number;
+  /** Number of canvas cells represented by this literal, including repeats. */
+  cellCount: number;
 }
 
 export interface WaveSourceCell {
