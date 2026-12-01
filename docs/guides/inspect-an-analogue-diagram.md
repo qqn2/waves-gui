@@ -1,4 +1,4 @@
-# Inspect an analogue diagram
+# Analogue signals
 
 Open **Samples → Undulate → SAR ADC: from voltage to bits**. In the lesson preview, choose **Reject one trial and retain the next** to highlight steps 4–5. The dashed orange `HELD (V)` trace stays at `0.626 V`. The blue `DAC (V)` trace first tries `0.75 V` (`0xC0`), so `KEEP` is `0`. It then tries `0.625 V` (`0xA0`), so `KEEP` is `1`. The overlay lets you compare both trial voltages directly with the held sample. [SAR ADC sample source](../../public/samples/undulate-adc-conversion.json)
 

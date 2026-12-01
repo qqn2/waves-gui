@@ -77,7 +77,7 @@ the source contains syntax errors. Editing shortcuts include **A** for Edge,
 
 For an editable SVG, choose **File → Export → SVG → Include editable source**. The image contains the diagram source, including source comments. Open the exported `.svg` through **File → Open document** to edit it again. Saving a reopened SVG updates both its drawing and its embedded source.
 
-To try the simulation export, open the APB write-with-two-waits sample and select the requester’s address, data, and control signals as DUT inputs. The example receiver drives `PREADY` and `PSLVERR`. With a 10 ns clock, it accepts one write of `0x0000002A` to `0x1000` at 60 ns. [Run the SystemVerilog example](docs/guides/apb-stimulus.md)
+To try the simulation export, open the APB write-with-two-waits sample and select the requester’s address, data, and control signals as DUT inputs. The example receiver drives `PREADY` and `PSLVERR`. With a 10 ns clock, it accepts one write of `0x0000002A` to `0x1000` at 60 ns. [Run the APB example](docs/guides/stimulus-exports.md#apb-example)
 
 ## Product scope
 

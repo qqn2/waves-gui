@@ -1,4 +1,4 @@
-# Import, edit, and retime a VCD
+# VCD files
 
 Save the following trace as `retime-example.vcd`. Its events occur at `0`, `3`, `28`, and `31 ns`, so the original gaps are `3`, `25`, and `3 ns`.
 

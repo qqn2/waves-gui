@@ -1,4 +1,4 @@
-# Set timing and scale
+# Timing and zoom
 
 | Control | Where to find it | What it changes |
 | --- | --- | --- |

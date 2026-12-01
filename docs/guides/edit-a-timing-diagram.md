@@ -1,4 +1,4 @@
-# Edit a timing diagram
+# Edit a diagram
 
 Start the editor using the [Quick start](../../README.md#quick-start) and open `http://localhost:5173`.
 

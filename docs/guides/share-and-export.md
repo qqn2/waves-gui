@@ -1,4 +1,4 @@
-# Share and export a diagram
+# Export formats
 
 ## Put a waveform in HDL or Markdown
 
@@ -22,6 +22,4 @@ Try both with the [no-wait APB write sample](../../public/samples/amba-apb-write
 
 If you started with **File → Open VCD…**, the editor compresses the original trace into event columns. It keeps event order and discards the original timestamps and intervals. The cycle table labels those rows **Event**. Exporting back to VCD uses the selected duration to assign new, equally spaced event columns. [VCD retiming test](../../tests/e2e/vcd-export.spec.ts)
 
-## Generate SystemVerilog stimulus
-
-[Follow the APB stimulus walkthrough](apb-stimulus.md).
+For a SystemVerilog driver, see [Stimulus exports](stimulus-exports.md).

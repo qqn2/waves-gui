@@ -1,4 +1,4 @@
-# Annotate a request and response
+# Arrows and labels
 
 Add a WaveDrom arrow from a request to its response so readers can see which transitions belong together.
 
