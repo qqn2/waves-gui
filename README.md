@@ -39,7 +39,7 @@ safety boundaries, and intentional exclusions.
 | Undulate JSON/JSONML | Yes | Yes |
 | Undulate YAML 1.2 | Yes | Yes |
 | Undulate TOML | Yes | Yes |
-| VCD | Import | Convert to an editable diagram |
+| VCD | Import as event columns | Export a digital trace with a chosen cycle duration |
 | SVG, PNG, JPEG | — | Yes |
 | PDF, EPS | — | Yes |
 
