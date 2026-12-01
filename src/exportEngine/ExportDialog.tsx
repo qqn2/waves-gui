@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { DiagramState, ViewState } from '../shared/types';
 import { exportImage } from './exportImage';
 import { exportSVG, buildSVGString } from './exportSVG';
@@ -11,6 +11,7 @@ import {
   exportUndulateTOML,
   exportUndulateYAML,
   exportWavedromJSON,
+  stringifyWavedromJSON,
 } from './exportJSON';
 import {
   opaqueMixedWaveFindings,
@@ -26,7 +27,6 @@ import {
   exportCanvasToBlob,
 } from './exportCanvas';
 import { drawEdgesOnCanvas } from './exportEdges';
-import { toWavedromJSON } from '../wavedromBridge';
 import { confirmAndOpenInWavedrom } from '../codePanel/openInWavedrom';
 import styles from './ExportDialog.module.css';
 
@@ -38,6 +38,7 @@ export type ExportFormat =
   | 'eps'
   | 'terminal'
   | 'hdl-comment'
+  | 'markdown'
   | 'json'
   | 'undulate-json'
   | 'undulate-yaml'
@@ -49,6 +50,16 @@ export interface ExportDialogProps {
   onClose: () => void;
   diagram: DiagramState;
   view: ViewState;
+}
+
+function exportActionLabel(format: ExportFormat, hasFindings: boolean): string {
+  switch (format) {
+    case 'markdown': return hasFindings ? 'Copy Markdown with warnings' : 'Copy Markdown';
+    case 'hdl-comment': return 'Copy HDL comment';
+    case 'wavedrom-editor': return 'Review warning & open';
+    case 'json': return hasFindings ? 'Export compatible subset' : 'Export';
+    default: return 'Export';
+  }
 }
 
 function defaultBackground(): string {
@@ -82,8 +93,15 @@ export function ExportDialog({
   const [format, setFormat] = useState<ExportFormat>('png');
   const [includeSource, setIncludeSource] = useState(false);
   const [language, setLanguage] = useState<CommentLanguage>('systemverilog');
-  const commentRef = useRef<HTMLTextAreaElement>(null);
-  const hdlComment = open && format === 'hdl-comment' ? buildHdlComment(diagram, language) : '';
+  const previewRef = useRef<HTMLTextAreaElement>(null);
+  const isTextCopy = format === 'hdl-comment' || format === 'markdown';
+  const previewText = useMemo(() => {
+    if (!open) return '';
+    if (format === 'markdown') {
+      return ['```wavedrom', stringifyWavedromJSON(diagram), '```', ''].join('\n');
+    }
+    return format === 'hdl-comment' ? buildHdlComment(diagram, language) : '';
+  }, [diagram, format, language, open]);
   const [scale, setScale] = useState(1);
   const [background, setBackground] = useState(defaultBackground);
   const [busy, setBusy] = useState(false);
@@ -145,7 +163,7 @@ export function ExportDialog({
   const isImage = format === 'png' || format === 'jpg';
   const compatibilityFindings = (() => {
     const findings =
-      format === 'json' || format === 'wavedrom-editor'
+      format === 'json' || format === 'markdown' || format === 'wavedrom-editor'
         ? waveDromCompatibilityFindings(diagram)
         : format === 'undulate-json'
           || format === 'undulate-yaml'
@@ -167,14 +185,15 @@ export function ExportDialog({
     setBusy(true);
     setError(null);
     try {
-      if (format === 'hdl-comment') {
+      if (isTextCopy) {
         try {
-          await navigator.clipboard.writeText(hdlComment);
-          setCopied('HDL comment');
+          await navigator.clipboard.writeText(previewText);
+          setCopied(format === 'markdown' ? 'Markdown' : 'HDL comment');
         } catch {
-          commentRef.current?.focus();
-          commentRef.current?.select();
-          setError('The comment is selected. Use your keyboard’s Copy command.');
+          setCopied(null);
+          previewRef.current?.focus();
+          previewRef.current?.select();
+          setError('The text is selected. Use your keyboard’s Copy command.');
         }
         return;
       }
@@ -195,7 +214,7 @@ export function ExportDialog({
       } else if (format === 'undulate-toml') {
         exportUndulateTOML(diagram, view);
       } else if (format === 'wavedrom-editor') {
-        const code = JSON.stringify(toWavedromJSON(diagram), null, 2);
+        const code = stringifyWavedromJSON(diagram);
         if (!confirmAndOpenInWavedrom(code)) return;
       } else {
         await exportImage(diagram, view, {
@@ -210,7 +229,7 @@ export function ExportDialog({
     } finally {
       setBusy(false);
     }
-  }, [background, diagram, format, hdlComment, includeSource, onClose, scale, view]);
+  }, [background, diagram, format, includeSource, isTextCopy, onClose, previewText, scale, view]);
 
   const handleCopyPNG = useCallback(async () => {
     setBusy(true);
@@ -284,7 +303,7 @@ export function ExportDialog({
     >
       <div
         ref={dialogRef}
-        className={format === 'hdl-comment' ? `${styles.dialog} ${styles.commentDialog}` : styles.dialog}
+        className={isTextCopy ? `${styles.dialog} ${styles.commentDialog}` : styles.dialog}
         role="dialog"
         aria-modal="true"
         aria-labelledby="export-dialog-title"
@@ -317,6 +336,7 @@ export function ExportDialog({
             <option value="terminal">Terminal text</option>
             <option value="hdl-comment">HDL comment (ASCII)</option>
             <option value="json">WaveDrom JSON</option>
+            <option value="markdown">Markdown (WaveDrom block)</option>
             <option value="undulate-json">Undulate JSON</option>
             <option value="undulate-yaml">Undulate YAML</option>
             <option value="undulate-toml">Undulate TOML</option>
@@ -339,23 +359,28 @@ export function ExportDialog({
         )}
 
         {format === 'hdl-comment' && (
+          <div className={styles.field}>
+            <label className={styles.label} htmlFor="comment-language">Language</label>
+            <select id="comment-language" className={styles.select} value={language}
+              onChange={(event) => {
+                setLanguage(event.target.value as CommentLanguage);
+                setCopied(null);
+                setError(null);
+              }}
+            >
+              <option value="systemverilog">Verilog / SystemVerilog (//)</option>
+              <option value="vhdl">VHDL (--)</option>
+            </select>
+          </div>
+        )}
+
+        {isTextCopy && (
           <>
-            <div className={styles.field}>
-              <label className={styles.label} htmlFor="comment-language">Language</label>
-              <select id="comment-language" className={styles.select} value={language}
-                onChange={(event) => {
-                  setLanguage(event.target.value as CommentLanguage);
-                  setCopied(null);
-                  setError(null);
-                }}
-              >
-                <option value="systemverilog">Verilog / SystemVerilog (//)</option>
-                <option value="vhdl">VHDL (--)</option>
-              </select>
-            </div>
-            <label className={styles.label} htmlFor="hdl-comment-preview">Comment preview</label>
-            <textarea id="hdl-comment-preview" ref={commentRef} className={styles.commentPreview}
-              readOnly wrap="off" spellCheck={false} value={hdlComment} />
+            <label className={styles.label} htmlFor={`${format}-preview`}>
+              {format === 'markdown' ? 'Markdown preview' : 'Comment preview'}
+            </label>
+            <textarea id={`${format}-preview`} ref={previewRef} className={styles.commentPreview}
+              readOnly wrap="off" spellCheck={false} value={previewText} />
           </>
         )}
 
@@ -410,7 +435,7 @@ export function ExportDialog({
         {copied && <p className={styles.copied} role="status">✓ Copied as {copied}!</p>}
 
         <div className={styles.actions}>
-          {clipboardAvailable && format !== 'hdl-comment' && (
+          {clipboardAvailable && !isTextCopy && (
             <>
               <button
                 type="button"
@@ -435,7 +460,7 @@ export function ExportDialog({
             </>
           )}
           <button type="button" className={styles.btn} onClick={onClose}>
-            {format === 'hdl-comment' ? 'Close' : 'Cancel'}
+            {isTextCopy ? 'Close' : 'Cancel'}
           </button>
           <button
             type="button"
@@ -443,14 +468,7 @@ export function ExportDialog({
             disabled={busy}
             onClick={() => void handleExport()}
           >
-            {busy
-              ? 'Exporting…'
-              : format === 'wavedrom-editor'
-                ? 'Review warning & open'
-                : format === 'hdl-comment' ? 'Copy HDL comment'
-                : format === 'json' && compatibilityFindings.length > 0
-                  ? 'Export compatible subset'
-                  : 'Export'}
+            {busy ? 'Exporting…' : exportActionLabel(format, compatibilityFindings.length > 0)}
           </button>
         </div>
       </div>
