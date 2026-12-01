@@ -52,6 +52,11 @@
   overflow: auto;
 }
 .tableNote, .tableSummary { font-size: .85rem; }
+.stimInputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 8px 14px; margin: 8px 0; max-height: 23vh; overflow: auto; border: 1px solid var(--border); border-radius: 4px; font: 13px/1.5 var(--font-mono); }
+.stimInputs label { overflow-wrap: anywhere; }
+.stimInputs legend, .stimInputs small { color: var(--text-secondary); }
+.stimClock { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 12px; padding: 0; border: 0; font-size: .85rem; }
+.stimClock legend { margin-bottom: 5px; color: var(--text-secondary); }
 .vcdTiming { display: flex; gap: 12px; }
 .vcdTiming label { flex: 1; }
 .vcdTiming input, .vcdTiming select { margin-top: 5px; }
