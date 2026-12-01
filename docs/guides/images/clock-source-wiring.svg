@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="335" viewBox="0 0 860 335" role="img" aria-labelledby="title desc">
+  <title id="title">Connect the clock for SystemVerilog stimulus</title>
+  <desc id="desc">In generated-clock mode the stimulus module drives the DUT clock and data. In testbench-clock mode a single testbench clock fans out to both modules, while the stimulus module continues to drive only the selected DUT data and control inputs.</desc>
+  <defs>
+    <marker id="clock-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#166889"/></marker>
+    <marker id="data-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#126147"/></marker>
+    <style>
+      text { font-family: sans-serif; fill: #1c3544; }
+      .heading { font-size: 19px; font-weight: 700; }
+      .module { font-family: monospace; font-size: 15px; font-weight: 600; }
+      .note { font-size: 14px; }
+      .clock { stroke: #166889; fill: none; stroke-width: 2.4; marker-end: url(#clock-arrow); }
+      .data { stroke: #126147; fill: none; stroke-width: 2.4; marker-end: url(#data-arrow); }
+      .box { fill: #f1f6f8; stroke: #7d959f; stroke-width: 1.2; }
+    </style>
+  </defs>
+  <rect width="860" height="335" rx="8" fill="white"/>
+  <text class="heading" x="22" y="31">Generate clock</text>
+  <rect class="box" x="22" y="52" width="201" height="66" rx="6"/>
+  <text class="module" x="42" y="81">waves_stimulus</text>
+  <text class="note" x="42" y="104">Clock source and driver</text>
+  <rect class="box" x="623" y="52" width="215" height="66" rx="6"/>
+  <text class="module" x="645" y="79">DUT</text>
+  <text class="note" x="645" y="102">APB receiver</text>
+  <path class="clock" d="M223 72 H621"/>
+  <text class="note" x="339" y="65">Generated clk → PCLK</text>
+  <path class="data" d="M223 106 H621"/>
+  <text class="note" x="316" y="99">Selected address, data and control</text>
+  <path d="M22 145H838" stroke="#d0dce0"/>
+  <text class="heading" x="22" y="176">Use my testbench clock</text>
+  <rect class="box" x="22" y="202" width="144" height="49" rx="6"/>
+  <text class="module" x="38" y="232">Testbench clk</text>
+  <rect class="box" x="283" y="253" width="193" height="58" rx="6"/>
+  <text class="module" x="303" y="278">waves_stimulus</text>
+  <text class="note" x="303" y="298">Samples the clock input</text>
+  <rect class="box" x="623" y="202" width="215" height="109" rx="6"/>
+  <text class="module" x="645" y="245">DUT</text>
+  <text class="note" x="645" y="269">APB receiver</text>
+  <path class="clock" d="M166 225 H621"/>
+  <text class="note" x="339" y="217">Shared clock → PCLK</text>
+  <path class="clock" d="M213 225 V282 H281"/>
+  <circle cx="213" cy="225" r="3.5" fill="#166889"/>
+  <text class="note" x="220" y="276">clk</text>
+  <path class="data" d="M476 282 H621"/>
+  <text class="note" x="496" y="274">Selected inputs</text>
+</svg>

@@ -1,8 +1,6 @@
 # waves-gui
 
-A browser-based visual editor for **WaveDrom and Undulate timing diagrams**.
-Draw digital and analogue waveforms, edit structured annotations, keep the
-source synchronized, and export publication-ready diagrams without a backend.
+A browser-based visual editor for **WaveDrom and Undulate timing diagrams**. Draw digital and analogue waveforms, edit their source alongside the canvas, and use the same diagram to document an interface, inspect signal values in a spreadsheet, or drive a simulation.
 
 waves-gui supports the documented declarative waveform features of WaveDrom
 and the pinned Undulate revision. See
@@ -12,37 +10,34 @@ safety boundaries, and intentional exclusions.
 > This is an independent community project. It is not affiliated with or
 > endorsed by WaveDrom, Undulate, or their maintainers.
 
+[Read the user guide](docs/guides/README.md) for worked examples of editing a diagram, following an analogue conversion, choosing an export, and simulating an APB handshake.
+
 ## Highlights
 
-- Paint digital, clock, bus, metastability, impulse, and held-edge states.
-- Create and paint analogue step, capacitive, sampled-curve, hold,
-  metastability, and impulse cells.
-- Edit integer sub-step timing, repeat, per-cell periods, duty cycles, phase,
-  and digital or analogue slew.
-- Create text, line, compression, and structured-arrow annotations directly on
-  the canvas.
-- Edit signal values, timing, styles, overlays, sampled points, and annotation
-  anchors through inspectors.
-- Keep visual edits and JSON, JSONML, YAML, or TOML source synchronized, with
-  undo, redo, autosave, and browser-local crash recovery.
-- Import VCD traces through the dedicated **Open VCD** action.
-- Export selected DUT inputs as fixed-cycle SystemVerilog stimulus and choose a generated or testbench clock.
-- Render locally and export SVG, PNG, JPEG, PDF, EPS, WaveDrom
-  JSON, or Undulate JSON/YAML/TOML.
-- Copy a digital waveform as a Verilog, SystemVerilog, or VHDL comment from **File → Export → HDL comment (ASCII)**.
+- Paint digital signals, clocks, and labeled buses. Undulate extensions add analogue steps and sampled curves, capacitive transitions, metastability, impulses, and held edges.
+- Adjust per-cell periods, duty cycles, phase, repeat counts, sub-step timing, and slew. Add text, lines, compression marks, and dependency arrows on the canvas, then refine their anchors in the inspector.
+- Open **Source** and choose **Select** to follow a wave string in either direction. Place the caret on a character to highlight its waveform cell, or click a cell to select its character. This works with WaveDrom JSON and Undulate JSON, YAML, and TOML.
+- Keep visual and source edits synchronized with undo, redo, autosave, and browser-local crash recovery.
 - Check compatibility before converting an Undulate document to WaveDrom.
 
 ## Formats
 
-| Format | Open and edit | Save/export |
+Use **File → Open document** for diagram files and editable SVGs, **File → Open VCD** for traces, and **File → Export** for the outputs below.
+
+| Format | Open and edit | Save, export, or copy |
 | --- | --- | --- |
 | WaveDrom JSON/JSON5/JSONML | Yes | Yes |
 | Undulate JSON/JSONML | Yes | Yes |
 | Undulate YAML 1.2 | Yes | Yes |
 | Undulate TOML | Yes | Yes |
-| VCD | Import as event columns | Export a digital trace with a chosen cycle duration |
-| SVG, PNG, JPEG | — | Yes |
-| PDF, EPS | — | Yes |
+| SVG | Reopen SVGs exported with **Include editable source** | Export a drawing with optional embedded diagram source |
+| PNG, JPEG | — | Export a raster image |
+| PDF, EPS | — | Export the rendered diagram as a single-page PDF or Level 2 EPS |
+| HDL comment (ASCII) | — | Copy a digital waveform as an aligned Verilog/SystemVerilog (`//`) or VHDL (`--`) comment |
+| Markdown (WaveDrom block) | — | Copy a fenced `wavedrom` block for a compatible renderer, such as Obsidian with its WaveDrom plugin enabled |
+| Cycle table (CSV / TSV) | — | Download one row per cycle and one column per signal, sampled just before the cycle’s right edge |
+| VCD | Import changes as event columns | Export digital value changes, including clock edges, with a chosen cycle duration and time unit. Imported event columns receive new timing on export |
+| Digital stimulus (SystemVerilog) | — | Replay selected DUT inputs on a fixed cycle schedule using a generated clock or the testbench clock |
 
 The Undulate toggle enables extension authoring. Turning it off offers explicit
 choices when the document contains features that WaveDrom cannot represent:
@@ -81,6 +76,8 @@ the source contains syntax errors. Editing shortcuts include **A** for Edge,
 **T** for Span, and **Shift+T** for Invert.
 
 For an editable SVG, choose **File → Export → SVG → Include editable source**. The image contains the diagram source, including source comments. Open the exported `.svg` through **File → Open document** to edit it again. Saving a reopened SVG updates both its drawing and its embedded source.
+
+To try the simulation export, open the APB write-with-two-waits sample and select the requester’s address, data, and control signals as DUT inputs. The example receiver drives `PREADY` and `PSLVERR`. With a 10 ns clock, it accepts one write of `0x0000002A` to `0x1000` at 60 ns. [Run the SystemVerilog example](docs/guides/apb-stimulus.md)
 
 ## Product scope
 
@@ -138,8 +135,7 @@ JSON / JSONML / YAML / TOML / VCD
 - `src/codePanel/` contains the lazy-loaded CodeMirror editor and local preview.
 - `src/shell/` provides file operations, layout, inspectors, autosave, and
   recent filenames.
-- `src/exportEngine/` creates downloadable source, image, document, and
-  terminal output.
+- `src/exportEngine/` renders images and documents, formats clipboard text, and generates cycle tables, VCD traces, and SystemVerilog stimulus.
 
 ## Development and tests
 
