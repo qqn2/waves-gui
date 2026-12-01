@@ -28,6 +28,7 @@ import {
 } from './exportCanvas';
 import { drawEdgesOnCanvas } from './exportEdges';
 import { confirmAndOpenInWavedrom } from '../codePanel/openInWavedrom';
+import { CycleTableExport } from './CycleTableExport';
 import styles from './ExportDialog.module.css';
 
 export type ExportFormat =
@@ -39,6 +40,7 @@ export type ExportFormat =
   | 'terminal'
   | 'hdl-comment'
   | 'markdown'
+  | 'cycle-table'
   | 'json'
   | 'undulate-json'
   | 'undulate-yaml'
@@ -216,7 +218,7 @@ export function ExportDialog({
       } else if (format === 'wavedrom-editor') {
         const code = stringifyWavedromJSON(diagram);
         if (!confirmAndOpenInWavedrom(code)) return;
-      } else {
+      } else if (format === 'png' || format === 'jpg') {
         await exportImage(diagram, view, {
           format,
           scale,
@@ -303,7 +305,7 @@ export function ExportDialog({
     >
       <div
         ref={dialogRef}
-        className={isTextCopy ? `${styles.dialog} ${styles.commentDialog}` : styles.dialog}
+        className={`${styles.dialog} ${format === 'cycle-table' ? styles.tableDialog : isTextCopy ? styles.commentDialog : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="export-dialog-title"
@@ -337,6 +339,7 @@ export function ExportDialog({
             <option value="hdl-comment">HDL comment (ASCII)</option>
             <option value="json">WaveDrom JSON</option>
             <option value="markdown">Markdown (WaveDrom block)</option>
+            <option value="cycle-table">Cycle table (CSV / TSV)</option>
             <option value="undulate-json">Undulate JSON</option>
             <option value="undulate-yaml">Undulate YAML</option>
             <option value="undulate-toml">Undulate TOML</option>
@@ -434,7 +437,7 @@ export function ExportDialog({
         {error && <p className={styles.error} role="alert">{error}</p>}
         {copied && <p className={styles.copied} role="status">✓ Copied as {copied}!</p>}
 
-        <div className={styles.actions}>
+        {format === 'cycle-table' ? <CycleTableExport diagram={diagram} view={view} onClose={onClose} /> : <div className={styles.actions}>
           {clipboardAvailable && !isTextCopy && (
             <>
               <button
@@ -470,7 +473,7 @@ export function ExportDialog({
           >
             {busy ? 'Exporting…' : exportActionLabel(format, compatibilityFindings.length > 0)}
           </button>
-        </div>
+        </div>}
       </div>
     </div>
   );
