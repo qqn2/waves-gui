@@ -68,11 +68,9 @@ function sampleLane(signal: Signal, count: number): Sample[] {
   });
 }
 
-export function buildCycleTable(diagram: DiagramState): CycleTable {
-  let extent = diagram.config.totalSteps;
-  const headers = [diagram.compatibility?.importMode === 'event-compressed-vcd' ? 'Event' : 'Cycle'];
-  const used = new Set(headers);
-  const lanes: Signal[] = [];
+export function cycleTableLanes(diagram: DiagramState) {
+  const used = new Set([diagram.compatibility?.importMode === 'event-compressed-vcd' ? 'Event' : 'Cycle']);
+  const lanes: { name: string; signal: Signal }[] = [];
   function visit(items: SignalOrGroup[], parents: string[]) {
     for (const item of items) {
       if (item.type === 'spacer') continue;
@@ -85,26 +83,32 @@ export function buildCycleTable(diagram: DiagramState): CycleTable {
       let name = base;
       for (let suffix = 2; used.has(name); suffix++) name = `${base} (${suffix})`;
       used.add(name);
-      headers.push(name);
-      lanes.push(item);
-      // A period-bearing lane retains its source cell count. Its last edge can
-      // extend beyond the base grid even when the editor has only a few steps.
-      if (!isSubcycleWaveLane(item)) {
-        const timing = signalTiming(item);
-        const end = timing
-          ? (timingDurationTicks(timing) - timing.phaseTicks) / timing.ticksPerStep
-          : signalDurationTicks(item, 1) * (item.period ?? 1) - (item.phase ?? 0);
-        extent = Math.max(extent, Math.ceil(end));
-      }
+      lanes.push({ name, signal: item });
     }
   }
   visit(diagram.signals, []);
+  return lanes;
+}
+
+export function buildCycleTable(diagram: DiagramState, lanes = cycleTableLanes(diagram)): CycleTable {
+  const index = diagram.compatibility?.importMode === 'event-compressed-vcd' ? 'Event' : 'Cycle';
+  const headers = [index, ...lanes.map(lane => lane.name)];
+  let extent = diagram.config.totalSteps;
+  // A stretched or phase-shifted lane can extend beyond the base grid.
+  for (const { signal } of lanes) {
+    if (isSubcycleWaveLane(signal)) continue;
+    const timing = signalTiming(signal);
+    const end = timing
+      ? (timingDurationTicks(timing) - timing.phaseTicks) / timing.ticksPerStep
+      : signalDurationTicks(signal, 1) * (signal.period ?? 1) - (signal.phase ?? 0);
+    extent = Math.max(extent, Math.ceil(end));
+  }
   const count = Math.min(extent, MAX_TOTAL_STEPS);
   const rows = Array.from({ length: count }, (_, i) => [String(i)]);
   let hasUnavailable = false;
   let hasGaps = false;
-  for (const lane of lanes) {
-    const values = sampleLane(lane, count);
+  for (const { signal } of lanes) {
+    const values = sampleLane(signal, count);
     hasUnavailable ||= values.includes(unavailable);
     hasGaps ||= values.includes(gap);
     rows.forEach((row, i) => {

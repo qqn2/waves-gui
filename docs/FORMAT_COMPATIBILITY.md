@@ -46,6 +46,27 @@ Conversion changes the subsequent save format and detaches an incompatible
 retained file handle so the original file is not overwritten with another
 syntax.
 
+## SystemVerilog stimulus
+
+**File → Export → Digital stimulus** generates a simulation module named `waves_stimulus`. Each selected DUT input gets a `drive_` output. Both modes replay the diagram’s right-edge samples in a fixed cycle sequence. Cycle 0 values are driven at startup. Subsequent rows advance on falling edges, and `done` rises on the falling edge after the final rising-edge sample. Unselected responses belong to the DUT.
+
+- **Generate clock** makes `clk` an output. Enter the period in nanoseconds and connect `clk` to the DUT. The first rising edge occurs after one full period.
+- **Use my testbench clock** makes `clk` an input. Connect the same clock to the driver and the DUT. The driver waits for a known low level before counting the first rising edge. It follows the supplied edges, including changes of period and pauses. Either mode works with a diagram containing only data lanes.
+
+An explicit bit range sets the port width. Other bus widths come from their sampled numeric labels, including leading hexadecimal or binary zeroes. X and Z are preserved. Blank samples drive X. A symbolic label on a selected input needs a numeric replacement before export.
+
+To compare both modes, open the APB write-with-two-waits sample and select PSEL, PENABLE, PWRITE, PADDR and PWDATA. Download each mode into the repository root, using 10 ns for the generated clock. The fixture supplies matching testbench clock edges.
+
+```sh
+mkdir -p .run/generated .run/testbench
+iverilog -g2012 -s tb -o .run/generated/handshake.vvp amba-apb-write-wait_stim.sv tests/fixtures/stimulus/apb_wait_tb.sv
+(cd .run/generated && vvp handshake.vvp)
+iverilog -g2012 -DTESTBENCH_CLOCK -s tb -o .run/testbench/handshake.vvp amba-apb-write-wait_stim_tbclk.sv tests/fixtures/stimulus/apb_wait_tb.sv
+(cd .run/testbench && vvp handshake.vvp)
+```
+
+The receiver checks two wait edges and captures one write to `0x1000` at 60 ns. The testbench writes `apb-handshake.vcd`.
+
 ## Waveform support
 
 WaveDrom support includes digital, clock, bus, grouped and spacer lanes;

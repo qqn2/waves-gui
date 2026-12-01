@@ -26,6 +26,7 @@ safety boundaries, and intentional exclusions.
 - Keep visual edits and JSON, JSONML, YAML, or TOML source synchronized, with
   undo, redo, autosave, and browser-local crash recovery.
 - Import VCD traces through the dedicated **Open VCD** action.
+- Export selected DUT inputs as fixed-cycle SystemVerilog stimulus and choose a generated or testbench clock.
 - Render locally and export SVG, PNG, JPEG, PDF, EPS, WaveDrom
   JSON, or Undulate JSON/YAML/TOML.
 - Copy a digital waveform as a Verilog, SystemVerilog, or VHDL comment from **File → Export → HDL comment (ASCII)**.

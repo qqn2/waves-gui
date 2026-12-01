@@ -29,6 +29,7 @@ import { drawEdgesOnCanvas } from './exportEdges';
 import { confirmAndOpenInWavedrom } from '../codePanel/openInWavedrom';
 import { CycleTableExport } from './CycleTableExport';
 import { VcdExport } from './VcdExport';
+import { StimulusExport } from './StimulusExport';
 import styles from './ExportDialog.module.css';
 
 export type ExportFormat =
@@ -41,6 +42,7 @@ export type ExportFormat =
   | 'markdown'
   | 'cycle-table'
   | 'vcd'
+  | 'stimulus'
   | 'json'
   | 'undulate-json'
   | 'undulate-yaml'
@@ -302,7 +304,7 @@ export function ExportDialog({
     >
       <div
         ref={dialogRef}
-        className={`${styles.dialog} ${format === 'cycle-table' || format === 'vcd' ? styles.tableDialog : isTextCopy ? styles.commentDialog : ''}`}
+        className={`${styles.dialog} ${['cycle-table', 'vcd', 'stimulus'].includes(format) ? styles.tableDialog : isTextCopy ? styles.commentDialog : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby="export-dialog-title"
@@ -337,6 +339,7 @@ export function ExportDialog({
             <option value="markdown">Markdown (WaveDrom block)</option>
             <option value="cycle-table">Cycle table (CSV / TSV)</option>
             <option value="vcd">VCD (digital waveform)</option>
+            <option value="stimulus">Digital stimulus (SystemVerilog)</option>
             <option value="undulate-json">Undulate JSON</option>
             <option value="undulate-yaml">Undulate YAML</option>
             <option value="undulate-toml">Undulate TOML</option>
@@ -434,7 +437,8 @@ export function ExportDialog({
         {error && <p className={styles.error} role="alert">{error}</p>}
         {copied && <p className={styles.copied} role="status">✓ Copied as {copied}!</p>}
 
-        {format === 'vcd' ? <VcdExport diagram={diagram} view={view} onClose={onClose} />
+        {format === 'stimulus' ? <StimulusExport diagram={diagram} view={view} onClose={onClose} />
+          : format === 'vcd' ? <VcdExport diagram={diagram} view={view} onClose={onClose} />
           : format === 'cycle-table' ? <CycleTableExport diagram={diagram} view={view} onClose={onClose} /> : <div className={styles.actions}>
           {clipboardAvailable && !isTextCopy && (
             <>
