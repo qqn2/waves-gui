@@ -45,6 +45,26 @@
   font: 13px/1.6 ui-monospace, monospace;
 }
 
+.tableDialog {
+  box-sizing: border-box;
+  width: min(960px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+}
+.tableNote, .tableSummary { font-size: .85rem; }
+.tableNote { color: var(--text-secondary); margin: 8px 0 14px; }
+.tableSummary, .tableSummary div { display: flex; align-items: center; gap: 8px; }
+.tableSummary { justify-content: space-between; margin: 8px 0; }
+.tableScroll { overflow: auto; max-height: 45vh; border: 1px solid var(--border); border-radius: 4px; }
+.cycleTable { border-spacing: 0; width: 100%; font: 13px/1.45 var(--font-mono); }
+.cycleTable th, .cycleTable td { text-align: left; white-space: pre; padding: 5px 9px; border-bottom: 1px solid var(--border); }
+.cycleTable thead th { position: sticky; top: 0; z-index: 1; background: var(--bg-app); }
+.cycleTable tbody th { position: sticky; left: 0; background: var(--bg-panel); }
+.cycleTable thead th:first-child { left: 0; z-index: 2; }
+.cycleTable tr:last-child td, .cycleTable tbody tr:last-child th { border-bottom: 0; }
+.cycleTable tbody tr[data-selected="true"] > * { background: color-mix(in srgb, var(--accent) 18%, var(--bg-panel)); }
+.cycleTable th button { color: var(--accent-ink); font: inherit; font-weight: bold; cursor: pointer; background: none; border: 0; padding: 1px 6px; }
+
 .field {
   margin-bottom: 14px;
 }
