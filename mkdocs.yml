@@ -1,0 +1,37 @@
+site_name: waves-gui user guide
+site_url: https://qqn2.github.io/waves-gui/
+repo_url: https://github.com/qqn2/waves-gui
+edit_uri: ''
+docs_dir: docs/guides
+site_dir: .run/pages
+use_directory_urls: false
+strict: true
+theme:
+  name: readthedocs
+  highlightjs: false
+plugins:
+  - search
+hooks:
+  - scripts/docs_links.py
+watch:
+  - README.md
+  - docs/FORMAT_COMPATIBILITY.md
+validation:
+  links:
+    not_found: warn
+    anchors: warn
+nav:
+  - Start here: README.md
+  - Editing:
+      - Edit a diagram: edit-a-timing-diagram.md
+      - Arrows and labels: annotate-a-handshake.md
+      - Timing and zoom: timing-and-scale.md
+      - Analogue signals: inspect-an-analogue-diagram.md
+  - Files and exports:
+      - Open and save files: working-with-files.md
+      - Export formats: share-and-export.md
+      - VCD files: import-and-retime-vcd.md
+  - Stimulus exports: stimulus-exports.md
+  - Reference:
+      - Format compatibility: format-compatibility.md
+      - Project README: project.md

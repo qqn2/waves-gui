@@ -10,7 +10,7 @@ safety boundaries, and intentional exclusions.
 > This is an independent community project. It is not affiliated with or
 > endorsed by WaveDrom, Undulate, or their maintainers.
 
-[Read the user guide](docs/guides/README.md) for worked examples of editing a diagram, following an analogue conversion, choosing an export, and simulating an APB handshake.
+[Read the user guide](https://qqn2.github.io/waves-gui/) for worked examples of editing a diagram, following an analogue conversion, choosing an export, and simulating an APB handshake. You can also open it from **Help & About → User guide**.
 
 ## Highlights
 
@@ -155,6 +155,20 @@ Install browser binaries once with
 hygiene.
 
 ## Deployment
+
+### User guide on GitHub Pages
+
+The guide uses the Markdown and figures in [docs/guides](docs/guides/README.md). To preview it locally, run these commands from the repository root.
+
+```sh
+python3 -m venv .run/docs-venv
+.run/docs-venv/bin/python -m pip install 'mkdocs==1.6.1'
+.run/docs-venv/bin/python -m mkdocs serve
+```
+
+To publish an update from `master`, run `.run/docs-venv/bin/python -m mkdocs gh-deploy --strict --message "Publish user guide from {sha}"`. MkDocs builds the site and pushes the HTML to the `gh-pages` branch. The Pages publishing source is the root of that branch.
+
+### Editor on Cloudflare
 
 The repository defines an assets-only Cloudflare Worker in `wrangler.jsonc`;
 it has no Worker script or backend. `public/_headers` is copied into the build

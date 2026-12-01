@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { BUILD_LABEL } from '../shared/buildInfo';
 import { EDITING_SHORTCUTS, PAINT_VALUE_SHORTCUTS } from '../shared/shortcuts';
-import { Bug, ExternalLink, FileText, GitBranch, ShieldCheck, X } from 'lucide-react';
+import { BookOpen, Bug, ExternalLink, FileText, GitBranch, ShieldCheck, X } from 'lucide-react';
 import styles from './shell.module.css';
 
 export interface ShortcutHelpProps {
@@ -55,6 +55,9 @@ export function ShortcutHelp({ open, onClose }: ShortcutHelpProps) {
             <p className={styles.shortcutLead}>
               Paint WaveDrom and Undulate timing diagrams, inspect source, and export locally.
             </p>
+            <a className={styles.shortcutReportLink} href="https://qqn2.github.io/waves-gui/" target="_blank" rel="noreferrer">
+              <BookOpen size={14} aria-hidden /> User guide <ExternalLink size={12} aria-hidden />
+            </a>
             <p className={styles.shortcutText}>{BUILD_LABEL}</p>
           </div>
           <button type="button" aria-label="Close help" className={styles.shortcutClose} onClick={onClose}>

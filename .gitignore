@@ -17,6 +17,7 @@ test-results/
 playwright-report/
 blob-report/
 .run
+__pycache__/
 dist-ssr
 *.local
 .wrangler/

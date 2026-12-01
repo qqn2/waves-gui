@@ -1156,6 +1156,10 @@ test('Help/About exposes privacy and project routes', async ({ page }) => {
   await expect(page.getByText(/full recovery draft and recent filenames/i)).toBeVisible();
   await expect(page.getByText(/independent community project/i)).toBeVisible();
   await expect(page.getByText(/^Version 0\.1\.0 · [0-9a-f]{7,40}$/)).toBeVisible();
+  const guide = page.getByRole('link', { name: 'User guide', exact: true });
+  await expect(guide).toBeVisible();
+  await expect(guide).toHaveAttribute('href', 'https://qqn2.github.io/waves-gui/');
+  await expect(guide).toHaveAttribute('target', '_blank');
   await expect(page.getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/qqn2/waves-gui');
   await expect(page.getByRole('link', { name: 'Report a bug' })).toHaveAttribute(
     'href',
