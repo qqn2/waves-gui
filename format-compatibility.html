@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://qqn2.github.io/waves-gui/format-compatibility.html" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Format compatibility - waves-gui user guide</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Format compatibility";
+        var mkdocs_page_input_path = "format-compatibility.md";
+        var mkdocs_page_url = "/waves-gui/format-compatibility.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> waves-gui user guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Start here</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Editing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="edit-a-timing-diagram.html">Edit a diagram</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="annotate-a-handshake.html">Arrows and labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="timing-and-scale.html">Timing and zoom</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="inspect-an-analogue-diagram.html">Analogue signals</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Files and exports</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="working-with-files.html">Open and save files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="share-and-export.html">Export formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="import-and-retime-vcd.html">VCD files</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="stimulus-exports.html">Stimulus exports</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Format compatibility</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#compatibility-guarantee">Compatibility guarantee</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#documents-and-interchange">Documents and interchange</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#systemverilog-stimulus">SystemVerilog stimulus</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#waveform-support">Waveform support</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#rendering-and-export">Rendering and export</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#safety-boundaries">Safety boundaries</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#permanent-exclusions">Permanent exclusions</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#conformance-evidence">Conformance evidence</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="project.html">Project README</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">waves-gui user guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Reference</li>
+      <li class="breadcrumb-item active">Format compatibility</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="format-compatibility">Format compatibility</h1>
+<p>Conformance baseline audited: 2026-07-30</p>
+<p>waves-gui is a visual editor for WaveDrom diagrams and the declarative
+waveform features documented by Undulate at revision
+<a href="https://github.com/LudwigCRON/undulate/tree/c8da7d48c48fc0bbc90113b6913611132bd96c01"><code>c8da7d48c48fc0bbc90113b6913611132bd96c01</code></a>.</p>
+<p>The former implementation checklist, plan, and fine-timing design remain available in Git history; this document is the maintained product contract.</p>
+<h2 id="compatibility-guarantee">Compatibility guarantee</h2>
+<p>Input accepted by the application receives one of three explicit treatments:</p>
+<ol>
+<li><strong>Modeled:</strong> waves-gui can edit, render, and export the feature.</li>
+<li><strong>Preserved:</strong> safe declarative data that is not modeled remains attached
+   to its object, round-trips opaquely, and appears in compatibility findings.</li>
+<li><strong>Rejected:</strong> malformed, unsafe, over-limit, or intentionally excluded input
+   is rejected with an explanation before it can replace the current diagram.</li>
+</ol>
+<p>Accepted content is never silently discarded. Deleting an object that owns
+preserved data creates an explicit orphan finding. Exporting to a less capable
+format displays the affected features before conversion.</p>
+<p>This is semantic compatibility. waves-gui uses its own browser renderer and
+does not promise pixel-identical output with WaveDrom or Undulate backends.</p>
+<h2 id="documents-and-interchange">Documents and interchange</h2>
+<table>
+<thead>
+<tr>
+<th>Document syntax</th>
+<th>Import</th>
+<th>Visual editing</th>
+<th>Source-aware save</th>
+<th>Export</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WaveDrom JSON/JSON5/JSONML</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Undulate JSON/JSONML</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Undulate YAML 1.2</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Undulate TOML</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>VCD</td>
+<td>Event-compressed columns</td>
+<td>After conversion</td>
+<td>As a diagram</td>
+<td>Digital VCD with a chosen cycle duration</td>
+</tr>
+</tbody>
+</table>
+<p>VCD export generates timed four-state changes from the diagram, including both edges of running clocks. An imported VCD keeps event order only, so exporting it assigns new timing. Bus labels accept unsigned decimal, <code>0x</code> hexadecimal, <code>0b</code> binary, X and Z. Bare bit strings from a VCD import retain their binary meaning. Explicit bit ranges set bus widths; otherwise widths are inferred from the labels. The export preview identifies omitted lanes and values converted to X.</p>
+<p>JSON5/JSONML, YAML, and TOML retain comments and compatible local syntax where
+practical. Structural changes use deterministic canonical syntax. Byte-for-byte
+source identity is not part of the contract.</p>
+<p>The code panel can convert an Undulate document among JSON, YAML, and TOML.
+Conversion changes the subsequent save format and detaches an incompatible
+retained file handle so the original file is not overwritten with another
+syntax.</p>
+<h2 id="systemverilog-stimulus">SystemVerilog stimulus</h2>
+<p><strong>File → Export → Digital stimulus</strong> generates a simulation module named <code>waves_stimulus</code>. Each selected DUT input gets a <code>drive_</code> output. Both modes replay the diagram’s right-edge samples in a fixed cycle sequence. Cycle 0 values are driven at startup. Subsequent rows advance on falling edges, and <code>done</code> rises on the falling edge after the final rising-edge sample. Unselected responses belong to the DUT.</p>
+<ul>
+<li><strong>Generate clock</strong> makes <code>clk</code> an output. Enter the period in nanoseconds and connect <code>clk</code> to the DUT. The first rising edge occurs after one full period.</li>
+<li><strong>Use my testbench clock</strong> makes <code>clk</code> an input. Connect the same clock to the driver and the DUT. The driver waits for a known low level before counting the first rising edge. It follows the supplied edges, including changes of period and pauses. Either mode works with a diagram containing only data lanes.</li>
+</ul>
+<p>An explicit bit range sets the port width. Other bus widths come from their sampled numeric labels, including leading hexadecimal or binary zeroes. X and Z are preserved. Blank samples drive X. A symbolic label on a selected input needs a numeric replacement before export.</p>
+<p>To compare both modes, open the APB write-with-two-waits sample and select PSEL, PENABLE, PWRITE, PADDR and PWDATA. Download each mode into the repository root, using 10 ns for the generated clock. The fixture supplies matching testbench clock edges.</p>
+<pre><code class="language-sh">mkdir -p .run/generated .run/testbench
+iverilog -g2012 -s tb -o .run/generated/handshake.vvp amba-apb-write-wait_stim.sv tests/fixtures/stimulus/apb_wait_tb.sv
+(cd .run/generated &amp;&amp; vvp handshake.vvp)
+iverilog -g2012 -DTESTBENCH_CLOCK -s tb -o .run/testbench/handshake.vvp amba-apb-write-wait_stim_tbclk.sv tests/fixtures/stimulus/apb_wait_tb.sv
+(cd .run/testbench &amp;&amp; vvp handshake.vvp)
+</code></pre>
+<p>The receiver checks two wait edges and captures one write to <code>0x1000</code> at 60 ns. The testbench writes <code>apb-handshake.vcd</code>.</p>
+<h2 id="waveform-support">Waveform support</h2>
+<p>WaveDrom support includes digital, clock, bus, grouped and spacer lanes;
+labels, nodes, edges, phase, period, gaps, headers, footers, ticks, tocks,
+scaling, and supported skins.</p>
+<p>Undulate extensions include:</p>
+<ul>
+<li>metastability, impulse, held-edge, pull-up, and pull-down digital states;</li>
+<li>expanded node identifiers and endpoint markers;</li>
+<li>integer sub-step timing, repeat, per-cell periods, duty-cycle arrays, phase,
+  and digital slew;</li>
+<li>analogue hold, step, capacitive, sampled-curve, metastability, and impulse
+  cells;</li>
+<li>voltage rails, safe documented expressions, deterministic random seeds,
+  analogue slew, vertical scaling, and overlay groups;</li>
+<li>text, line, time-compression, and structured-arrow annotations with
+  node/coordinate anchors and direct canvas editing;</li>
+<li>bounded local signal and annotation colors, fills, stroke widths, dash
+  patterns, font sizes, generic font families, and numeric font weights.</li>
+</ul>
+<p>Safe analogue expressions use a bounded parser for documented constants,
+arithmetic, and math functions. Imported JavaScript or Python is never
+executed.</p>
+<h2 id="rendering-and-export">Rendering and export</h2>
+<p>The browser-native renderer supplies the interactive canvas and local preview.
+The same app geometry feeds:</p>
+<ul>
+<li>SVG;</li>
+<li>PNG and JPEG at 1x, 2x, or 3x;</li>
+<li>single-page PDF;</li>
+<li>Level 2 EPS;</li>
+<li>WaveDrom-compatible JSON;</li>
+<li>Undulate JSON, YAML, and TOML.</li>
+</ul>
+<p>WaveDrom export reports Undulate-only content and offers an explicit compatible
+subset. Strict Undulate export removes namespaced waves-gui metadata and
+resolves app-owned voltage or random context to portable values.</p>
+<h2 id="safety-boundaries">Safety boundaries</h2>
+<p>Resource limits are compatibility guarantees: input outside them is rejected
+instead of truncated or silently normalized.</p>
+<ul>
+<li>Fine timing uses at most 1024 integer ticks per major step.</li>
+<li>A document may contain at most 1000 annotations.</li>
+<li>Annotation text is limited to 2000 characters.</li>
+<li>Sampled analogue cells contain at most 4096 points.</li>
+<li>Analogue values are bounded to ±1,000,000,000.</li>
+<li>Analogue <code>vscale</code> is bounded from 0.25 through 16.</li>
+<li>An analogue overlay contains at most four waves.</li>
+<li>Stroke width is bounded from 0 through 32.</li>
+<li>Dash arrays contain 1 through 16 finite values, each from 0 through 1000.</li>
+<li>Font sizes normalize into the safe 6px through 96px range.</li>
+</ul>
+<p>YAML aliases, anchors, merge keys, explicit tags, unsafe object keys,
+non-finite values, excessive nesting, and oversized documents are rejected.
+Equivalent duplicate, unsafe, non-finite, lossy, and resource-limit checks
+apply to JSON and TOML.</p>
+<h2 id="permanent-exclusions">Permanent exclusions</h2>
+<ul>
+<li>Register diagrams.</li>
+<li>Arbitrary code execution.</li>
+<li>Unsafe remote resources and arbitrary CSS execution.</li>
+<li>Embedding or invoking Undulate's Python/Cairo renderer, or promising exact
+  implementation/backend reproduction.</li>
+</ul>
+<p>These are deliberate product boundaries rather than unfinished checklist
+items.</p>
+<h2 id="conformance-evidence">Conformance evidence</h2>
+<p>The compatibility contract is enforced by this project’s revision-pinned source audit, property matrix, fixture corpus, and automated tests:</p>
+<ul>
+<li><code>src/undulateBridge/validation.ts</code></li>
+<li><code>src/undulateBridge/manifestConsistency.test.ts</code></li>
+<li><code>src/undulateBridge/certificationCorpus.test.ts</code></li>
+<li><code>src/undulateBridge/undulateJSON.test.ts</code></li>
+<li><code>src/undulateBridge/undulateYAML.test.ts</code></li>
+<li><code>src/undulateBridge/undulateTOML.test.ts</code></li>
+<li><code>src/undulateBridge/upstreamRoundTrip.test.ts</code></li>
+<li><code>src/undulateBridge/visualConformance.test.ts</code></li>
+<li><code>tests/fixtures/undulate/supported-roundtrip-cases.json</code></li>
+<li><code>tests/fixtures/undulate/property-matrix.json</code></li>
+<li><code>tests/fixtures/undulate/certification-corpus.json</code></li>
+<li><code>tests/fixtures/undulate/visual/reference/</code></li>
+<li><code>tests/e2e/release.spec.ts</code></li>
+</ul>
+<p>The source audit used Undulate's pinned
+<a href="https://github.com/LudwigCRON/undulate/blob/c8da7d48c48fc0bbc90113b6913611132bd96c01/docs-srcs/supported_syntax.rst">supported-syntax documentation</a>
+and parser implementations for
+<a href="https://github.com/LudwigCRON/undulate/blob/c8da7d48c48fc0bbc90113b6913611132bd96c01/src/undulate/parsers/jsonml.py">JSONML</a>,
+<a href="https://github.com/LudwigCRON/undulate/blob/c8da7d48c48fc0bbc90113b6913611132bd96c01/src/undulate/parsers/yaml.py">YAML</a>, and
+<a href="https://github.com/LudwigCRON/undulate/blob/c8da7d48c48fc0bbc90113b6913611132bd96c01/src/undulate/parsers/toml.py">TOML</a>.</p>
+<p>Supporting a newer upstream revision requires a new revision-pinned audit and
+fixtures. It does not silently broaden this contract.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="stimulus-exports.html" class="btn btn-neutral float-left" title="Stimulus exports"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="project.html" class="btn btn-neutral float-right" title="Project README">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/qqn2/waves-gui" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="stimulus-exports.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="project.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

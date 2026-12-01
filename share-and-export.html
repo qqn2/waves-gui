@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://qqn2.github.io/waves-gui/share-and-export.html" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Export formats - waves-gui user guide</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Export formats";
+        var mkdocs_page_input_path = "share-and-export.md";
+        var mkdocs_page_url = "/waves-gui/share-and-export.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> waves-gui user guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Start here</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Editing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="edit-a-timing-diagram.html">Edit a diagram</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="annotate-a-handshake.html">Arrows and labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="timing-and-scale.html">Timing and zoom</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="inspect-an-analogue-diagram.html">Analogue signals</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Files and exports</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="working-with-files.html">Open and save files</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Export formats</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#put-a-waveform-in-hdl-or-markdown">Put a waveform in HDL or Markdown</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#share-an-svg-that-can-be-reopened">Share an SVG that can be reopened</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#export-cycle-values-or-timed-changes">Export cycle values or timed changes</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="import-and-retime-vcd.html">VCD files</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="stimulus-exports.html">Stimulus exports</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="format-compatibility.html">Format compatibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="project.html">Project README</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">waves-gui user guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Files and exports</li>
+      <li class="breadcrumb-item active">Export formats</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="export-formats">Export formats</h1>
+<h2 id="put-a-waveform-in-hdl-or-markdown">Put a waveform in HDL or Markdown</h2>
+<p>To add a waveform beside your RTL or testbench, choose <strong>File → Export… → HDL comment (ASCII)</strong>. Set <strong>Language</strong> to <strong>Verilog / SystemVerilog (//)</strong> or <strong>VHDL (--)</strong>, check the <strong>Comment preview</strong>, then click <strong>Copy HDL comment</strong> and paste it into the source file. Keep a monospace font when viewing the comment so the waveform stays aligned.</p>
+<p>To put a waveform in a Markdown note, choose <strong>File → Export… → Markdown (WaveDrom block)</strong>, click <strong>Copy Markdown</strong>, and paste the whole fenced <code>wavedrom</code> block, including both fences. The destination needs a WaveDrom renderer, such as Obsidian with a WaveDrom plugin enabled. A plain Markdown renderer displays the block as code. If the dialog offers <strong>Copy Markdown with warnings</strong>, review the conversion warnings before copying. <a href="https://github.com/qqn2/waves-gui/blob/master/tests/e2e/markdown-export.spec.ts">Markdown export tests</a></p>
+<h2 id="share-an-svg-that-can-be-reopened">Share an SVG that can be reopened</h2>
+<p>Choose <strong>File → Export… → SVG</strong>, enable <strong>Include editable source</strong>, then click <strong>Export</strong>. To edit the downloaded <code>.svg</code>, choose <strong>File → Open document…</strong> and select the file. After editing, use <strong>File → Save</strong>. A browser with write access updates the opened SVG, including the drawing and its embedded source. Browsers that save through downloads return a new copy. <a href="https://github.com/qqn2/waves-gui/blob/master/src/shell/FileOperations.test.ts">Editable SVG round-trip test</a></p>
+<p><strong>Include editable source</strong> is off by default. When it is enabled, anyone with the SVG can read the embedded diagram source, including source comments. Leave it off when the recipient only needs the drawing.</p>
+<h2 id="export-cycle-values-or-timed-changes">Export cycle values or timed changes</h2>
+<p>For a spreadsheet or a cycle-by-cycle comparison, choose <strong>File → Export… → Cycle table (CSV / TSV)</strong>. Each zero-based row samples signal values just before the right edge of its diagram cycle. Click a row number to inspect it, then choose <strong>Download CSV</strong> or <strong>Download TSV</strong>.</p>
+<p>For a trace viewer, choose <strong>File → Export… → VCD (digital waveform)</strong>, set <strong>Cycle duration</strong> and <strong>Time unit</strong>, and check the value-change preview before choosing <strong>Download VCD</strong>. VCD records digital changes at timestamps, including clock edges within a cycle.</p>
+<p>Try both with the <a href="https://github.com/qqn2/waves-gui/blob/master/public/samples/amba-apb-write.json">no-wait APB write sample</a>. Open <strong>Samples</strong>, select the no-wait APB write, and click <strong>Open copy</strong>. In the cycle table, row <code>3</code> shows <code>PSEL</code>, <code>PENABLE</code>, and <code>PREADY</code> all at <code>1</code>, with <code>PADDR = 0x1000</code>, <code>PWDATA = 0xDEADBEEF</code>, and <code>PSLVERR = 0</code>. The transfer completes at the right edge of that cycle. With a cycle duration of <code>10 ns</code>, the VCD shows <code>PENABLE</code> rising at <code>30 ns</code> and <code>PCLK</code> falling at <code>35 ns</code>. The rising clock edge at <code>40 ns</code> is the completion boundary, where the trace also deasserts the request. <a href="https://github.com/qqn2/waves-gui/blob/master/tests/e2e/cycle-table.spec.ts">Cycle-table test</a> · <a href="https://github.com/qqn2/waves-gui/blob/master/src/exportEngine/exportVcd.test.ts">VCD timing test</a></p>
+<p>If you started with <strong>File → Open VCD…</strong>, the editor compresses the original trace into event columns. It keeps event order and discards the original timestamps and intervals. The cycle table labels those rows <strong>Event</strong>. Exporting back to VCD uses the selected duration to assign new, equally spaced event columns. <a href="https://github.com/qqn2/waves-gui/blob/master/tests/e2e/vcd-export.spec.ts">VCD retiming test</a></p>
+<p>For a SystemVerilog driver, see <a href="stimulus-exports.html">Stimulus exports</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="working-with-files.html" class="btn btn-neutral float-left" title="Open and save files"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="import-and-retime-vcd.html" class="btn btn-neutral float-right" title="VCD files">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/qqn2/waves-gui" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="working-with-files.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="import-and-retime-vcd.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

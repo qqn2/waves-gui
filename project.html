@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://qqn2.github.io/waves-gui/project.html" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Project README - waves-gui user guide</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Project README";
+        var mkdocs_page_input_path = "project.md";
+        var mkdocs_page_url = "/waves-gui/project.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> waves-gui user guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Start here</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Editing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="edit-a-timing-diagram.html">Edit a diagram</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="annotate-a-handshake.html">Arrows and labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="timing-and-scale.html">Timing and zoom</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="inspect-an-analogue-diagram.html">Analogue signals</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Files and exports</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="working-with-files.html">Open and save files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="share-and-export.html">Export formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="import-and-retime-vcd.html">VCD files</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="stimulus-exports.html">Stimulus exports</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="format-compatibility.html">Format compatibility</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Project README</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#highlights">Highlights</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#formats">Formats</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#quick-start">Quick start</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#product-scope">Product scope</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#privacy">Privacy</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#architecture">Architecture</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#development-and-tests">Development and tests</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#deployment">Deployment</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#user-guide-on-github-pages">User guide on GitHub Pages</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#editor-on-cloudflare">Editor on Cloudflare</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#security-reporting">Security reporting</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#licensing-and-attribution">Licensing and attribution</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">waves-gui user guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Reference</li>
+      <li class="breadcrumb-item active">Project README</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="waves-gui">waves-gui</h1>
+<p>A browser-based visual editor for <strong>WaveDrom and Undulate timing diagrams</strong>. Draw digital and analogue waveforms, edit their source alongside the canvas, and use the same diagram to document an interface, inspect signal values in a spreadsheet, or drive a simulation.</p>
+<p>waves-gui supports the documented declarative waveform features of WaveDrom
+and the pinned Undulate revision. See
+<a href="format-compatibility.html">Format compatibility</a> for the precise contract,
+safety boundaries, and intentional exclusions.</p>
+<blockquote>
+<p>This is an independent community project. It is not affiliated with or
+endorsed by WaveDrom, Undulate, or their maintainers.</p>
+</blockquote>
+<p><a href="https://qqn2.github.io/waves-gui/">Read the user guide</a> for worked examples of editing a diagram, following an analogue conversion, choosing an export, and simulating an APB handshake. You can also open it from <strong>Help &amp; About → User guide</strong>.</p>
+<h2 id="highlights">Highlights</h2>
+<ul>
+<li>Paint digital signals, clocks, and labeled buses. Undulate extensions add analogue steps and sampled curves, capacitive transitions, metastability, impulses, and held edges.</li>
+<li>Adjust per-cell periods, duty cycles, phase, repeat counts, sub-step timing, and slew. Add text, lines, compression marks, and dependency arrows on the canvas, then refine their anchors in the inspector.</li>
+<li>Open <strong>Source</strong> and choose <strong>Select</strong> to follow a wave string in either direction. Place the caret on a character to highlight its waveform cell, or click a cell to select its character. This works with WaveDrom JSON and Undulate JSON, YAML, and TOML.</li>
+<li>Keep visual and source edits synchronized with undo, redo, autosave, and browser-local crash recovery.</li>
+<li>Check compatibility before converting an Undulate document to WaveDrom.</li>
+</ul>
+<h2 id="formats">Formats</h2>
+<p>Use <strong>File → Open document</strong> for diagram files and editable SVGs, <strong>File → Open VCD</strong> for traces, and <strong>File → Export</strong> for the outputs below.</p>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Open and edit</th>
+<th>Save, export, or copy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WaveDrom JSON/JSON5/JSONML</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Undulate JSON/JSONML</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Undulate YAML 1.2</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Undulate TOML</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>SVG</td>
+<td>Reopen SVGs exported with <strong>Include editable source</strong></td>
+<td>Export a drawing with optional embedded diagram source</td>
+</tr>
+<tr>
+<td>PNG, JPEG</td>
+<td>—</td>
+<td>Export a raster image</td>
+</tr>
+<tr>
+<td>PDF, EPS</td>
+<td>—</td>
+<td>Export the rendered diagram as a single-page PDF or Level 2 EPS</td>
+</tr>
+<tr>
+<td>HDL comment (ASCII)</td>
+<td>—</td>
+<td>Copy a digital waveform as an aligned Verilog/SystemVerilog (<code>//</code>) or VHDL (<code>--</code>) comment</td>
+</tr>
+<tr>
+<td>Markdown (WaveDrom block)</td>
+<td>—</td>
+<td>Copy a fenced <code>wavedrom</code> block for a compatible renderer, such as Obsidian with its WaveDrom plugin enabled</td>
+</tr>
+<tr>
+<td>Cycle table (CSV / TSV)</td>
+<td>—</td>
+<td>Download one row per cycle and one column per signal, sampled just before the cycle’s right edge</td>
+</tr>
+<tr>
+<td>VCD</td>
+<td>Import changes as event columns</td>
+<td>Export digital value changes, including clock edges, with a chosen cycle duration and time unit. Imported event columns receive new timing on export</td>
+</tr>
+<tr>
+<td>Digital stimulus (SystemVerilog)</td>
+<td>—</td>
+<td>Replay selected DUT inputs on a fixed cycle schedule using a generated clock or the testbench clock</td>
+</tr>
+</tbody>
+</table>
+<p>The Undulate toggle enables extension authoring. Turning it off offers explicit
+choices when the document contains features that WaveDrom cannot represent:
+cancel, hide and preserve them, or remove them. WaveDrom export reports
+incompatibilities instead of silently dropping content.</p>
+<h2 id="quick-start">Quick start</h2>
+<p>Use Node.js 22 or newer (required by the local deployment and browser-test tools).</p>
+<pre><code class="language-bash">npm ci
+npm run dev
+</code></pre>
+<p>Open <code>http://localhost:5173</code>. Create a production build with <code>npm run build</code>
+and inspect it with <code>npm run preview</code>.</p>
+<p>The editor starts with the canvas. <strong>Source</strong> and <strong>Preview</strong> open independently;
+closing either panel preserves its contents. Use the bottom scrollbar or
+Shift+wheel to move along a long timeline. <strong>hscale</strong> in Settings widens time
+columns in the diagram and exports; zoom changes only the view.</p>
+<p>In <strong>Select</strong>, click a bus span to edit its label or color in the toolbar.
+Enter or leaving the label field commits the edit; Escape cancels it. In
+<strong>Draw</strong>, those controls set the label and color for new spans. <strong>Samples → AMBA</strong>
+offers ordered APB, AHB, and AXI lessons with cycle highlights and explanations.</p>
+<p>The document bar shows the filename and disk-save status. <strong>Save</strong> (<code>Ctrl+S</code>,
+or <code>Cmd+S</code> on Mac) writes to the opened file when the browser supports it;
+<strong>Save As</strong> (<code>Ctrl+Shift+S</code> / <code>Cmd+Shift+S</code>) chooses a new destination. Browsers
+without file-picker support request a download and keep the save unconfirmed.
+The separate recovery status reports whether a recovery copy is stored in this
+browser, including incomplete source edits. Source undo/redo works even while
+the source contains syntax errors. Editing shortcuts include <strong>A</strong> for Edge,
+<strong>T</strong> for Span, and <strong>Shift+T</strong> for Invert.</p>
+<p>For an editable SVG, choose <strong>File → Export → SVG → Include editable source</strong>. The image contains the diagram source, including source comments. Open the exported <code>.svg</code> through <strong>File → Open document</strong> to edit it again. Saving a reopened SVG updates both its drawing and its embedded source.</p>
+<p>To try the simulation export, open the APB write-with-two-waits sample and select the requester’s address, data, and control signals as DUT inputs. The example receiver drives <code>PREADY</code> and <code>PSLVERR</code>. With a 10 ns clock, it accepts one write of <code>0x0000002A</code> to <code>0x1000</code> at 60 ns. <a href="stimulus-exports.html#apb-example">Run the APB example</a></p>
+<h2 id="product-scope">Product scope</h2>
+<p>waves-gui is designed for one engineer working locally. Open or create a
+diagram, edit it in the browser, save it beside RTL or documentation, and use
+Git for versioning and sharing.</p>
+<p>The application intentionally has no backend, accounts, cloud synchronization,
+shared diagram library, or real-time collaboration. Undulate register diagrams,
+arbitrary code execution, unsafe remote/CSS resources, and pixel-identical
+reproduction of Undulate's Python/Cairo backend are also outside the product
+contract.</p>
+<h2 id="privacy">Privacy</h2>
+<ul>
+<li>Diagram editing and rendering happen in the browser. The app has no analytics
+  and does not send diagrams to a remote service unless you explicitly confirm
+  <strong>Open in WaveDrom Editor</strong>.</li>
+<li><strong>Open in WaveDrom Editor</strong> puts the complete compatible diagram JSON in a
+  <code>wavedrom.com</code> query URL after showing a privacy warning. That URL may be
+  retained in browser history, network infrastructure, or WaveDrom server
+  logs. Do not use it for confidential diagrams.</li>
+<li>The complete current diagram is stored in this browser's <code>localStorage</code> for
+  crash recovery. Recent file names are stored there too.</li>
+<li>Browser-local data does not synchronize to another browser or device and
+  disappears when site data is cleared.</li>
+<li>Do not use shared browser profiles for confidential work. Clear this site's
+  data after use on a shared machine.</li>
+</ul>
+<h2 id="architecture">Architecture</h2>
+<pre><code class="language-text">JSON / JSONML / YAML / TOML / VCD
+                 |
+                 v
+   wavedromBridge + undulateBridge
+                 |
+                 v
+        DiagramState + Zustand
+          /              \
+         v                v
+  Canvas renderer     Code editor
+         |
+         v
+ Image and text exporters
+</code></pre>
+<ul>
+<li><code>src/shared/</code> contains the document model, compatibility rules, and store.</li>
+<li><code>src/wavedromBridge/</code> parses and emits the WaveDrom-compatible model.</li>
+<li><code>src/undulateBridge/</code> validates, parses, preserves, and emits Undulate
+  extensions and mapping formats.</li>
+<li><code>src/importers/</code> contains non-document importers such as VCD.</li>
+<li><code>src/renderer/</code> and <code>src/tools/</code> implement canvas rendering, hit testing, and
+  visual editing.</li>
+<li><code>src/codePanel/</code> contains the lazy-loaded CodeMirror editor and local preview.</li>
+<li><code>src/shell/</code> provides file operations, layout, inspectors, autosave, and
+  recent filenames.</li>
+<li><code>src/exportEngine/</code> renders images and documents, formats clipboard text, and generates cycle tables, VCD traces, and SystemVerilog stimulus.</li>
+</ul>
+<h2 id="development-and-tests">Development and tests</h2>
+<pre><code class="language-bash">npm run lint          # static checks
+npm test              # unit, integration, and security tests
+npm run test:visual   # pinned Undulate visual-conformance fixtures
+npm run test:security # hostile-input tests
+npm run build         # TypeScript + Vite + runtime license bundle
+npm run check         # complete non-browser release gate
+npm run test:e2e      # Chromium and Firefox deployment flows
+</code></pre>
+<p>Install browser binaries once with
+<code>npx playwright install chromium firefox</code>. See
+<a href="https://github.com/qqn2/waves-gui/blob/master/CONTRIBUTING.md">CONTRIBUTING.md</a> for engineering rules and disclosure
+hygiene.</p>
+<h2 id="deployment">Deployment</h2>
+<h3 id="user-guide-on-github-pages">User guide on GitHub Pages</h3>
+<p>The guide uses the Markdown and figures in <a href="index.html">docs/guides</a>. To preview it locally, run these commands from the repository root.</p>
+<pre><code class="language-sh">python3 -m venv .run/docs-venv
+.run/docs-venv/bin/python -m pip install 'mkdocs==1.6.1'
+.run/docs-venv/bin/python -m mkdocs serve
+</code></pre>
+<p>To publish an update from <code>master</code>, run <code>.run/docs-venv/bin/python -m mkdocs gh-deploy --strict --message "Publish user guide from {sha}"</code>. MkDocs builds the site and pushes the HTML to the <code>gh-pages</code> branch. The Pages publishing source is the root of that branch.</p>
+<h3 id="editor-on-cloudflare">Editor on Cloudflare</h3>
+<p>The repository defines an assets-only Cloudflare Worker in <code>wrangler.jsonc</code>;
+it has no Worker script or backend. <code>public/_headers</code> is copied into the build
+and supplies the production security policy.</p>
+<p>Manual deployment:</p>
+<pre><code class="language-bash">npm ci
+npm run deploy
+</code></pre>
+<p>For Cloudflare dashboard/Git deployment, import this GitHub repository as a
+Worker, use <code>npm run build</code> as the build command, and <code>dist</code> as the asset
+directory. Keep the checked-in Wrangler configuration as the deployment source
+of truth. Verify <code>/</code>, <code>/licenses/THIRD_PARTY_NOTICES.txt</code>, a nonexistent SPA
+route, and the response headers after every deployment.</p>
+<p>Clipboard image export requires HTTPS or localhost. Blob-based downloads and
+the local preview are permitted by the checked-in content security policy;
+background network connections, framing, camera, microphone, location, and
+other unnecessary capabilities are denied. The explicitly confirmed WaveDrom
+handoff is a top-level navigation to the external editor.</p>
+<h2 id="security-reporting">Security reporting</h2>
+<p>Please report vulnerabilities privately through
+<a href="https://github.com/qqn2/waves-gui/security/advisories/new">GitHub Security Advisories</a>.
+Do not open a public issue containing a vulnerability, confidential diagram,
+proprietary signal name, credential, or internal screenshot. See
+<a href="https://github.com/qqn2/waves-gui/blob/master/SECURITY.md">SECURITY.md</a>.</p>
+<p>For ordinary defects, use the in-app <strong>Report a bug</strong> action or the
+<a href="https://github.com/qqn2/waves-gui/issues/new?template=bug_report.yml">safe bug-report form</a>.
+Reduce the problem to synthetic signal names and include the browser, window
+size, and display scaling for visual issues.</p>
+<h2 id="licensing-and-attribution">Licensing and attribution</h2>
+<p>Original project code is available under the <a href="https://github.com/qqn2/waves-gui/blob/master/LICENSE">MIT License</a>. Runtime
+dependency copyright and license texts are generated deterministically in
+<a href="https://github.com/qqn2/waves-gui/blob/master/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a> and shipped under <code>/licenses/</code>
+in every production build. Vendored WaveDrom and <code>wavedrom/schema</code> reference
+fixtures are attributed in <a href="https://github.com/qqn2/waves-gui/blob/master/docs/wavedrom-ref/SOURCES.md">docs/wavedrom-ref/SOURCES.md</a>.</p>
+<p>WaveDrom and Undulate compatibility describe file-format and rendering
+integration. They do not imply affiliation, endorsement, or ownership of
+either project or name.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="format-compatibility.html" class="btn btn-neutral float-left" title="Format compatibility"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/qqn2/waves-gui" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="format-compatibility.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

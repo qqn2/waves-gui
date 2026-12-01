@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://qqn2.github.io/waves-gui/edit-a-timing-diagram.html" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Edit a diagram - waves-gui user guide</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Edit a diagram";
+        var mkdocs_page_input_path = "edit-a-timing-diagram.md";
+        var mkdocs_page_url = "/waves-gui/edit-a-timing-diagram.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> waves-gui user guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Start here</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Editing</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Edit a diagram</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#open-the-apb-write-sample">Open the APB write sample</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#follow-a-cell-between-source-and-the-canvas">Follow a cell between Source and the canvas</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#change-the-write-data-and-preview-it">Change the write data and preview it</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#save-the-diagram">Save the diagram</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="annotate-a-handshake.html">Arrows and labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="timing-and-scale.html">Timing and zoom</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="inspect-an-analogue-diagram.html">Analogue signals</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Files and exports</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="working-with-files.html">Open and save files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="share-and-export.html">Export formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="import-and-retime-vcd.html">VCD files</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="stimulus-exports.html">Stimulus exports</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="format-compatibility.html">Format compatibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="project.html">Project README</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">waves-gui user guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Editing</li>
+      <li class="breadcrumb-item active">Edit a diagram</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="edit-a-diagram">Edit a diagram</h1>
+<p>Start the editor using the <a href="project.html#quick-start">Quick start</a> and open <code>http://localhost:5173</code>.</p>
+<h2 id="open-the-apb-write-sample">Open the APB write sample</h2>
+<ol>
+<li>Click <strong>Samples</strong>, choose <strong>AMBA protocols</strong> and then <strong>APB</strong>, and select <strong>APB write without wait states</strong>.</li>
+<li>Click <strong>Open copy</strong> to open the <a href="https://github.com/qqn2/waves-gui/blob/master/public/samples/amba-apb-write.json">bundled diagram</a> in the editor.</li>
+<li>Turn on <strong>Source</strong> and choose <strong>Select</strong> in the toolbar. Keep the canvas and Source visible for the next steps.</li>
+</ol>
+<h2 id="follow-a-cell-between-source-and-the-canvas">Follow a cell between Source and the canvas</h2>
+<ol>
+<li>In Source, find <code>PENABLE</code> and its wave string <code>0..10...</code>. Place the caret immediately before the second <code>.</code> in the string. The canvas highlights <strong>PENABLE · cell 3</strong>. The <code>.</code> continues the previous low level through that cell.</li>
+<li>Move the caret one character right onto <code>1</code>. The highlight moves to <strong>PENABLE · cell 4</strong>, where the signal rises.</li>
+<li>On the canvas, click the <code>PENABLE</code> cell immediately to the right of the outline. Source highlights the matching <code>0</code>, and the canvas shows <strong>PENABLE · cell 5</strong>. Clicking a cell in <strong>Select</strong> leaves the waveform values intact.</li>
+</ol>
+<p>The editor numbers waveform cells from 1. This sample's time annotations start at cycle 0, so <code>PENABLE</code> rises in cell 4 at cycle 3.</p>
+<p><img alt="The continuation dot for PENABLE cell 3 is highlighted in Source and outlined on the canvas." src="images/source-cell-link.png" /></p>
+<h2 id="change-the-write-data-and-preview-it">Change the write data and preview it</h2>
+<ol>
+<li>In Source, find the <code>PWDATA</code> signal and replace its <code>data</code> value <code>0xDEADBEEF</code> with <code>0xCAFEBABE</code>. Keep the quotation marks and the <code>wave</code> string.</li>
+<li>Check that Source shows <strong>✓ Valid</strong> and that the <code>PWDATA</code> span now reads <code>0xCAFEBABE</code> across the same two cells.</li>
+<li>Turn on <strong>Preview</strong> and check the new label on the <code>PWDATA</code> row in the local render. To reverse the edit, replace <code>0xCAFEBABE</code> with <code>0xDEADBEEF</code> in Source.</li>
+</ol>
+<h2 id="save-the-diagram">Save the diagram</h2>
+<p>Choose <strong>File → Save As…</strong> and give your copy a name such as <code>apb-write-practice.json</code>. When the browser confirms the file write, the document bar shows <strong>Saved to disk</strong>. If the browser requests a download, check your downloads for the file. You can reopen it through <strong>File → Open document…</strong>.</p>
+<p><strong>Recovery saved in browser</strong> means this browser has a local draft that can be restored after a reload, including incomplete Source edits. Recovery stays in this browser profile and can disappear when you clear the site's data. Use the saved file to keep or share your diagram.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="index.html" class="btn btn-neutral float-left" title="Start here"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="annotate-a-handshake.html" class="btn btn-neutral float-right" title="Arrows and labels">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/qqn2/waves-gui" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="index.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="annotate-a-handshake.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

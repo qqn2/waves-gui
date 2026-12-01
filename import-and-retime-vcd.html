@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://qqn2.github.io/waves-gui/import-and-retime-vcd.html" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>VCD files - waves-gui user guide</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "VCD files";
+        var mkdocs_page_input_path = "import-and-retime-vcd.md";
+        var mkdocs_page_url = "/waves-gui/import-and-retime-vcd.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> waves-gui user guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Start here</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Editing</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="edit-a-timing-diagram.html">Edit a diagram</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="annotate-a-handshake.html">Arrows and labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="timing-and-scale.html">Timing and zoom</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="inspect-an-analogue-diagram.html">Analogue signals</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Files and exports</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="working-with-files.html">Open and save files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="share-and-export.html">Export formats</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">VCD files</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#open-the-trace-and-edit-one-value">Open the trace and edit one value</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#export-with-10-ns-per-column">Export with 10 ns per column</a>
+    </li>
+    </ul>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="stimulus-exports.html">Stimulus exports</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="format-compatibility.html">Format compatibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="project.html">Project README</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">waves-gui user guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Files and exports</li>
+      <li class="breadcrumb-item active">VCD files</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="vcd-files">VCD files</h1>
+<p>Save the following trace as <code>retime-example.vcd</code>. Its events occur at <code>0</code>, <code>3</code>, <code>28</code>, and <code>31 ns</code>, so the original gaps are <code>3</code>, <code>25</code>, and <code>3 ns</code>.</p>
+<pre><code class="language-vcd">$timescale 1 ns $end
+$scope module demo $end
+$var wire 1 ! valid $end
+$var wire 4 # data [3:0] $end
+$upscope $end
+$enddefinitions $end
+#0
+0!
+b0010 #
+#3
+1!
+#28
+b1011 #
+#31
+0!
+b0101 #
+</code></pre>
+<h2 id="open-the-trace-and-edit-one-value">Open the trace and edit one value</h2>
+<p>Choose <strong>File → Open VCD…</strong> and select <code>retime-example.vcd</code>. The importer creates four equally wide event columns. Both changes at <code>31 ns</code> appear in the same column. A signal holds its last value in any column where it has no change. The original timestamps and gaps are discarded.</p>
+<p>Open <strong>Source</strong> and find the <code>valid</code> lane. Change its <code>wave</code> string from <code>01.0</code> to <code>010.</code>. This moves the falling edge one column earlier. The third column now has <code>valid = 0</code>, and the fourth holds that value. Leave the <code>data [3:0]</code> lane as imported. Its source has <code>wave</code> set to <code>=.==</code> and lists <code>0010</code>, <code>1011</code>, and <code>0101</code> in <code>data</code>.</p>
+<h2 id="export-with-10-ns-per-column">Export with 10 ns per column</h2>
+<p>Choose <strong>File → Export… → VCD (digital waveform)</strong>, set <strong>Cycle duration</strong> to <code>10</code> and <strong>Time unit</strong> to <code>ns</code>, then choose <strong>Download VCD</strong>. The preview reports that the export assigns new timing to the imported event columns. The vector stays four bits wide in this example because the imported lane name includes the explicit <code>[3:0]</code> range.</p>
+<table>
+<thead>
+<tr>
+<th>Event index (zero-based)</th>
+<th style="text-align: right;">Original time</th>
+<th style="text-align: right;">Imported <code>valid</code></th>
+<th style="text-align: right;">Edited <code>valid</code></th>
+<th><code>data [3:0]</code> in both</th>
+<th style="text-align: right;">Exported time</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td style="text-align: right;">0 ns</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td><code>0010</code></td>
+<td style="text-align: right;">0 ns</td>
+</tr>
+<tr>
+<td>1</td>
+<td style="text-align: right;">3 ns</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td><code>0010</code></td>
+<td style="text-align: right;">10 ns</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align: right;">28 ns</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td><code>1011</code></td>
+<td style="text-align: right;">20 ns</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align: right;">31 ns</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0</td>
+<td><code>0101</code></td>
+<td style="text-align: right;">30 ns</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="On the shared time axis, the original VCD events are at 0, 3, 28, and 31 ns. Exported events are at 0, 10, 20, and 30 ns, followed by the 40 ns end marker. The edit moves the falling edge of valid to 20 ns in the export." src="images/vcd-retiming.svg" /></p>
+<p>Open the downloaded file in a trace viewer to see <code>valid</code> rise at <code>10 ns</code> and fall at <code>20 ns</code>, alongside <code>data</code> changing to <code>1011</code> at <code>20 ns</code> and <code>0101</code> at <code>30 ns</code>. The VCD writes only the values that change after initialization, so <code>valid</code> has no entry at <code>30 ns</code>. The final <code>40 ns</code> marker ends the last column's hold interval.</p>
+<p><a href="share-and-export.html">Share and export a diagram</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="share-and-export.html" class="btn btn-neutral float-left" title="Export formats"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="stimulus-exports.html" class="btn btn-neutral float-right" title="Stimulus exports">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/qqn2/waves-gui" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="share-and-export.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="stimulus-exports.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

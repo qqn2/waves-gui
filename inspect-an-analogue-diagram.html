@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://qqn2.github.io/waves-gui/inspect-an-analogue-diagram.html" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>Analogue signals - waves-gui user guide</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Analogue signals";
+        var mkdocs_page_input_path = "inspect-an-analogue-diagram.md";
+        var mkdocs_page_url = "/waves-gui/inspect-an-analogue-diagram.html";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]--> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="index.html" class="icon icon-home"> waves-gui user guide
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="index.html">Start here</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Editing</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="edit-a-timing-diagram.html">Edit a diagram</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="annotate-a-handshake.html">Arrows and labels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="timing-and-scale.html">Timing and zoom</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">Analogue signals</a>
+    <ul class="current">
+    </ul>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Files and exports</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="working-with-files.html">Open and save files</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="share-and-export.html">Export formats</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="import-and-retime-vcd.html">VCD files</a>
+                  </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="stimulus-exports.html">Stimulus exports</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Reference</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="format-compatibility.html">Format compatibility</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="project.html">Project README</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="index.html">waves-gui user guide</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="index.html" class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Editing</li>
+      <li class="breadcrumb-item active">Analogue signals</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="analogue-signals">Analogue signals</h1>
+<p>Open <strong>Samples → Undulate → SAR ADC: from voltage to bits</strong>. In the lesson preview, choose <strong>Reject one trial and retain the next</strong> to highlight steps 4–5. The dashed orange <code>HELD (V)</code> trace stays at <code>0.626 V</code>. The blue <code>DAC (V)</code> trace first tries <code>0.75 V</code> (<code>0xC0</code>), so <code>KEEP</code> is <code>0</code>. It then tries <code>0.625 V</code> (<code>0xA0</code>), so <code>KEEP</code> is <code>1</code>. The overlay lets you compare both trial voltages directly with the held sample. <a href="https://github.com/qqn2/waves-gui/blob/master/public/samples/undulate-adc-conversion.json">SAR ADC sample source</a></p>
+<p><img alt="Three DAC trials against the 0.626 V held sample. The 0.500 V and 0.625 V trials are kept, and the 0.750 V trial is rejected." src="images/sar-adc-trials.svg" /></p>
+<p>The zoomed panel shows that the step 5 trial is just 1 mV below the held sample.</p>
+<p>Click <strong>Open copy</strong> to inspect the editable diagram. Open <strong>Source</strong>, switch to <strong>Select</strong> on the toolbar, and choose <strong>YAML</strong> in the source panel. Find <code>DAC (V)</code> and place the caret on the second <code>.</code> in <code>wave: s..sssssssss..</code>. The editor highlights <strong>DAC (V) · cell 3</strong> on the canvas. Click the next cell to the right in that same lane to see <strong>DAC (V) · cell 4</strong> and the corresponding <code>s</code> highlighted in the source. The editor numbers cells from one, so cell 4 is step 3, where the DAC first tries <code>0.5 V</code>. <a href="https://github.com/qqn2/waves-gui/blob/master/tests/e2e/wave-source.spec.ts">Source and canvas selection test</a></p>
+<p>Back in the diagram, follow <code>EOC</code> to its pulse at step 11 and read <code>DATA[7:0]</code> there. The result is <code>0xA0</code> (160), even though <code>VIN (V)</code> has already risen to <code>0.9 V</code>. The eight decisions used the <code>0.626 V</code> captured at the end of step 2. <a href="https://github.com/qqn2/waves-gui/blob/master/src/sampleLibrary/undulateLessons.test.ts">SAR ADC decision and round-trip tests</a></p>
+<p>To keep the voltage curves and overlay editable, use <strong>File → Export… → Undulate JSON</strong>. Select <strong>WaveDrom JSON</strong> in the same dialog to see the <strong>Compatibility report</strong>. <strong>Export compatible subset</strong> omits the three analogue lanes <code>VIN (V)</code>, <code>HELD (V)</code>, and <code>DAC (V)</code>. The digital result remains visible, but the exported diagram loses the voltage comparisons that explain it. <a href="format-compatibility.html">Format compatibility</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="timing-and-scale.html" class="btn btn-neutral float-left" title="Timing and zoom"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="working-with-files.html" class="btn btn-neutral float-right" title="Open and save files">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+        <span>
+          <a href="https://github.com/qqn2/waves-gui" class="fa fa-github" style="color: #fcfcfc"> GitHub</a>
+        </span>
+    
+    
+      <span><a href="timing-and-scale.html" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="working-with-files.html" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
