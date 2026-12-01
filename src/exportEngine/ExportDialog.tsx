@@ -4,7 +4,6 @@ import { exportImage } from './exportImage';
 import { exportSVG, buildSVGString } from './exportSVG';
 import { exportPDF } from './exportPDF';
 import { exportEPS } from './exportEPS';
-import { exportTerminal } from './exportTerminal';
 import { buildHdlComment, type CommentLanguage } from './hdlComment';
 import {
   exportUndulateJSON,
@@ -37,7 +36,6 @@ export type ExportFormat =
   | 'jpg'
   | 'pdf'
   | 'eps'
-  | 'terminal'
   | 'hdl-comment'
   | 'markdown'
   | 'cycle-table'
@@ -176,8 +174,7 @@ export function ExportDialog({
       || format === 'jpg'
       || format === 'svg'
       || format === 'pdf'
-      || format === 'eps'
-      || format === 'terminal';
+      || format === 'eps';
     return visualFormat
       ? findings.concat(opaqueMixedWaveFindings(diagram))
       : findings;
@@ -205,8 +202,6 @@ export function ExportDialog({
         await exportPDF(diagram, view, background);
       } else if (format === 'eps') {
         await exportEPS(diagram, view, background);
-      } else if (format === 'terminal') {
-        exportTerminal(diagram, view);
       } else if (format === 'json') {
         exportWavedromJSON(diagram, view);
       } else if (format === 'undulate-json') {
@@ -335,7 +330,6 @@ export function ExportDialog({
             <option value="jpg">JPG</option>
             <option value="pdf">PDF</option>
             <option value="eps">EPS</option>
-            <option value="terminal">Terminal text</option>
             <option value="hdl-comment">HDL comment (ASCII)</option>
             <option value="json">WaveDrom JSON</option>
             <option value="markdown">Markdown (WaveDrom block)</option>

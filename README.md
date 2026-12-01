@@ -26,7 +26,7 @@ safety boundaries, and intentional exclusions.
 - Keep visual edits and JSON, JSONML, YAML, or TOML source synchronized, with
   undo, redo, autosave, and browser-local crash recovery.
 - Import VCD traces through the dedicated **Open VCD** action.
-- Render locally and export SVG, PNG, JPEG, PDF, EPS, terminal text, WaveDrom
+- Render locally and export SVG, PNG, JPEG, PDF, EPS, WaveDrom
   JSON, or Undulate JSON/YAML/TOML.
 - Copy a digital waveform as a Verilog, SystemVerilog, or VHDL comment from **File → Export → HDL comment (ASCII)**.
 - Check compatibility before converting an Undulate document to WaveDrom.
@@ -41,7 +41,7 @@ safety boundaries, and intentional exclusions.
 | Undulate TOML | Yes | Yes |
 | VCD | Import | Convert to an editable diagram |
 | SVG, PNG, JPEG | — | Yes |
-| PDF, EPS, terminal text | — | Yes |
+| PDF, EPS | — | Yes |
 
 The Undulate toggle enables extension authoring. Turning it off offers explicit
 choices when the document contains features that WaveDrom cannot represent:

@@ -78,7 +78,6 @@ The same app geometry feeds:
 - PNG and JPEG at 1x, 2x, or 3x;
 - single-page PDF;
 - Level 2 EPS;
-- deterministic UTF-8 terminal text;
 - WaveDrom-compatible JSON;
 - Undulate JSON, YAML, and TOML.
 
