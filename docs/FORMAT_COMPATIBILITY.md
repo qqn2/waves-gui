@@ -33,7 +33,9 @@ does not promise pixel-identical output with WaveDrom or Undulate backends.
 | Undulate JSON/JSONML | Yes | Yes | Yes | Yes |
 | Undulate YAML 1.2 | Yes | Yes | Yes | Yes |
 | Undulate TOML | Yes | Yes | Yes | Yes |
-| VCD | Import only | After conversion | As a diagram | As a diagram |
+| VCD | Event-compressed columns | After conversion | As a diagram | Digital VCD with a chosen cycle duration |
+
+VCD export generates timed four-state changes from the diagram, including both edges of running clocks. An imported VCD keeps event order only, so exporting it assigns new timing. Bus labels accept unsigned decimal, `0x` hexadecimal, `0b` binary, X and Z. Bare bit strings from a VCD import retain their binary meaning. Explicit bit ranges set bus widths; otherwise widths are inferred from the labels. The export preview identifies omitted lanes and values converted to X.
 
 JSON5/JSONML, YAML, and TOML retain comments and compatible local syntax where
 practical. Structural changes use deterministic canonical syntax. Byte-for-byte

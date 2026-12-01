@@ -1,6 +1,6 @@
 # Contributing
 
-waves-gui is intentionally a client-only, solo-desk timing-diagram editor. Keep changes within that scope unless a concrete user story requires otherwise. A backend, authentication, cloud synchronization, VCD support, and real-time collaboration are out of scope.
+waves-gui is intentionally a client-only, solo-desk timing-diagram editor. Keep changes within that scope unless a concrete user story requires otherwise. A backend, authentication, cloud synchronization, and real-time collaboration are out of scope.
 
 ## Development
 

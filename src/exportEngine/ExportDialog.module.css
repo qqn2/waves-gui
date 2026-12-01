@@ -52,6 +52,9 @@
   overflow: auto;
 }
 .tableNote, .tableSummary { font-size: .85rem; }
+.vcdTiming { display: flex; gap: 12px; }
+.vcdTiming label { flex: 1; }
+.vcdTiming input, .vcdTiming select { margin-top: 5px; }
 .tableNote { color: var(--text-secondary); margin: 8px 0 14px; }
 .tableSummary, .tableSummary div { display: flex; align-items: center; gap: 8px; }
 .tableSummary { justify-content: space-between; margin: 8px 0; }
