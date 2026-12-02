@@ -61,6 +61,13 @@ export function WaveformCanvas({
     scrollSync?.applyCanvasScrollY(next.y);
   }, [setScroll, scrollSync, viewport]);
 
+  const handleRailScroll = () => {
+    const horizontal = horizontalRailRef.current;
+    const vertical = verticalRailRef.current;
+    // Both rails can move before the browser delivers the first scroll event.
+    if (horizontal && vertical) applyScroll(horizontal.scrollLeft, vertical.scrollTop);
+  };
+
   useLayoutEffect(() => {
     if (size.width === 0 || size.height === 0) return;
     const next = clampCanvasScroll(view.scrollX, view.scrollY, viewport);
@@ -305,7 +312,7 @@ export function WaveformCanvas({
         tabIndex={viewport.maxX > 0 ? 0 : -1}
         title="Scroll steps · Shift + wheel"
         onKeyDown={(event) => handleRailKey(event, 'x')}
-        onScroll={(event) => applyScroll(event.currentTarget.scrollLeft, useStore.getState().view.scrollY)}
+        onScroll={handleRailScroll}
       >
         <div style={{ width: Math.max(size.width, viewport.contentWidth), height: 1 }} />
       </div>
@@ -317,7 +324,7 @@ export function WaveformCanvas({
         tabIndex={viewport.maxY > 0 ? 0 : -1}
         title="Scroll signals"
         onKeyDown={(event) => handleRailKey(event, 'y')}
-        onScroll={(event) => applyScroll(useStore.getState().view.scrollX, event.currentTarget.scrollTop)}
+        onScroll={handleRailScroll}
       >
         <div style={{ height: Math.max(size.height, viewport.contentHeight), width: 1 }} />
       </div>

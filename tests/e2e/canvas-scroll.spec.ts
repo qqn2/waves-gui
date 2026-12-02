@@ -20,6 +20,7 @@ async function replaceSource(page: Page, source: string) {
 
 const horizontal = (page: Page) => page.getByRole('region', { name: 'Scroll waveform steps horizontally' });
 const vertical = (page: Page) => page.getByRole('region', { name: 'Scroll waveform signals vertically' });
+const signalPanel = (page: Page) => page.locator('[aria-label="Signals panel"] [class*="_scroll_"]');
 
 async function scrollPosition(page: Page) {
   return {
@@ -32,6 +33,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('canvas')).toBeVisible();
   await replaceSource(page, longSource);
+  await expect(page.locator('canvas')).toHaveAttribute('aria-rowcount', '30');
 });
 
 test('native rails expose both axes and reach the last rows including the footer', async ({ page }) => {
@@ -51,7 +53,7 @@ test('native rails expose both axes and reach the last rows including the footer
   await vertical(page).focus();
   await page.keyboard.press('End');
   await expect.poll(() => vertical(page).evaluate((el) => Math.abs(el.scrollHeight - el.clientHeight - el.scrollTop))).toBeLessThan(2);
-  const panel = page.locator('[aria-label="Signals panel"] [class*="_scroll_"]');
+  const panel = signalPanel(page);
   await expect.poll(async () => Math.abs(await panel.evaluate((el) => el.scrollTop) - (await scrollPosition(page)).y)).toBeLessThan(2);
   expect(await canvas.evaluate((el) => el.width / window.devicePixelRatio)).toBeCloseTo(box!.width, 0);
 });
@@ -79,12 +81,22 @@ test('wheel and keyboard navigation keep the focused step and signal visible', a
 });
 
 test('offsets clamp after zoom, resize and document replacement', async ({ page }) => {
-  await horizontal(page).evaluate((el) => { el.scrollLeft = el.scrollWidth; });
-  await vertical(page).evaluate((el) => { el.scrollTop = el.scrollHeight; });
-  await expect.poll(async () => (await scrollPosition(page)).y).toBeGreaterThan(0);
-  const originalX = (await scrollPosition(page)).x;
+  // Move both rails before the browser delivers either native scroll event.
+  const end = await page.evaluate(() => {
+    const horizontalRail = document.querySelector<HTMLElement>('.waveformScrollRail--horizontal')!;
+    const verticalRail = document.querySelector<HTMLElement>('.waveformScrollRail--vertical')!;
+    const x = horizontalRail.scrollWidth - horizontalRail.clientWidth;
+    const y = verticalRail.scrollHeight - verticalRail.clientHeight;
+    horizontalRail.scrollLeft = x;
+    verticalRail.scrollTop = y;
+    return { x, y };
+  });
+  expect(end.x).toBeGreaterThan(0);
+  expect(end.y).toBeGreaterThan(0);
+  await expect.poll(() => signalPanel(page).evaluate((el) => el.scrollTop)).toBe(end.y);
+  await expect.poll(() => scrollPosition(page)).toEqual(end);
   await page.getByTitle('Zoom out', { exact: true }).click();
-  await expect.poll(async () => (await scrollPosition(page)).x).toBeLessThan(originalX);
+  await expect.poll(async () => (await scrollPosition(page)).x).toBeLessThan(end.x);
   await page.setViewportSize({ width: 1440, height: 1000 });
   await expect.poll(() => horizontal(page).evaluate((el) => Math.abs(el.scrollWidth - el.clientWidth - el.scrollLeft))).toBeLessThan(2);
   await replaceSource(page, '{signal: [{name: "short", wave: "01"}]}');
@@ -121,7 +133,7 @@ test('the last signal label stays above Add signal without a diagram footer', as
   await page.keyboard.press('End');
   await expect.poll(() => vertical(page).evaluate((el) => Math.abs(el.scrollHeight - el.clientHeight - el.scrollTop))).toBeLessThan(2);
   const label = page.getByText('lane_30', { exact: true });
-  const panel = page.locator('[aria-label="Signals panel"] [class*="_scroll_"]');
+  const panel = signalPanel(page);
   const panelBox = await panel.boundingBox();
   const labelBox = await label.boundingBox();
   expect(labelBox!.y + labelBox!.height).toBeLessThanOrEqual(panelBox!.y + panelBox!.height);
