@@ -104,22 +104,18 @@
                 <h1 id="arrows-and-labels">Arrows and labels</h1>
 <p>Add a WaveDrom arrow from a request to its response so readers can see which transitions belong together.</p>
 <h2 id="add-the-arrow">Add the arrow</h2>
-<ol>
-<li>With the <a href="project.html#quick-start">local editor</a> open, choose <strong>File → New</strong> and turn on <strong>Source</strong>. Click inside the Source editor, select its contents, and replace them with this WaveDrom JSON.</li>
-</ol>
-<p><code>json
-   {
-     "signal": [
-       { "name": "request", "wave": "01......", "node": ".a......" },
-       { "name": "response", "wave": "0....1..", "node": ".....b.." }
-     ],
-     "edge": ["a~&gt;b latency"]
-   }</code></p>
-<ol>
-<li>Check that Source shows <strong>✓ Valid</strong>. The <code>node</code> strings align with the <code>wave</code> strings character by character. Each <code>.</code> in a <code>node</code> string leaves that cell without an anchor. The <code>a</code> and <code>b</code> mark the rising transitions of <code>request</code> in cell 2 and <code>response</code> in cell 6.</li>
-<li>Choose <strong>Select</strong> in the toolbar and find the arrow labeled <code>latency</code> between the two transitions on the canvas. Turn on <strong>Preview</strong> to see the same edge in the local WaveDrom render. In <code>a~&gt;b latency</code>, <code>~&gt;</code> draws a curved arrow pointing from <code>a</code> to <code>b</code>. The text after the space labels the arrow.
-<img alt="A curved arrow labeled latency points from anchor a at the rising request edge to anchor b at the rising response edge." src="images/request-response-arrow.png" /></li>
-</ol>
+<p>With the <a href="project.html#quick-start">local editor</a> open, choose <strong>File → New</strong> and turn on <strong>Source</strong>. Click inside the Source editor, select its contents, and replace them with this WaveDrom JSON.</p>
+<pre><code class="language-json">{
+  &quot;signal&quot;: [
+    { &quot;name&quot;: &quot;request&quot;, &quot;wave&quot;: &quot;01......&quot;, &quot;node&quot;: &quot;.a......&quot; },
+    { &quot;name&quot;: &quot;response&quot;, &quot;wave&quot;: &quot;0....1..&quot;, &quot;node&quot;: &quot;.....b..&quot; }
+  ],
+  &quot;edge&quot;: [&quot;a~&gt;b latency&quot;]
+}
+</code></pre>
+<p>Check that Source shows <strong>✓ Valid</strong>. The <code>node</code> strings align with the <code>wave</code> strings character by character. Each <code>.</code> in a <code>node</code> string leaves that cell without an anchor. The <code>a</code> and <code>b</code> mark the rising transitions of <code>request</code> in cell 2 and <code>response</code> in cell 6.</p>
+<p>Choose <strong>Select</strong> in the toolbar and find the arrow labeled <code>latency</code> between the two transitions on the canvas. Turn on <strong>Preview</strong> to see the same edge in the local WaveDrom render. In <code>a~&gt;b latency</code>, <code>~&gt;</code> draws a curved arrow pointing from <code>a</code> to <code>b</code>. The text after the space labels the arrow.</p>
+<p><img alt="A curved arrow labeled latency points from anchor a at the rising request edge to anchor b at the rising response edge." src="images/request-response-arrow.png" /></p>
 <h2 id="change-the-label">Change the label</h2>
 <p>In the <code>edge</code> entry, replace <code>latency</code> with <code>response delay</code>. The arrow keeps the same endpoints and shows the new label on the canvas and in <strong>Preview</strong>. Change the label back to <code>latency</code> to reverse the edit. Use <a href="working-with-files.html#open-and-save-a-diagram">Save As</a> to keep the example as a file.</p>
               
