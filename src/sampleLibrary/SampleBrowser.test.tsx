@@ -1,4 +1,5 @@
 // @vitest-environment happy-dom
+import referenceIndex from '../../docs/REFERENCE_INDEX.json';
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -101,7 +102,8 @@ describe('sample browser interactions', () => {
     expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:preview-1');
     await search('AXI read');
 
-    expect(host.querySelectorAll('[role="option"]')).toHaveLength(1);
+    expect(Array.from(host.querySelectorAll('[role="option"]'), item => item.getAttribute('data-sample-id')).slice(0, 2))
+      .toEqual(['amba/axi/read', 'amba/axi/outstanding-reads']);
     expect(host.querySelector('[role="option"]')?.getAttribute('data-sample-id')).toBe('amba/axi/read');
     expect(loadSamplePreview).toHaveBeenLastCalledWith(expect.objectContaining({ id: 'amba/axi/read' }), expect.any(AbortSignal));
     expect(useStore.getState()).toBe(editor);
@@ -224,9 +226,38 @@ describe('sample browser interactions', () => {
     await act(async () => input.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true })));
     expect(closed).not.toHaveBeenCalled();
     expect(input.value).toBe('');
-    expect(host.querySelectorAll('[role="option"]')).toHaveLength(15);
+    expect(host.querySelectorAll('[role="option"]')).toHaveLength(53 + referenceIndex.length);
     await search('no such sample');
     await click(button('Show all samples'));
-    expect(host.querySelectorAll('[role="option"]')).toHaveLength(21);
+    expect(host.querySelectorAll('[role="option"]')).toHaveLength(53 + referenceIndex.length);
+  });
+
+  it('discovers non-AMBA lessons immediately, including a cross-topic recovery from a scoped search', async () => {
+    await render();
+    await search('DDR tRP');
+    expect(result('ddr/row-conflict').getAttribute('aria-selected')).toBe('true');
+    await click(Array.from(host.querySelectorAll('nav button')).find((item) => item.textContent?.startsWith('PCIe')) as HTMLButtonElement);
+    expect(host.querySelectorAll('[role="option"]')).toHaveLength(3 + referenceIndex.filter(entry => entry.id.startsWith('pcie/')).length);
+    await search('TKEEP');
+    await click(button('Search all topics'));
+    expect(result('streams/byte-mask').getAttribute('aria-selected')).toBe('true');
+    expect(host.querySelector('input')?.value).toBe('TKEEP');
+    expect(loadSampleDiagram).not.toHaveBeenCalled();
+  });
+
+  it('lets learners retry a prediction and clears it on a new sample without editing the document', async () => {
+    await render();
+    const editor = useStore.getState();
+    await click(result('amba/axi/read'));
+    await click(button('A fifth beat'));
+    const feedback = () => host.querySelector('[aria-label="Predict"] [aria-live]')?.textContent;
+    expect(feedback()).toContain('Try again.');
+    await click(button('The original four words'));
+    expect(feedback()).toContain('Correct.');
+    expect(button('A fifth beat').getAttribute('aria-pressed')).toBe('false');
+    await click(result('amba/axi/held-address'));
+    expect(feedback()).toBe('');
+    expect(useStore.getState()).toBe(editor);
+    expect(loadSampleDiagram).not.toHaveBeenCalled();
   });
 });

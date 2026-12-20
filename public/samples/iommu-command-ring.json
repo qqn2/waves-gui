@@ -1,0 +1,117 @@
+{
+  "head": {
+    "text": "RISC-V IOMMU: wrap a four-slot command queue",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "68256825682",
+      "data": [
+        "Store",
+        "Store",
+        "Publish",
+        "Store",
+        "Publish",
+        "Fetch",
+        "Store",
+        "Publish",
+        "Fetch",
+        "Fetch",
+        "Fetch"
+      ]
+    },
+    {
+      "name": "SW tag",
+      "wave": "68x2xx5xxxx",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "Slot PA",
+      "wave": "68x2x56x825",
+      "data": [
+        "8020",
+        "8030",
+        "8000",
+        "8020",
+        "8010",
+        "8030",
+        "8000",
+        "8010"
+      ]
+    },
+    {
+      "name": "Fetched",
+      "wave": "xxxxx6xx825",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "cqh",
+      "wave": "6....8..256",
+      "data": [
+        "2",
+        "3",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "cqt",
+      "wave": "6.8.2..5...",
+      "data": [
+        "2",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "Staged",
+      "wave": "68256.82...",
+      "data": [
+        "1",
+        "2",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Queued",
+      "wave": "6.8.25.6825",
+      "data": [
+        "0",
+        "2",
+        "3",
+        "2",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Full",
+      "wave": "00001001000"
+    }
+  ],
+  "foot": {
+    "text": "One ordered store, publication or fetch per position. Slot accesses use prior indices; pointers and counts show the result."
+  }
+}

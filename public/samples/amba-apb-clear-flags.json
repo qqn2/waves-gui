@@ -1,0 +1,16 @@
+{
+  "head": { "text": "APB writes to a write-one-to-clear status register", "tick": 0 },
+  "config": { "hscale": 2 },
+  "signal": [
+    { "name": "PCLK",    "wave": "P........." },
+    { "name": "PSEL",    "wave": "0.1....0.." },
+    { "name": "PENABLE", "wave": "0..1.010.." },
+    { "name": "PWRITE",  "wave": "0.1....0.." },
+    { "name": "PADDR",   "wave": "x.6..8.x..", "data": ["0x1004", "0x1004"] },
+    { "name": "PWDATA",  "wave": "x.6..8.x..", "data": ["0x00000005", "0x00000003"] },
+    { "name": "PREADY",  "wave": "1..01....." },
+    { "name": "PSLVERR", "wave": "0........." },
+    { "name": "FLAGS",   "wave": "2....6.8..", "data": ["0b1111", "0b1010", "0b1000"] }
+  ],
+  "foot": { "text": "FLAGS is peripheral state, not an APB signal. A written one clears a flag; a zero leaves it alone. No new events occur." }
+}

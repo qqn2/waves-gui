@@ -1,0 +1,93 @@
+{
+  "head": {
+    "text": "Interrupt pending: keep a disabled cause for later",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Events",
+      "wave": "6825.....",
+      "data": [
+        "0x00",
+        "0x05",
+        "0x01",
+        "0x00"
+      ]
+    },
+    {
+      "name": "Enable",
+      "wave": "6.....8..",
+      "data": [
+        "0x01",
+        "0x05"
+      ]
+    },
+    {
+      "name": "CPU mask",
+      "wave": "111000000"
+    },
+    {
+      "name": "Driver",
+      "wave": "6...82568",
+      "data": [
+        "idle",
+        "read",
+        "ack",
+        "idle",
+        "read",
+        "ack"
+      ]
+    },
+    {
+      "name": "Pending",
+      "wave": "68...2..5",
+      "data": [
+        "0x00",
+        "0x05",
+        "0x04",
+        "0x00"
+      ]
+    },
+    {
+      "name": "Readback",
+      "wave": "xxxx6xx8x",
+      "data": [
+        "0x05",
+        "0x04"
+      ]
+    },
+    {
+      "name": "Ack data",
+      "wave": "xxxxx6xx8",
+      "data": [
+        "0x01",
+        "0x04"
+      ]
+    },
+    {
+      "name": "Requests",
+      "wave": "68...25.6",
+      "data": [
+        "0x00",
+        "0x01",
+        "0x00",
+        "0x04",
+        "0x00"
+      ]
+    },
+    {
+      "name": "IRQ",
+      "wave": "011110110"
+    },
+    {
+      "name": "Eligible",
+      "wave": "000110110"
+    }
+  ],
+  "foot": {
+    "text": "One position is a settled event or driver action. Apply events and masks, perform the access, then show status and delivery. Bus cycles are omitted."
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "head": {
+    "text": "DDR3 self-refresh: wake the rank and read a retained word",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CK index",
+      "wave": "68256825682",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "4000",
+        "4001",
+        "4068",
+        "4069",
+        "4075",
+        "4512",
+        "4513",
+        "4519"
+      ]
+    },
+    {
+      "name": "CKE",
+      "wave": "10001111111"
+    },
+    {
+      "name": "Code",
+      "wave": "682.5.68.25",
+      "data": [
+        "NOP",
+        "REF",
+        "NOP",
+        "NOP",
+        "ACT",
+        "NOP",
+        "READ",
+        "NOP"
+      ]
+    },
+    {
+      "name": "Addr",
+      "wave": "xxxxxx6xx8x",
+      "data": [
+        "R2",
+        "C8"
+      ]
+    },
+    {
+      "name": "Action",
+      "wave": "68xx2568256",
+      "data": [
+        "NOP",
+        "SRE",
+        "SRX",
+        "NOP",
+        "ACT",
+        "NOP",
+        "NOP",
+        "READ",
+        "NOP"
+      ]
+    },
+    {
+      "name": "In SR",
+      "wave": "01110000000"
+    },
+    {
+      "name": "XS left",
+      "wave": "xxxx682....",
+      "data": [
+        "68",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "DLL left",
+      "wave": "xxxx682568.",
+      "data": [
+        "512",
+        "445",
+        "444",
+        "438",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "RCD left",
+      "wave": "xxxxxx68...",
+      "data": [
+        "6",
+        "0"
+      ]
+    },
+    {
+      "name": "First DQ",
+      "wave": "xxxxxxxxxx6",
+      "data": [
+        "A65C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position samples one selected CK rise. Use CK index for elapsed time, not column count. Actions and timers are post-edge."
+  }
+}

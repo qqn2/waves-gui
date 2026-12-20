@@ -1,0 +1,92 @@
+{
+  "head": {
+    "text": "Packet FIFO: commit on the accepted EOP",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPPPPPPP"
+    },
+    {
+      "name": "in_valid",
+      "wave": "0101000111001000"
+    },
+    {
+      "name": "in_ready",
+      "wave": "1111111101011111"
+    },
+    {
+      "name": "in_data",
+      "wave": "x6x8xxx25.xx6xxx",
+      "data": [
+        "A0",
+        "A1",
+        "A2",
+        "B0",
+        "B1"
+      ]
+    },
+    {
+      "name": "in_eop",
+      "wave": "0000000100001000"
+    },
+    {
+      "name": "out_valid",
+      "wave": "0000000011111110"
+    },
+    {
+      "name": "out_ready",
+      "wave": "1111111110101111"
+    },
+    {
+      "name": "out_data",
+      "wave": "xxxxxxxx68.2.56x",
+      "data": [
+        "A0",
+        "A1",
+        "A2",
+        "B0",
+        "B1"
+      ]
+    },
+    {
+      "name": "out_eop",
+      "wave": "0000000000011010"
+    },
+    {
+      "name": "used",
+      "wave": "68.2...5682..56.",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "2",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "readable",
+      "wave": "6......82.5.682.",
+      "data": [
+        "0",
+        "3",
+        "2",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample both ports at each left rising edge. Counts include that edge’s transfers; newly committed data can first appear next column."
+  }
+}

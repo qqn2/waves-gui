@@ -1,0 +1,86 @@
+{
+  "head": {
+    "text": "DMA completion IRQ: wait for the last write response",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "W fire",
+      "wave": "11100000"
+    },
+    {
+      "name": "Submit",
+      "wave": "682xxxxx",
+      "data": [
+        "0x200",
+        "0x204",
+        "0x208"
+      ]
+    },
+    {
+      "name": "Bresp",
+      "wave": "xx68x2xx",
+      "data": [
+        "OKAY",
+        "OKAY",
+        "OKAY"
+      ]
+    },
+    {
+      "name": "Retire",
+      "wave": "xx68x2xx",
+      "data": [
+        "0x200",
+        "0x204",
+        "0x208"
+      ]
+    },
+    {
+      "name": "To send",
+      "wave": "682.....",
+      "data": [
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "68.2.5..",
+      "data": [
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "W1C",
+      "wave": "00000001"
+    },
+    {
+      "name": "Status",
+      "wave": "6.8..2.5",
+      "data": [
+        "SEND",
+        "DRAIN",
+        "DONE",
+        "IDLE"
+      ]
+    },
+    {
+      "name": "IRQ",
+      "wave": "00000110"
+    }
+  ],
+  "foot": {
+    "text": "Sample handshakes and W1C at the left rising edge. Counts, Status and IRQ show post-edge values."
+  }
+}

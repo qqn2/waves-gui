@@ -1,0 +1,987 @@
+[
+  [
+    "IOMMU",
+    "iommu/device-context",
+    "0xB0FC"
+  ],
+  [
+    "IOMMU",
+    "iommu/page-walk",
+    "0x30530"
+  ],
+  [
+    "IOMMU",
+    "iommu/permissions",
+    "Log A, 0x1FFC, 15:3"
+  ],
+  [
+    "IOMMU",
+    "iommu/iotlb-hit",
+    "Hit; read 0xD0F0"
+  ],
+  [
+    "IOMMU",
+    "iommu/remap",
+    "Keep it until fence success"
+  ],
+  [
+    "IOMMU",
+    "iommu/two-stage",
+    "0x765A8"
+  ],
+  [
+    "IOMMU",
+    "iommu/pasid",
+    "0xA012 to A"
+  ],
+  [
+    "IOMMU",
+    "iommu/ats",
+    "AT=10 for 0x9DFFC"
+  ],
+  [
+    "IOMMU",
+    "iommu/device-invalidation",
+    "Successful F2"
+  ],
+  [
+    "IOMMU",
+    "iommu/pri",
+    "ATS lookup of 0x6E000"
+  ],
+  [
+    "PCIe",
+    "pcie/tag-window",
+    "At 5"
+  ],
+  [
+    "PCIe",
+    "pcie/byte-enables",
+    "L0 → A4"
+  ],
+  [
+    "PCIe",
+    "pcie/payload-limit",
+    "128 + 128 + 64 B"
+  ],
+  [
+    "PCIe",
+    "pcie/read-limit",
+    "384 arrived, 128 ready"
+  ],
+  [
+    "PCIe",
+    "pcie/page-boundary",
+    "188 B, then 4 B"
+  ],
+  [
+    "PCIe",
+    "pcie/config-read",
+    "The matching SC Cpl"
+  ],
+  [
+    "PCIe",
+    "pcie/unsupported-request",
+    "14 failed; 03 open"
+  ],
+  [
+    "PCIe",
+    "pcie/credits",
+    "1 PH and 5 PD"
+  ],
+  [
+    "PCIe",
+    "pcie/replay",
+    "Discard it and ACK through 0"
+  ],
+  [
+    "PCIe",
+    "pcie/msix",
+    "One write carrying 0x52"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/level",
+    "(0, 1)"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/toggle",
+    "8 and 17"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/handshake",
+    "17"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/gray-counter",
+    "0"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/fifo-pointers",
+    "15"
+  ],
+  [
+    "DDR memory",
+    "ddr/burst",
+    "Beat 5 · AD"
+  ],
+  [
+    "DDR memory",
+    "ddr/write-recovery",
+    "C12"
+  ],
+  [
+    "DDR memory",
+    "ddr/turnaround",
+    "C9"
+  ],
+  [
+    "DDR memory",
+    "ddr/refresh",
+    "C6"
+  ],
+  [
+    "SRAM & arrays",
+    "sram/read-first",
+    "4, 6"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-ids",
+    "0x11"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-interleave",
+    "(1, 1)"
+  ],
+  [
+    "Interconnect",
+    "fabric/round-robin",
+    "A3"
+  ],
+  [
+    "Interconnect",
+    "fabric/packet-lock",
+    "Edge 5"
+  ],
+  [
+    "Serial buses",
+    "serial/spi-frame",
+    "Eight bits stay pending"
+  ],
+  [
+    "Serial buses",
+    "serial/flash-id",
+    "BF 26"
+  ],
+  [
+    "Serial buses",
+    "serial/uart",
+    "Stop at tick 152"
+  ],
+  [
+    "Serial buses",
+    "serial/can-arbitration",
+    "B TX 1, bus 0"
+  ],
+  [
+    "DMA",
+    "dma/copy",
+    "Write 0x204"
+  ],
+  [
+    "DMA",
+    "dma/completion",
+    "FAIL, IRQ low"
+  ],
+  [
+    "DMA",
+    "dma/ring",
+    "Slot 0 after B retires"
+  ],
+  [
+    "DMA",
+    "dma/noncoherent",
+    "A53C"
+  ],
+  [
+    "Caches",
+    "cache/mshr",
+    "Hold off the load"
+  ],
+  [
+    "Low power",
+    "power/power-good",
+    "After sample 4"
+  ],
+  [
+    "Low power",
+    "power/wake-request",
+    "Pending, no ack"
+  ],
+  [
+    "Logic & buffers",
+    "logic/clock-gate",
+    "It ends at 14"
+  ],
+  [
+    "Logic & buffers",
+    "logic/skid-buffer",
+    "Only A5 out"
+  ],
+  [
+    "IOMMU",
+    "iommu/device-directory",
+    "39020"
+  ],
+  [
+    "IOMMU",
+    "iommu/process-directory",
+    "First stage Bare"
+  ],
+  [
+    "IOMMU",
+    "iommu/superpage",
+    "L1 at 18018"
+  ],
+  [
+    "IOMMU",
+    "iommu/page-split",
+    "32000, 64 bytes"
+  ],
+  [
+    "IOMMU",
+    "iommu/fault-queue",
+    "Two"
+  ],
+  [
+    "IOMMU",
+    "iommu/command-ring",
+    "Slot 1"
+  ],
+  [
+    "IOMMU",
+    "iommu/selective-invalidation",
+    "A and C"
+  ],
+  [
+    "IOMMU",
+    "iommu/fence",
+    "cqh = 3, word = 0"
+  ],
+  [
+    "IOMMU",
+    "iommu/interrupt-remap",
+    "0x301000"
+  ],
+  [
+    "IOMMU",
+    "iommu/nested-permissions",
+    "Cause 23, then 0x22"
+  ],
+  [
+    "PCIe",
+    "pcie/bar-size",
+    "0400"
+  ],
+  [
+    "PCIe",
+    "pcie/bar-window",
+    "028"
+  ],
+  [
+    "PCIe",
+    "pcie/peer-write",
+    "Send toward Root"
+  ],
+  [
+    "PCIe",
+    "pcie/virtual-function",
+    "VF1 only"
+  ],
+  [
+    "PCIe",
+    "pcie/function-reset",
+    "F0 answers configuration"
+  ],
+  [
+    "PCIe",
+    "pcie/retrain",
+    "More TS2s"
+  ],
+  [
+    "PCIe",
+    "pcie/hot-reset",
+    "Reset has already qualified"
+  ],
+  [
+    "PCIe",
+    "pcie/l0s",
+    "An UpdateFC DLLP"
+  ],
+  [
+    "PCIe",
+    "pcie/l1",
+    "Electrical idle on its RX"
+  ],
+  [
+    "PCIe",
+    "pcie/correctable",
+    "0x40"
+  ],
+  [
+    "DDR memory",
+    "ddr/column-spacing",
+    "C6"
+  ],
+  [
+    "DDR memory",
+    "ddr/auto-precharge",
+    "C18"
+  ],
+  [
+    "DDR memory",
+    "ddr/dqs-write",
+    "D2"
+  ],
+  [
+    "DDR memory",
+    "ddr/self-refresh",
+    "C4516"
+  ],
+  [
+    "DDR memory",
+    "ddr/queue",
+    "C"
+  ],
+  [
+    "SRAM & arrays",
+    "sram/byte-enable",
+    "DEBBBEDD"
+  ],
+  [
+    "SRAM & arrays",
+    "sram/dual-port",
+    "(9, 6)"
+  ],
+  [
+    "SRAM & arrays",
+    "sram/register-bypass",
+    "00, (8, 5)"
+  ],
+  [
+    "SRAM & arrays",
+    "sram/cam",
+    "101, index 0"
+  ],
+  [
+    "SRAM & arrays",
+    "sram/scrub",
+    "1011 and 1000101"
+  ],
+  [
+    "Streams & video",
+    "streams/position-bytes",
+    "6"
+  ],
+  [
+    "Streams & video",
+    "streams/routing",
+    "Port 0 only"
+  ],
+  [
+    "Streams & video",
+    "streams/id",
+    "Only B1 for ID 5"
+  ],
+  [
+    "Streams & video",
+    "streams/width",
+    "6655/11 with TLAST"
+  ],
+  [
+    "Streams & video",
+    "streams/rate",
+    "A1"
+  ],
+  [
+    "Logic & buffers",
+    "logic/show-ahead",
+    "D2, B6"
+  ],
+  [
+    "Logic & buffers",
+    "logic/elastic-two",
+    "A1, A2"
+  ],
+  [
+    "Logic & buffers",
+    "logic/packet-fifo",
+    "No valid beat"
+  ],
+  [
+    "Logic & buffers",
+    "logic/overflow",
+    "Three"
+  ],
+  [
+    "Logic & buffers",
+    "logic/cut-through",
+    "C6"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/bundled-data",
+    "S7"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/fifo-full",
+    "W12"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/fifo-empty",
+    "C1, empty = 1"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/watermark",
+    "1 counted, 2 stored"
+  ],
+  [
+    "Clocks & CDC",
+    "cdc/related-clock",
+    "0.50 ns"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-fixed",
+    "C9"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-wrap",
+    "108, 10C, 100"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-narrow",
+    "C0 then 03"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-unaligned",
+    "1100, 1111, 0111"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-boundary",
+    "1 then 1"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-writes",
+    "0x80"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-exclusive",
+    "OKAY; 0x77 stays"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-upsize",
+    "0x104 and 0x106"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-downsize",
+    "DECERR, LAST=0"
+  ],
+  [
+    "Interconnect",
+    "fabric/axi-crossbar",
+    "B then C"
+  ],
+  [
+    "Coherence",
+    "coherence/shared",
+    "E with 37"
+  ],
+  [
+    "Coherence",
+    "coherence/upgrade",
+    "At the earlier Ack1"
+  ],
+  [
+    "Coherence",
+    "coherence/intervention",
+    "42 to both"
+  ],
+  [
+    "Coherence",
+    "coherence/false-sharing",
+    "Five"
+  ],
+  [
+    "Coherence",
+    "coherence/directory",
+    "0001"
+  ],
+  [
+    "On-chip networks",
+    "noc/flits",
+    "No transfer, P2"
+  ],
+  [
+    "On-chip networks",
+    "noc/virtual-channels",
+    "C’s head on VC0"
+  ],
+  [
+    "On-chip networks",
+    "noc/vc-credits",
+    "Edge 7"
+  ],
+  [
+    "On-chip networks",
+    "noc/head-of-line",
+    "B and C"
+  ],
+  [
+    "On-chip networks",
+    "noc/wormhole",
+    "Lock12 and Lock2S"
+  ],
+  [
+    "Caches",
+    "cache/write-allocate",
+    "CD34"
+  ],
+  [
+    "Caches",
+    "cache/write-through",
+    "Edge 4"
+  ],
+  [
+    "Caches",
+    "cache/refill",
+    "Edge 7"
+  ],
+  [
+    "Caches",
+    "cache/nonblocking",
+    "R5 gets A55A; 0300 waits"
+  ],
+  [
+    "Caches",
+    "cache/forward",
+    "Both from S1"
+  ],
+  [
+    "Serial buses",
+    "serial/flash-program",
+    "SR1 bit 0 reads zero"
+  ],
+  [
+    "Serial buses",
+    "serial/qspi-read",
+    "A5 only"
+  ],
+  [
+    "Serial buses",
+    "serial/i2c-write",
+    "Ptr = 03, register = 00"
+  ],
+  [
+    "Serial buses",
+    "serial/i2c-recovery",
+    "Bus clear failed"
+  ],
+  [
+    "Serial buses",
+    "serial/i2c-ten-bit",
+    "Only A"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/level",
+    "Neither"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/pending",
+    "0x04, IRQ high"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/priority",
+    "2"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/coalescing",
+    "16 µs"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/polling",
+    "Tie at 8"
+  ],
+  [
+    "IOMMU",
+    "iommu/ats-range",
+    "Two pages at 42000"
+  ],
+  [
+    "IOMMU",
+    "iommu/pri-window",
+    "Three held, two sent"
+  ],
+  [
+    "IOMMU",
+    "iommu/demand-page",
+    "Publish B’s 71 → D8 leaf"
+  ],
+  [
+    "IOMMU",
+    "iommu/bare",
+    "C7"
+  ],
+  [
+    "IOMMU",
+    "iommu/context-cache",
+    "Only in the memory leaf"
+  ],
+  [
+    "PCIe",
+    "pcie/completion-boundary",
+    "19 DW, Byte Count 109"
+  ],
+  [
+    "PCIe",
+    "pcie/tag-namespaces",
+    "0x2140; (64, 0)"
+  ],
+  [
+    "PCIe",
+    "pcie/msi",
+    "MWr FEE02000 ← 00000045"
+  ],
+  [
+    "PCIe",
+    "pcie/switch-routing",
+    "D4 then U"
+  ],
+  [
+    "PCIe",
+    "pcie/power-budget",
+    "6 us, keep"
+  ],
+  [
+    "Coherence",
+    "coherence/snoop-filter",
+    "C3"
+  ],
+  [
+    "Coherence",
+    "coherence/read-unique",
+    "Keep 32 bytes pending"
+  ],
+  [
+    "Coherence",
+    "coherence/snoop-channels",
+    "One CD beat, no CR"
+  ],
+  [
+    "Coherence",
+    "coherence/chi-read",
+    "Sixteen bytes on DAT"
+  ],
+  [
+    "Coherence",
+    "coherence/chi-retry",
+    "Neither read"
+  ],
+  [
+    "CXL & UCIe",
+    "chiplets/cxl-cache",
+    "Q7 and no write permission"
+  ],
+  [
+    "CXL & UCIe",
+    "chiplets/cxl-mem",
+    "T5 → 0x1000; T8 → 0x1080"
+  ],
+  [
+    "CXL & UCIe",
+    "chiplets/hdm",
+    "B:448"
+  ],
+  [
+    "CXL & UCIe",
+    "chiplets/ucie-flit",
+    "ABC buffered, no flit emitted"
+  ],
+  [
+    "CXL & UCIe",
+    "chiplets/ucie-retry",
+    "B retained; receiver expects C"
+  ],
+  [
+    "Other buses",
+    "boardbus/wishbone-read",
+    "Edge 4"
+  ],
+  [
+    "Other buses",
+    "boardbus/wishbone-pipeline",
+    "One"
+  ],
+  [
+    "Other buses",
+    "boardbus/wishbone-retry",
+    "Edge 6"
+  ],
+  [
+    "Other buses",
+    "boardbus/tilelink-get",
+    "Edge 3"
+  ],
+  [
+    "Other buses",
+    "boardbus/tilelink-put",
+    "The host takes AccessAck 6/2"
+  ],
+  [
+    "Networking",
+    "networking/mac-frame",
+    "One"
+  ],
+  [
+    "Networking",
+    "networking/pause",
+    "At 768"
+  ],
+  [
+    "Networking",
+    "networking/mii",
+    "0xB2"
+  ],
+  [
+    "Networking",
+    "networking/rgmii",
+    "0x1E, ER=0"
+  ],
+  [
+    "Networking",
+    "networking/xgmii",
+    "1110"
+  ],
+  [
+    "Display & camera",
+    "media/line",
+    "X = 6; 9 clocks"
+  ],
+  [
+    "Display & camera",
+    "media/exposure",
+    "End 6; D0 at 10"
+  ],
+  [
+    "Display & camera",
+    "media/short-packet",
+    "The next packet’s Data ID"
+  ],
+  [
+    "Display & camera",
+    "media/long-packet",
+    "WC 10; total 16 bytes"
+  ],
+  [
+    "Display & camera",
+    "media/virtual-channel",
+    "0x2004"
+  ],
+  [
+    "USB",
+    "usb/reset",
+    "Another 6 ms of recovery is due"
+  ],
+  [
+    "USB",
+    "usb/control",
+    "OUT to 5:0"
+  ],
+  [
+    "USB",
+    "usb/bulk-out",
+    "ACK without writing"
+  ],
+  [
+    "USB",
+    "usb/interrupt",
+    "3.90 ms"
+  ],
+  [
+    "USB",
+    "usb/isochronous",
+    "DATA0 with 0x1040 after OUT"
+  ],
+  [
+    "Serial buses",
+    "serial/uart-parity",
+    "0 then 1"
+  ],
+  [
+    "Serial buses",
+    "serial/oversample",
+    "Tick 73"
+  ],
+  [
+    "Serial buses",
+    "serial/flow-control",
+    "Slot 10"
+  ],
+  [
+    "Serial buses",
+    "serial/can-stuff",
+    "Run 1, retained 9"
+  ],
+  [
+    "Serial buses",
+    "serial/can-fd",
+    "2800 ns"
+  ],
+  [
+    "Peripherals",
+    "peripherals/timer",
+    "9 clocks"
+  ],
+  [
+    "Peripherals",
+    "peripherals/watchdog",
+    "Tick 8"
+  ],
+  [
+    "Peripherals",
+    "peripherals/pwm",
+    "3 then 2"
+  ],
+  [
+    "Peripherals",
+    "peripherals/capture",
+    "FA, eight ticks"
+  ],
+  [
+    "Peripherals",
+    "peripherals/encoder",
+    "Position 0, flag clear"
+  ],
+  [
+    "Low power",
+    "power/frequency",
+    "900 mV, 400 MHz"
+  ],
+  [
+    "Low power",
+    "power/dependency",
+    "C10"
+  ],
+  [
+    "Low power",
+    "power/thermal",
+    "7"
+  ],
+  [
+    "Low power",
+    "power/brownout",
+    "C8"
+  ],
+  [
+    "Low power",
+    "power/always-on",
+    "The high clamp_active level"
+  ],
+  [
+    "Logic & buffers",
+    "logic/pipeline",
+    "2, C"
+  ],
+  [
+    "Logic & buffers",
+    "logic/fsm",
+    "001, not accepted"
+  ],
+  [
+    "Logic & buffers",
+    "logic/moore-mealy",
+    "HIGH, both low"
+  ],
+  [
+    "Logic & buffers",
+    "logic/reorder",
+    "U0 with 86"
+  ],
+  [
+    "Logic & buffers",
+    "logic/clock-mux",
+    "Step 13"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/start",
+    "0x25"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/set-clear",
+    "S=10, C=10"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/mailbox",
+    "Read 0x2B with Take"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/timeout",
+    "Expired, Result=00"
+  ],
+  [
+    "Firmware & IRQ",
+    "firmware/clock-enable",
+    "Edge 4, two"
+  ],
+  [
+    "DMA",
+    "dma/peripheral",
+    "Hold 0x31 and leave 0xA7 queued"
+  ],
+  [
+    "DMA",
+    "dma/scatter-gather",
+    "Fetch at 0x20"
+  ],
+  [
+    "DMA",
+    "dma/burst",
+    "2"
+  ],
+  [
+    "DMA",
+    "dma/pause",
+    "Edge 5"
+  ],
+  [
+    "DMA",
+    "dma/coherent",
+    "2 from the directory reply"
+  ]
+]

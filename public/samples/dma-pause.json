@@ -1,0 +1,99 @@
+{
+  "head": {
+    "text": "DMA pause: stop issuing, drain replies, resume",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "Pause",
+      "wave": "0011110000"
+    },
+    {
+      "name": "Issue A",
+      "wave": "68xxxx25xx",
+      "data": [
+        "0x40",
+        "0x44",
+        "0x48",
+        "0x4C"
+      ]
+    },
+    {
+      "name": "Issue D",
+      "wave": "68xxxx25xx",
+      "data": [
+        "0x90",
+        "0x91",
+        "0x92",
+        "0x93"
+      ]
+    },
+    {
+      "name": "Reply",
+      "wave": "0010100011"
+    },
+    {
+      "name": "Ack A",
+      "wave": "xx6x8xxx25",
+      "data": [
+        "0x40",
+        "0x44",
+        "0x48",
+        "0x4C"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "682.5.6825",
+      "data": [
+        "1",
+        "2",
+        "1",
+        "0",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Next",
+      "wave": "68....25..",
+      "data": [
+        "0x44",
+        "0x48",
+        "0x4C",
+        "END"
+      ]
+    },
+    {
+      "name": "Retired",
+      "wave": "6.8.2...56",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "PauseAck",
+      "wave": "0000110000"
+    },
+    {
+      "name": "Busy",
+      "wave": "1111111110"
+    }
+  ],
+  "foot": {
+    "text": "Issue uses credits available before the left rising edge. Open, Next, Retired, PauseAck and Busy show the resulting state."
+  }
+}

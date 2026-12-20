@@ -1,0 +1,71 @@
+{
+  "head": {
+    "text": "Edge-aligned PWM: change duty at rollover",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPPPPPPP"
+    },
+    {
+      "name": "CNT",
+      "wave": "6825682568256825",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Update",
+      "wave": "1000000010000000"
+    },
+    {
+      "name": "Write",
+      "wave": "xxxx6xxxxxxxxxxx",
+      "data": [
+        "5"
+      ]
+    },
+    {
+      "name": "Preload",
+      "wave": "6...8...........",
+      "data": [
+        "3",
+        "5"
+      ]
+    },
+    {
+      "name": "Active",
+      "wave": "6.......8.......",
+      "data": [
+        "3",
+        "5"
+      ]
+    },
+    {
+      "name": "PWM",
+      "wave": "1110000011111000"
+    }
+  ],
+  "foot": {
+    "text": "At each left rising edge the timer advances and samples Write. PWM compares the resulting CNT and Active for that interval."
+  }
+}

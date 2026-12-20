@@ -1,0 +1,95 @@
+{
+  "head": {
+    "text": "PCIe RCB: split a read starting at byte 0x1035",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "TLP",
+      "wave": "6825",
+      "data": [
+        "MRd",
+        "CplD",
+        "CplD",
+        "CplD"
+      ]
+    },
+    {
+      "name": "DW base",
+      "wave": "6xxx",
+      "data": [
+        "1034"
+      ]
+    },
+    {
+      "name": "BE",
+      "wave": "6xxx",
+      "data": [
+        "E/3"
+      ]
+    },
+    {
+      "name": "Length DW",
+      "wave": "6825",
+      "data": [
+        "28",
+        "3",
+        "16",
+        "9"
+      ]
+    },
+    {
+      "name": "Start",
+      "wave": "6825",
+      "data": [
+        "1035",
+        "1035",
+        "1040",
+        "1080"
+      ]
+    },
+    {
+      "name": "Lower",
+      "wave": "x682",
+      "data": [
+        "35",
+        "40",
+        "00"
+      ]
+    },
+    {
+      "name": "Byte Count",
+      "wave": "x682",
+      "data": [
+        "109",
+        "98",
+        "34"
+      ]
+    },
+    {
+      "name": "Valid B",
+      "wave": "x682",
+      "data": [
+        "11",
+        "64",
+        "34"
+      ]
+    },
+    {
+      "name": "Left B",
+      "wave": "6825",
+      "data": [
+        "109",
+        "98",
+        "34",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is one decoded packet. Byte Count includes this reply; Left B is updated after it. No link timing is implied."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "head": {
+    "text": "USB bulk OUT: retry a lost ACK without a second write",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Sender",
+      "wave": "682568256",
+      "data": [
+        "Host",
+        "Host",
+        "Device",
+        "Host",
+        "Host",
+        "Device",
+        "Host",
+        "Host",
+        "Device"
+      ]
+    },
+    {
+      "name": "PID",
+      "wave": "682568256",
+      "data": [
+        "OUT",
+        "DATA0",
+        "ACK",
+        "OUT",
+        "DATA0",
+        "ACK",
+        "OUT",
+        "DATA1",
+        "ACK"
+      ]
+    },
+    {
+      "name": "Target",
+      "wave": "6xx8xx2xx",
+      "data": [
+        "5:2",
+        "5:2",
+        "5:2"
+      ]
+    },
+    {
+      "name": "Byte",
+      "wave": "x6xx8xx2x",
+      "data": [
+        "31",
+        "31",
+        "52"
+      ]
+    },
+    {
+      "name": "Path",
+      "wave": "xx6xx8xx2",
+      "data": [
+        "lost",
+        "clean",
+        "clean"
+      ]
+    },
+    {
+      "name": "HostBit",
+      "wave": "0....1..0"
+    },
+    {
+      "name": "DevBit",
+      "wave": "01.....0."
+    },
+    {
+      "name": "Push",
+      "wave": "010....10"
+    },
+    {
+      "name": "Pending",
+      "wave": "6....8..2",
+      "data": [
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One transmitted packet per position. State includes reception or timeout for that packet; interpacket gaps and the retry delay are compressed."
+  }
+}

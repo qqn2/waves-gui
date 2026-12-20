@@ -1,0 +1,105 @@
+{
+  "head": {
+    "text": "Scatter/gather DMA: follow the link, skip the gap",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Op",
+      "wave": "68256825",
+      "data": [
+        "Fetch",
+        "Read",
+        "Write",
+        "Read",
+        "Write",
+        "Fetch",
+        "Read",
+        "Write"
+      ]
+    },
+    {
+      "name": "Addr",
+      "wave": "68256825",
+      "data": [
+        "0x60",
+        "0x100",
+        "0x800",
+        "0x104",
+        "0x804",
+        "0x20",
+        "0x300",
+        "0x808"
+      ]
+    },
+    {
+      "name": "Base",
+      "wave": "6xxxx8xx",
+      "data": [
+        "0x100",
+        "0x300"
+      ]
+    },
+    {
+      "name": "Words",
+      "wave": "6xxxx8xx",
+      "data": [
+        "2",
+        "1"
+      ]
+    },
+    {
+      "name": "Next",
+      "wave": "6xxxx8xx",
+      "data": [
+        "0x20",
+        "END"
+      ]
+    },
+    {
+      "name": "R word",
+      "wave": "x6x8xx2x",
+      "data": [
+        "0xA1",
+        "0xB2",
+        "0xC3"
+      ]
+    },
+    {
+      "name": "W word",
+      "wave": "xx6x8xx2",
+      "data": [
+        "0xA1",
+        "0xB2",
+        "0xC3"
+      ]
+    },
+    {
+      "name": "Unsent",
+      "wave": "6.8.25.6",
+      "data": [
+        "2",
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Dst next",
+      "wave": "6.8.2..5",
+      "data": [
+        "0x800",
+        "0x804",
+        "0x808",
+        "0x80C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is one completed transaction, not one clock. Unsent and Dst next include that transaction."
+  }
+}

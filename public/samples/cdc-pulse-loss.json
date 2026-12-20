@@ -1,0 +1,11 @@
+{
+  "signal": [
+    { "name": "dst_clk",   "wave": "0.1.0.1.0.1.0.1.0.1." },
+    { "name": "src_pulse", "wave": "0..1.0...1.0........" },
+    { "name": "sample_q",  "wave": "0.........1...0....." },
+    { "name": "dst_level", "wave": "0.............1...0." }
+  ],
+  "config": { "hscale": 1 },
+  "head": { "text": "Two equal pulses, only one captured by the destination", "tick": 0 },
+  "foot": { "text": "Read each step after its left boundary. At a rising edge, sample_q takes src_pulse and dst_level takes the previous sample_q." }
+}

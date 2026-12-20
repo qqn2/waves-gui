@@ -1,0 +1,112 @@
+{
+  "head": {
+    "text": "I²C ten-bit read: narrow two address matches to one",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Ctrl",
+      "wave": "68256825682",
+      "data": [
+        "START",
+        "F4",
+        "Release",
+        "AB",
+        "Release",
+        "Sr",
+        "F5",
+        "Release",
+        "Receive",
+        "NACK",
+        "STOP"
+      ]
+    },
+    {
+      "name": "Field",
+      "wave": "68256825682",
+      "data": [
+        "S",
+        "High/W",
+        "ACK1",
+        "Low",
+        "ACK2",
+        "Sr",
+        "High/R",
+        "ACK3",
+        "Data",
+        "NACK",
+        "P"
+      ]
+    },
+    {
+      "name": "SCL #",
+      "wave": "x6825x6825x",
+      "data": [
+        "8",
+        "9",
+        "17",
+        "18",
+        "26",
+        "27",
+        "35",
+        "36"
+      ]
+    },
+    {
+      "name": "SDA by",
+      "wave": "6.8256.8.25",
+      "data": [
+        "C",
+        "A+B",
+        "C",
+        "A",
+        "C",
+        "A",
+        "None",
+        "C"
+      ]
+    },
+    {
+      "name": "SDA",
+      "wave": "68256825682",
+      "data": [
+        "1>0",
+        "F4",
+        "0",
+        "AB",
+        "0",
+        "1>0",
+        "F5",
+        "0",
+        "D2",
+        "1",
+        "0>1"
+      ]
+    },
+    {
+      "name": "Match",
+      "wave": "xx6.8.....x",
+      "data": [
+        "A+B",
+        "A"
+      ]
+    },
+    {
+      "name": "Read",
+      "wave": "0......1.0."
+    },
+    {
+      "name": "RX",
+      "wave": "xxxxxxxx6..",
+      "data": [
+        "D2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "A byte groups eight SCL highs, a response one. S/Sr/P are conditions, not data clocks. State follows each event."
+  }
+}

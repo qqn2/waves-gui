@@ -1,0 +1,111 @@
+{
+  "head": {
+    "text": "AXI4 exclusives: a reservation, not a bus lock",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "68256825",
+      "data": [
+        "AR",
+        "R",
+        "AW",
+        "W",
+        "B",
+        "AW",
+        "W",
+        "B"
+      ]
+    },
+    {
+      "name": "AxID",
+      "wave": "6x8xx2xx",
+      "data": [
+        "3",
+        "9",
+        "3"
+      ]
+    },
+    {
+      "name": "Addr",
+      "wave": "6x8xx2xx",
+      "data": [
+        "40",
+        "44",
+        "40"
+      ]
+    },
+    {
+      "name": "AxLOCK",
+      "wave": "6x8xx2xx",
+      "data": [
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "WDATA",
+      "wave": "xxx6xx8x",
+      "data": [
+        "77",
+        "2B"
+      ]
+    },
+    {
+      "name": "RDATA",
+      "wave": "x6xxxxxx",
+      "data": [
+        "2A"
+      ]
+    },
+    {
+      "name": "RID/BID",
+      "wave": "x6xx8xx2",
+      "data": [
+        "3",
+        "9",
+        "3"
+      ]
+    },
+    {
+      "name": "Resp",
+      "wave": "x6xx8xx2",
+      "data": [
+        "EXOKAY",
+        "OKAY",
+        "EXOKAY"
+      ]
+    },
+    {
+      "name": "Monitor",
+      "wave": "6.....xx",
+      "data": [
+        "3:40"
+      ]
+    },
+    {
+      "name": "Mem 40",
+      "wave": "6.....8.",
+      "data": [
+        "2A",
+        "2B"
+      ]
+    },
+    {
+      "name": "Mem 44",
+      "wave": "6..8....",
+      "data": [
+        "00",
+        "77"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One handshake per position, not one cycle. Memory and monitor show the resulting state; gaps are omitted."
+  }
+}

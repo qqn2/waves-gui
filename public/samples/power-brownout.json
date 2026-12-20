@@ -1,0 +1,58 @@
+{
+  "head": {
+    "text": "Brownout reset: a cleared trip is not a restart",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "mon_clk",
+      "wave": "PPPPPPPPPPPP"
+    },
+    {
+      "name": "sense_mV",
+      "wave": "682568256825",
+      "data": [
+        "930",
+        "880",
+        "850",
+        "840",
+        "880",
+        "900",
+        "910",
+        "890",
+        "920",
+        "930",
+        "910",
+        "880"
+      ]
+    },
+    {
+      "name": "uv_trip",
+      "wave": "0..1..0....."
+    },
+    {
+      "name": "hi_run",
+      "wave": "68....256825",
+      "data": [
+        "3",
+        "0",
+        "1",
+        "0",
+        "1",
+        "2",
+        "3",
+        "0"
+      ]
+    },
+    {
+      "name": "reset_n",
+      "wave": "1..0......1."
+    }
+  ],
+  "foot": {
+    "text": "Sample sense_mV at each monitor rising edge. Show the updated trip, high count and reset command after the same edge."
+  }
+}

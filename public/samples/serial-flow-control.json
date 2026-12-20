@@ -1,0 +1,66 @@
+{
+  "head": {
+    "text": "UART RTS/CTS: finish 0xA6, hold 0x39",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CTS_n",
+      "wave": "0...1.......0..."
+    },
+    {
+      "name": "launch",
+      "wave": "10..........10.."
+    },
+    {
+      "name": "pending",
+      "wave": "6...........xxxx",
+      "data": [
+        "39"
+      ]
+    },
+    {
+      "name": "active",
+      "wave": "6.........xx8...",
+      "data": [
+        "A6",
+        "39"
+      ]
+    },
+    {
+      "name": "field",
+      "wave": "68256825682.5682",
+      "data": [
+        "start",
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "stop",
+        "idle",
+        "start",
+        "D0",
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "name": "TX",
+      "wave": "0.1.0.101...010."
+    },
+    {
+      "name": "done",
+      "wave": "0........10....."
+    }
+  ],
+  "foot": {
+    "text": "One step per bit slot. Test CTS_n for launch at the left edge; pending and active show the resulting state. A marked stop retires at the right edge."
+  }
+}

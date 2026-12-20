@@ -8,7 +8,10 @@ export interface LessonStage {
 }
 
 export interface SampleLearningNotes {
-  protocol: 'APB' | 'AHB' | 'AXI' | 'Fundamentals' | 'Undulate';
+  protocol: 'APB' | 'AHB' | 'AXI' | 'Fundamentals' | 'Undulate'
+    | 'DDR' | 'PCIe' | 'CDC' | 'Streams' | 'Verification' | 'Cache' | 'Serial' | 'Power' | 'Ethernet'
+    | 'IOMMU' | 'SRAM' | 'Interconnect' | 'DMA' | 'Logic' | 'Coherence' | 'NoC' | 'Firmware'
+    | 'Wishbone & TileLink' | 'CXL & UCIe' | 'Display & camera' | 'USB' | 'Peripherals';
   level?: 'worked';
   /** Defaults to clock cycles sampled at each column's right-hand rising edge. */
   timeUnit?: 'cycle' | 'half-cycle' | 'step' | 'position';

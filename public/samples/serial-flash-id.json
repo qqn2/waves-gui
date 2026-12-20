@@ -1,0 +1,86 @@
+{
+  "head": {
+    "text": "SPI flash: read a JEDEC ID with 0x9F",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CE_n",
+      "wave": "10.......1"
+    },
+    {
+      "name": "rises",
+      "wave": "x68256825x",
+      "data": [
+        "1-4",
+        "5-8",
+        "9-12",
+        "13-16",
+        "17-20",
+        "21-24",
+        "25-28",
+        "29-32"
+      ]
+    },
+    {
+      "name": "SI bits",
+      "wave": "x68256825x",
+      "data": [
+        "1001",
+        "1111",
+        "0000",
+        "0000",
+        "0000",
+        "0000",
+        "0000",
+        "0000"
+      ]
+    },
+    {
+      "name": "SO bits",
+      "wave": "xxx682568x",
+      "data": [
+        "1011",
+        "1111",
+        "0010",
+        "0110",
+        "0100",
+        "0011"
+      ]
+    },
+    {
+      "name": "field",
+      "wave": "x6.8.2.5.x",
+      "data": [
+        "opcode",
+        "maker",
+        "type",
+        "device"
+      ]
+    },
+    {
+      "name": "RX byte",
+      "wave": "xxxx6x8x2x",
+      "data": [
+        "BF",
+        "26",
+        "43"
+      ]
+    },
+    {
+      "name": "ID so far",
+      "wave": "xxxx6.8.2.",
+      "data": [
+        "BF",
+        "BF26",
+        "BF2643"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each selected position groups four SCK rises. SO changes on falls; read bytes after the last rise in a group. End positions are idle."
+  }
+}

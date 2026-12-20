@@ -1,0 +1,76 @@
+{
+  "head": {
+    "text": "Wishbone B4: two reads in flight",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "CYC",
+      "wave": "01.....0"
+    },
+    {
+      "name": "STB",
+      "wave": "01..0..."
+    },
+    {
+      "name": "WE",
+      "wave": "0......."
+    },
+    {
+      "name": "ADR",
+      "wave": "x68.x...",
+      "data": [
+        "0x10",
+        "0x11"
+      ]
+    },
+    {
+      "name": "SEL",
+      "wave": "6.......",
+      "data": [
+        "11"
+      ]
+    },
+    {
+      "name": "STALL",
+      "wave": "0.10...."
+    },
+    {
+      "name": "Take",
+      "wave": "01010..."
+    },
+    {
+      "name": "ACK",
+      "wave": "0...1010"
+    },
+    {
+      "name": "DAT_R",
+      "wave": "x...6x8x",
+      "data": [
+        "0C43",
+        "B518"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "68.25.6.",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample pins at the left rising edge. Take marks that edge; Open includes both acceptance and retirement."
+  }
+}

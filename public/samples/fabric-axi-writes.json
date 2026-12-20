@@ -1,0 +1,93 @@
+{
+  "head": {
+    "text": "AXI4 writes: one W stream, separate BID queues",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "AW",
+      "wave": "682xxxxxxx",
+      "data": [
+        "2:40:1",
+        "7:80:0",
+        "2:C0:0"
+      ]
+    },
+    {
+      "name": "WDATA",
+      "wave": "x68.25xxxx",
+      "data": [
+        "11",
+        "22",
+        "33",
+        "44"
+      ]
+    },
+    {
+      "name": "WLAST",
+      "wave": "x01.11xxxx"
+    },
+    {
+      "name": "WREADY",
+      "wave": "1101111111"
+    },
+    {
+      "name": "W addr",
+      "wave": "x6x825xxxx",
+      "data": [
+        "40",
+        "44",
+        "80",
+        "C0"
+      ]
+    },
+    {
+      "name": "BID",
+      "wave": "xxxxx6.x82",
+      "data": [
+        "7",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "name": "BREADY",
+      "wave": "1111101111"
+    },
+    {
+      "name": "B base",
+      "wave": "xxxxx6.x82",
+      "data": [
+        "80",
+        "40",
+        "C0"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "6825682568",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "3",
+        "3",
+        "3",
+        "2",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample offers and READY at each left edge. W addr marks transfers; Open is post-edge."
+  }
+}

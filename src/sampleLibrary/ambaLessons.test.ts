@@ -285,6 +285,39 @@ describe('AMBA teaching trace semantics', () => {
     expect([...memory.values()]).toEqual([0x00001111, 0x00002222, 0xAABBBEEF, 0x00004444]);
   });
 
+  it.each([
+    ['RDATA', '0x33', 'RDATA changed during stall'],
+    ['RVALID', '0', 'R dropped VALID during stall'],
+    ['RRESP', 'SLVERR', 'RRESP changed during stall'],
+    ['RLAST', '1', 'RLAST changed during stall'],
+  ])('AXI read rejects a one-cycle %s glitch invisible at transfer edges', (lane, value, reason) => {
+    const trace = readTrace('amba-axi-read.json');
+    expect(trace.RREADY.slice(6, 9)).toEqual(['0', '0', '1']);
+    expect(trace.RVALID.slice(6, 9)).toEqual(['1', '1', '1']);
+    expect(trace.RDATA.slice(6, 9)).toEqual(['0x22', '0x22', '0x22']);
+    // Mutate only the middle column of the lesson's stalled offer, not the sample file.
+    trace[lane][7] = value;
+    const edges = acceptedCycles(trace, 'RVALID', 'RREADY');
+    expect(edges).toEqual([5, 8, 10, 12]);
+    expect(edges.map((cycle) => trace.RDATA[cycle])).toEqual(['0x11', '0x22', '0x33', '0x44']);
+    expect(() => checkAXIChannel(trace, 'R', ['RDATA', 'RRESP', 'RLAST'])).toThrow(reason);
+  });
+
+  it('AXI read can change payload immediately after a handshake without dropping VALID', () => {
+    const trace = readTrace('amba-axi-read.json');
+    // Move beat 2 into the cycle-9 bubble, leaving cycle 10 empty instead.
+    for (const lane of ['RVALID', 'RDATA', 'RRESP', 'RLAST']) {
+      const values = trace[lane];
+      [values[9], values[10]] = [values[10], values[9]];
+    }
+    expect(trace.RREADY.slice(8, 10)).toEqual(['1', '1']);
+    expect(trace.RVALID.slice(8, 10)).toEqual(['1', '1']);
+    const edges = checkAXIChannel(trace, 'R', ['RDATA', 'RRESP', 'RLAST']);
+    expect(edges).toEqual([5, 8, 9, 12]);
+    expect(edges.map((cycle) => trace.RDATA[cycle])).toEqual(['0x11', '0x22', '0x33', '0x44']);
+    expect(edges.map((cycle) => trace.RLAST[cycle])).toEqual(['0', '0', '0', '1']);
+  });
+
   it('AXI read accepts four INCR words with a source bubble and a stalled final RLAST', () => {
     const trace = readTrace('amba-axi-read.json');
     const addresses = checkAXIChannel(trace, 'AR', ['ARADDR', 'ARLEN', 'ARSIZE', 'ARBURST']);

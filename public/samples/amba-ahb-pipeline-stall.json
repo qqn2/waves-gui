@@ -1,0 +1,23 @@
+{
+  "head": { "text": "AHB pipeline stall — three reads, two wait cycles", "tick": 0 },
+  "config": { "hscale": 4 },
+  "signal": [
+    { "name": "HCLK", "wave": "P........." },
+    [
+      "Address phase",
+      { "name": "HSEL",   "wave": "0.1....0.." },
+      { "name": "HTRANS", "wave": "2.3....2..", "data": ["IDLE", "NONSEQ", "IDLE"] },
+      { "name": "HWRITE", "wave": "0........." },
+      { "name": "HSIZE",  "wave": "x.=....x..", "data": ["32-bit"] },
+      { "name": "HBURST", "wave": "x.=....x..", "data": ["SINGLE"] },
+      { "name": "HADDR",  "wave": "x.687..x..", "data": ["0x500", "0x504", "0x508"] }
+    ],
+    [
+      "Data phase",
+      { "name": "HRDATA", "wave": "x..6x.87x.", "data": ["0xA1", "0xB2", "0xC3"] },
+      { "name": "HREADY", "wave": "1...0.1..." },
+      { "name": "HRESP",  "wave": "0........." }
+    ]
+  ],
+  "foot": { "text": "The wait for 0x504 holds 0x508 in the address phase. The edge ending cycle 6 returns 0xB2 and accepts 0x508 once." }
+}

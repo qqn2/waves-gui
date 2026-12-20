@@ -1,0 +1,110 @@
+{
+  "head": {
+    "text": "PASID: two processes share one PCIe function",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "TLP",
+      "wave": "682568",
+      "data": [
+        "MRd",
+        "MRd",
+        "CplD",
+        "MRd",
+        "CplD",
+        "CplD"
+      ]
+    },
+    {
+      "name": "RID",
+      "wave": "682568",
+      "data": [
+        "0300",
+        "0300",
+        "0300",
+        "0300",
+        "0300",
+        "0300"
+      ]
+    },
+    {
+      "name": "PASID",
+      "wave": "68x2xx",
+      "data": [
+        "11",
+        "22",
+        "11"
+      ]
+    },
+    {
+      "name": "VA",
+      "wave": "68x2xx",
+      "data": [
+        "4034",
+        "4034",
+        "4038"
+      ]
+    },
+    {
+      "name": "Tag",
+      "wave": "682568",
+      "data": [
+        "05",
+        "09",
+        "09",
+        "09",
+        "05",
+        "09"
+      ]
+    },
+    {
+      "name": "Owner",
+      "wave": "682568",
+      "data": [
+        "A",
+        "B",
+        "B",
+        "A",
+        "A",
+        "A"
+      ]
+    },
+    {
+      "name": "SPA",
+      "wave": "68x2xx",
+      "data": [
+        "91034",
+        "C2034",
+        "91038"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "xx6x82",
+      "data": [
+        "B022",
+        "A011",
+        "A012"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "682568",
+      "data": [
+        "1",
+        "2",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position samples one TLP. MRd includes its resolved target; Owner and Open reflect processing that packet, not link latency."
+  }
+}

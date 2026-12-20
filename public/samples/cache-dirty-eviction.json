@@ -1,0 +1,29 @@
+{
+  "head": { "text": "Cache · Write back the old line before replacing it", "tick": 0 },
+  "config": { "hscale": 4 },
+  "signal": [
+    { "name": "CLK", "wave": "P......." },
+    [
+      "CPU",
+      { "name": "OP",    "wave": "x668x...", "data": ["ST", "LD", "LD"] },
+      { "name": "ADDR",  "wave": "x668x...", "data": ["0x25", "0x25", "0x36"] },
+      { "name": "WDATA", "wave": "x6x.....", "data": ["0x99"] },
+      { "name": "HIT",   "wave": "x1.0x..." },
+      { "name": "RDATA", "wave": "x.6x..8x", "data": ["0x99", "0x70"] }
+    ],
+    [
+      "Slot 1",
+      { "name": "TAG",   "wave": "6.....8.", "data": ["2", "3"] },
+      { "name": "DIRTY", "wave": "0.1..0.." },
+      { "name": "LINE",  "wave": "2.6...8.", "data": ["10203040", "10993040", "50607080"] }
+    ],
+    [
+      "Memory",
+      { "name": "MEM_OP",   "wave": "x...68x.", "data": ["WB", "RD"] },
+      { "name": "MEM_ADDR", "wave": "x...68x.", "data": ["0x24", "0x34"] },
+      { "name": "MEM_DATA", "wave": "x...68x.", "data": ["10993040", "50607080"] },
+      { "name": "MEM_25",   "wave": "2....6..", "data": ["0x20", "0x99"] }
+    ]
+  ],
+  "foot": { "text": "Write-back model. MEM_25 tracks the backing byte at 0x25. Line bytes run from low to high addresses, left to right." }
+}

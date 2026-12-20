@@ -1,0 +1,89 @@
+{
+  "head": {
+    "text": "MESI: wait for the invalidation acknowledgment",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Op",
+      "wave": "68256825",
+      "data": [
+        "Rd1",
+        "Wr0",
+        "Wait",
+        "Inv1",
+        "Wait",
+        "Wait",
+        "Ack1",
+        "Rd0"
+      ]
+    },
+    {
+      "name": "Store in",
+      "wave": "x6xxxxxx",
+      "data": [
+        "28"
+      ]
+    },
+    {
+      "name": "Ack due",
+      "wave": "01....0."
+    },
+    {
+      "name": "Applied",
+      "wave": "00000010"
+    },
+    {
+      "name": "P0",
+      "wave": "6.....8.",
+      "data": [
+        "S",
+        "M"
+      ]
+    },
+    {
+      "name": "P1",
+      "wave": "6..8....",
+      "data": [
+        "S",
+        "I"
+      ]
+    },
+    {
+      "name": "P0 word",
+      "wave": "6.....8.",
+      "data": [
+        "12",
+        "28"
+      ]
+    },
+    {
+      "name": "P1 word",
+      "wave": "6..xxxxx",
+      "data": [
+        "12"
+      ]
+    },
+    {
+      "name": "Home",
+      "wave": "6.......",
+      "data": [
+        "12"
+      ]
+    },
+    {
+      "name": "Load",
+      "wave": "6xxxxxx8",
+      "data": [
+        "12",
+        "28"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position takes one Op. States and words are shown after it; events are ordered, not timed in cycles."
+  }
+}

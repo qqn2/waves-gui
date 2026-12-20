@@ -1,0 +1,92 @@
+{
+  "head": {
+    "text": "TileLink UL: a Get and its data reply",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "A v/r",
+      "wave": "682...5",
+      "data": [
+        "0/1",
+        "1/1",
+        "0/0",
+        "0/1"
+      ]
+    },
+    {
+      "name": "A.op",
+      "wave": "x6x....",
+      "data": [
+        "Get"
+      ]
+    },
+    {
+      "name": "A.addr",
+      "wave": "x6x....",
+      "data": [
+        "0x120"
+      ]
+    },
+    {
+      "name": "A.src/sz",
+      "wave": "x6x....",
+      "data": [
+        "3/2"
+      ]
+    },
+    {
+      "name": "A.mask",
+      "wave": "x6x....",
+      "data": [
+        "1111"
+      ]
+    },
+    {
+      "name": "D v/r",
+      "wave": "6.82.56",
+      "data": [
+        "0/1",
+        "0/0",
+        "1/0",
+        "1/1",
+        "0/1"
+      ]
+    },
+    {
+      "name": "D.op",
+      "wave": "x..6..x",
+      "data": [
+        "AckData"
+      ]
+    },
+    {
+      "name": "D.src/sz",
+      "wave": "x..6..x",
+      "data": [
+        "3/2"
+      ]
+    },
+    {
+      "name": "D.data",
+      "wave": "x..6..x",
+      "data": [
+        "4BC31A60"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "01...0."
+    }
+  ],
+  "foot": {
+    "text": "Sample valid/ready pairs and fields on the left rising edge. Open shows state after that edge."
+  }
+}

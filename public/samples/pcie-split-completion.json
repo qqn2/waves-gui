@@ -1,0 +1,19 @@
+{
+  "head": { "text": "PCIe · One read, two completions", "tick": 0 },
+  "config": { "hscale": 4 },
+  "signal": [
+    { "name": "Event",        "wave": "2262", "data": ["Send", "Receive", "Check", "Receive"] },
+    { "name": "TLP",          "wave": "68x8", "data": ["MRd", "CplD", "CplD"] },
+    { "name": "Requester ID", "wave": "66x6", "data": ["0x0300", "0x0300", "0x0300"] },
+    { "name": "Tag",          "wave": "66x6", "data": ["0x17", "0x17", "0x17"] },
+    { "name": "Address",      "wave": "6x..", "data": ["0x4000"] },
+    { "name": "Length (DW)",  "wave": "68x8", "data": ["64", "32", "32"] },
+    { "name": "Status",       "wave": "x8x8", "data": ["SC", "SC"] },
+    { "name": "Byte Count",   "wave": "x8x8", "data": ["256", "128"] },
+    { "name": "Lower Addr",   "wave": "x8x8", "data": ["0x00", "0x00"] },
+    { "name": "Dest offset",  "wave": "x8x8", "data": ["0", "128"] },
+    { "name": "Bytes left",   "wave": "22.2", "data": ["256", "128", "0"] },
+    { "name": "Tag busy",     "wave": "1..0" }
+  ],
+  "foot": { "text": "Position 2 is a local check, not a packet. Offsets are in bytes from the start of the read." }
+}

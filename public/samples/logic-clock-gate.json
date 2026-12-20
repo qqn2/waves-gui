@@ -1,0 +1,58 @@
+{
+  "head": {
+    "text": "Glitch-free clock gating: change the enable during low",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "phase",
+      "wave": "682568256825682568",
+      "data": [
+        "H1",
+        "H2",
+        "L1",
+        "L2",
+        "H1",
+        "H2",
+        "L1",
+        "L2",
+        "H1",
+        "H2",
+        "L1",
+        "L2",
+        "H1",
+        "H2",
+        "L1",
+        "L2",
+        "H1",
+        "H2"
+      ]
+    },
+    {
+      "name": "src_clk",
+      "wave": "1.0.1.0.1.0.1.0.1."
+    },
+    {
+      "name": "func_en",
+      "wave": "0..1.....0........"
+    },
+    {
+      "name": "test_en",
+      "wave": "0..........1...0.."
+    },
+    {
+      "name": "gate_q",
+      "wave": "0..1......01...0.."
+    },
+    {
+      "name": "gclk",
+      "wave": "0...1.0.1.0.1.0..."
+    }
+  ],
+  "foot": {
+    "text": "Step 0 starts at 2T. Each step spans T/4. Inputs change at step boundaries; read latch and output after settling. H1, H2, L1, L2 form one period."
+  }
+}

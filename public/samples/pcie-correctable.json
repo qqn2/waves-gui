@@ -1,0 +1,96 @@
+{
+  "head": {
+    "text": "PCIe AER: a Bad TLP, one replay, one delivery",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Turn",
+      "wave": "682568",
+      "data": [
+        "Post",
+        "RP",
+        "EP",
+        "EP",
+        "RP",
+        "EP"
+      ]
+    },
+    {
+      "name": "Offer",
+      "wave": "6xxxxx",
+      "data": [
+        "A5"
+      ]
+    },
+    {
+      "name": "LCRC hit",
+      "wave": "010..."
+    },
+    {
+      "name": "Packet",
+      "wave": "x68256",
+      "data": [
+        "MWr",
+        "Nak",
+        "ERR_COR",
+        "MWr",
+        "Ack"
+      ]
+    },
+    {
+      "name": "Seq",
+      "wave": "x68x25",
+      "data": [
+        "FFF",
+        "FFE",
+        "FFF",
+        "FFF"
+      ]
+    },
+    {
+      "name": "Wire data",
+      "wave": "x6xx8x",
+      "data": [
+        "A5",
+        "A5"
+      ]
+    },
+    {
+      "name": "Retry",
+      "wave": "6....x",
+      "data": [
+        "A5"
+      ]
+    },
+    {
+      "name": "Next RX",
+      "wave": "6...8.",
+      "data": [
+        "FFF",
+        "000"
+      ]
+    },
+    {
+      "name": "To TL",
+      "wave": "xxxx6x",
+      "data": [
+        "A5"
+      ]
+    },
+    {
+      "name": "AER CES",
+      "wave": "68....",
+      "data": [
+        "00",
+        "40"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each turn queues a word or transfers a decoded packet. Apply the LCRC fault on receipt; retry, next sequence and status are post-event."
+  }
+}

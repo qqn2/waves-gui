@@ -1,0 +1,107 @@
+{
+  "head": {
+    "text": "AXI4 read crossbar: oldest request wins at each target",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPPPPPP"
+    },
+    {
+      "name": "AR A",
+      "wave": "6xx8..xxx2xx",
+      "data": [
+        "Y0",
+        "X3",
+        "Y6"
+      ]
+    },
+    {
+      "name": "AR B",
+      "wave": "6...xxx8.xxx",
+      "data": [
+        "X1",
+        "Y4"
+      ]
+    },
+    {
+      "name": "AR C",
+      "wave": "6....xxx8xxx",
+      "data": [
+        "X2",
+        "X5"
+      ]
+    },
+    {
+      "name": "X ready",
+      "wave": "000111111111"
+    },
+    {
+      "name": "Y ready",
+      "wave": "111111101111"
+    },
+    {
+      "name": "X grant",
+      "wave": "6...82xx5xxx",
+      "data": [
+        "B:X1",
+        "C:X2",
+        "A:X3",
+        "C:X5"
+      ]
+    },
+    {
+      "name": "Y grant",
+      "wave": "6xxxxxx8.2xx",
+      "data": [
+        "A:Y0",
+        "B:Y4",
+        "A:Y6"
+      ]
+    },
+    {
+      "name": "X R",
+      "wave": "xxxxxx682xx5",
+      "data": [
+        "B:11",
+        "C:12",
+        "A:13",
+        "C:15"
+      ]
+    },
+    {
+      "name": "Y R",
+      "wave": "xx6xxxxxxx82",
+      "data": [
+        "A:20",
+        "B:24",
+        "A:26"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "682568256825",
+      "data": [
+        "1",
+        "1",
+        "0",
+        "1",
+        "2",
+        "3",
+        "2",
+        "1",
+        "2",
+        "3",
+        "2",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample AR grants with target READY at left edges. R shows transfers; Open includes all changes at that edge."
+  }
+}

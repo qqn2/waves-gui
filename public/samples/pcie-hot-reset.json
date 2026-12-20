@@ -1,0 +1,81 @@
+{
+  "head": {
+    "text": "PCIe Hot Reset: two marked TS1s at the endpoint",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Power",
+      "wave": "1....."
+    },
+    {
+      "name": "PERST#",
+      "wave": "1....."
+    },
+    {
+      "name": "Direct",
+      "wave": "010..."
+    },
+    {
+      "name": "Batch",
+      "wave": "682568",
+      "data": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "1",
+        "1021"
+      ]
+    },
+    {
+      "name": "RP TX",
+      "wave": "xx6825",
+      "data": [
+        "TS1",
+        "TS1",
+        "TS1",
+        "TS1"
+      ]
+    },
+    {
+      "name": "TS1.R",
+      "wave": "xx6825",
+      "data": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "Min left",
+      "wave": "x68256",
+      "data": [
+        "1024",
+        "1023",
+        "1022",
+        "1021",
+        "0"
+      ]
+    },
+    {
+      "name": "EP hot",
+      "wave": "0..1.."
+    },
+    {
+      "name": "EP TX",
+      "wave": "xxxx68",
+      "data": [
+        "EIOS",
+        "EI"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Count complete downstream sets per window. EP hot and Min left are post-window; EP TX gives ordered actions, not a latency measurement."
+  }
+}

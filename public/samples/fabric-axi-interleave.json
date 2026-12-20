@@ -1,0 +1,89 @@
+{
+  "head": {
+    "text": "AXI4 read interleaving: count accepted beats per RID",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "ARVALID",
+      "wave": "11000000"
+    },
+    {
+      "name": "ARID",
+      "wave": "68xxxxxx",
+      "data": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "ARLEN",
+      "wave": "68xxxxxx",
+      "data": [
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "RVALID",
+      "wave": "00111..1"
+    },
+    {
+      "name": "RREADY",
+      "wave": "11110011"
+    },
+    {
+      "name": "RID",
+      "wave": "xx682..5",
+      "data": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "RDATA",
+      "wave": "xx682..5",
+      "data": [
+        "0xA0",
+        "0xB0",
+        "0xA1",
+        "0xB1"
+      ]
+    },
+    {
+      "name": "RLAST",
+      "wave": "xx001..1"
+    },
+    {
+      "name": "Left A",
+      "wave": "6.8...2.",
+      "data": [
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Left B",
+      "wave": "68.2...5",
+      "data": [
+        "0",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample at the left rising edge of each cycle, starting at 0. ARVALID books a burst; RVALID and RREADY together consume a beat. Both Left counts are post-edge."
+  }
+}

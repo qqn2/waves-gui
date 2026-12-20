@@ -1,0 +1,95 @@
+{
+  "head": {
+    "text": "Coherent DMA read: find the dirty CPU word",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "682568",
+      "data": [
+        "Store",
+        "DMAreq",
+        "Snoop",
+        "Data",
+        "DMAget",
+        "MemAck"
+      ]
+    },
+    {
+      "name": "CPU wr",
+      "wave": "6xxxxx",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "Owner",
+      "wave": "6.8..2",
+      "data": [
+        "M",
+        "Pend",
+        "I"
+      ]
+    },
+    {
+      "name": "CPU word",
+      "wave": "6.xxxx",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "Dir",
+      "wave": "68.2.5",
+      "data": [
+        "M",
+        "WaitData",
+        "WaitWB",
+        "I"
+      ]
+    },
+    {
+      "name": "Return",
+      "wave": "xx6xxx",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "Reply",
+      "wave": "xxx6xx",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "WB",
+      "wave": "xxx6.x",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "RAM",
+      "wave": "6....8",
+      "data": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "DMA word",
+      "wave": "xxxx6.",
+      "data": [
+        "2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is one decoded coherence event. State and queue contents are shown just afterward; spacing is not latency."
+  }
+}

@@ -1,0 +1,77 @@
+import type { SampleLearningNotes } from './learningTypes';
+
+const clock = { name: 'clk', meaning: 'The rising edge at the right of each column samples the decisions for that cycle.' };
+
+export const LOGIC_EXTENSIONS: Record<string, SampleLearningNotes> = {
+  'general/credit-recovery': {
+    protocol: 'Fundamentals', order: 6,
+    summary: 'Send A0 with the last credit, then follow A5 through three blocked edges. Which edge actually carries the waiting word?',
+    timingNote: 'Read credits before the right-hand rising edge and next_credits for the count just after it. Sample tx_data on that same edge only if send=1.',
+    modelNote: 'One credit reserves space for one word at the receiver. This sender starts with one credit, its full capacity. It sends whenever pending=1 and credits=1. A return cannot fund a send on the same edge in this model. At every edge, next_credits = credits + credit_return − send. The count must stay between 0 and 1.',
+    stages: [
+      { title: 'Spend the last credit on A0', start: 0, end: 2, signals: ['pending', 'payload', 'credits', 'send', 'tx_data', 'next_credits'],
+        description: 'Cycle 0 has room but no word. In cycle 1, A0 is ready and credits still reads 1. The receiver takes A0 at the closing edge. Read tx_data here, not in cycle 2. The count falls from 1 to 0.' },
+      { title: 'Hold A5 at the sender', start: 2, end: 4, signals: ['pending', 'payload', 'credits', 'send', 'tx_data'],
+        description: 'The producer has moved on to A5. With no credit in cycles 2 and 3, it keeps pending high and the same byte on payload. The x on tx_data means no transfer. A visible offer is not a spend.' },
+      { title: 'Return room for one word', start: 4, end: 5, signals: ['credits', 'credit_return', 'pending', 'send', 'next_credits'],
+        description: 'In cycle 4 the receiver returns the credit used by A0. The send decision still sees 0, so A5 must wait through this edge too. Compute the new count: 0 + 1 − 0 = 1.' },
+      { title: 'Send the waiting byte once', start: 5, end: 6, signals: ['pending', 'payload', 'credits', 'send', 'tx_data', 'next_credits'],
+        description: 'Now credits reads 1. The cycle 5 edge transfers A5 and spends that credit: 1 + 0 − 1 = 0. A5 occupied four columns on payload but only one on tx_data.' },
+      { title: 'Reconcile the balance', start: 6, end: 9, signals: ['pending', 'credit_return', 'send', 'credits', 'next_credits'],
+        description: 'The producer clears pending in cycle 6. The return in cycle 7 restores room, not a second copy of A5. Cycle 8 starts with one credit and no send: one initial credit plus two returns minus two sends leaves one.' },
+    ],
+    signals: [
+      clock,
+      { name: 'pending', meaning: 'A word is waiting. The producer keeps this high until that word is sent and may then offer another immediately.' },
+      { name: 'payload', meaning: 'Hexadecimal byte offered by the producer. It stays unchanged while blocked. An x means no offer.' },
+      { name: 'credits', meaning: 'Stored count available for this send decision, before the edge. Zero forbids a send.' },
+      { name: 'credit_return', meaning: 'The receiver gives back one previously spent credit. It becomes usable at the next sampling edge.' },
+      { name: 'send', meaning: 'One accepted word at this edge. A high sample consumes one credit.' },
+      { name: 'tx_data', meaning: 'Byte actually transferred on a send edge. An x marks an idle link, even if payload is waiting.' },
+      { name: 'next_credits', meaning: 'Calculated post-edge balance. It becomes the credits value in the following column.' },
+    ],
+    exercise: {
+      question: 'Add a third byte B7 starting in cycle 6. Keep both returns where they are. How long must the producer hold B7, and what balance remains after cycle 8?',
+      answer: 'Hold pending=1 and payload=B7 through cycles 6, 7 and 8. Cycle 6 starts empty of credits. The cycle 7 return raises the balance to 1 only after its edge. Send B7 in cycle 8. The closing balance is 1 + 2 returns − 3 sends = 0; the receiver still owes one credit.',
+    },
+    reference: { label: 'gem5 · Garnet 2.0: buffer credits and switch allocation', url: 'https://www.gem5.org/documentation/general_docs/ruby/garnet-2/' },
+  },
+  'general/pipeline-flush': {
+    protocol: 'Fundamentals', order: 7,
+    summary: 'A jump and a younger write share a stalled pipeline. Track which instruction retires, which disappears and which value finally reaches register r1.',
+    timingNote: 'The two slots and r1 show state before the right-hand rising edge. Read kill_tag, retire_tag and write_data at that edge. The next column shows the result. An x means empty or inactive.',
+    modelNote: 'This two-slot model starts empty. Normally the old instruction retires, the young one advances and a new one enters. A stall holds both slots without retirement. A flush overrides a stall: the old jump retires, the younger instruction is invalidated and neither slot refills on that edge. Only retirement can write r1. The jump J1 saves link address 14, wrong-path W2 would write DE, and target T3 writes 2A. Values are hexadecimal.',
+    stages: [
+      { title: 'Put the jump ahead of the write', start: 0, end: 2, signals: ['issue_tag', 'young_tag', 'old_tag', 'retire_tag'],
+        description: 'J1 enters at the end of cycle 0. While the jump destination is still unresolved, the pipeline accepts the next sequential instruction W2. The cycle 1 edge moves J1 to the old slot and places W2 in the young slot.' },
+      { title: 'Pause without losing either tag', start: 2, end: 3, signals: ['stall', 'flush', 'young_tag', 'old_tag', 'retire_tag', 'write_en'],
+        description: 'In cycle 2 only stall is asserted. J1 cannot retire, and W2 cannot advance. Neither writes r1. Check that both tags still occupy the same slots at the start of cycle 3.' },
+      { title: 'Retire J1 and kill W2 together', start: 3, end: 4, signals: ['stall', 'flush', 'kill_tag', 'retire_tag', 'write_en', 'write_data'],
+        description: 'The jump redirects execution in cycle 3. Despite stall=1, flush wins. J1 retires and saves 14 in r1. W2 belongs to the abandoned path, so kill_tag names W2. The write on this edge belongs to J1, not W2.' },
+      { title: 'Restart at the target', start: 4, end: 5, signals: ['issue_tag', 'young_tag', 'old_tag', 'write_en', 'r1'],
+        description: 'Both slots are empty and r1 now reads 14. W2 did not move into the old slot. The first instruction from the jump target, T3, enters at the cycle 4 edge. It cannot write on arrival.' },
+      { title: 'Resume a held instruction', start: 5, end: 7, signals: ['stall', 'flush', 'young_tag', 'old_tag', 'retire_tag'],
+        description: 'Cycle 5 stalls T3 without a flush. Unlike W2, T3 is still valid when the stall lifts in cycle 6. It advances at that edge, but the old slot was empty, so nothing retires yet.' },
+      { title: 'Audit the writes to r1', start: 7, end: 9, signals: ['old_tag', 'retire_tag', 'write_en', 'write_data', 'r1'],
+        description: 'T3 retires in cycle 7 and writes 2A. Cycle 8 shows the new value. Read every enabled write, not just the final register: J1 wrote 14 and T3 wrote 2A. Even a temporary DE from W2 would have been an error.' },
+    ],
+    signals: [
+      clock,
+      { name: 'issue_tag', meaning: 'Unique instruction identifier entering the young slot at this edge. T3 is the first instruction at the jump target.' },
+      { name: 'stall', meaning: 'Request to hold both slots and suppress retirement. It takes effect only when flush is low.' },
+      { name: 'flush', meaning: 'The older jump redirects execution. Discard the younger instruction instead of holding or advancing it.' },
+      { name: 'young_tag', meaning: 'Instruction waiting to advance. An empty slot has no valid instruction to promote.' },
+      { name: 'old_tag', meaning: 'Instruction eligible to retire. Its presence alone does not mean it retires during a stall.' },
+      { name: 'kill_tag', meaning: 'Identifier invalidated at this edge. It can never retire or write r1 later.' },
+      { name: 'retire_tag', meaning: 'Instruction finishing at this edge. Its result becomes part of the visible machine state.' },
+      { name: 'write_en', meaning: 'Write permission for r1. Each retiring instruction in this small example writes exactly once.' },
+      { name: 'write_data', meaning: 'Hexadecimal value written by retire_tag when write_en is high.' },
+      { name: 'r1', meaning: 'Register value before the edge, initially 00. This is the only stored instruction result in the model.' },
+    ],
+    exercise: {
+      question: 'Remove only the stall in cycle 5. When does T3 reach the old slot, when does it retire, and which columns of r1 change?',
+      answer: 'T3 advances at the end of cycle 5, occupies the old slot in cycle 6 and retires at its closing edge. Only cycle 7 of r1 changes: it already shows 2A instead of 14. Cycle 8 agrees again. Removing this stall cannot bring back W2, which was invalidated in cycle 3.',
+    },
+    reference: { label: 'Brown CSCI 1952y · Flushing the pipeline and stalling', url: 'https://cs.brown.edu/courses/csci1952y/2024/notes/pipelined_cpu.html' },
+  },
+};

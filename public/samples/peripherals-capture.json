@@ -1,0 +1,78 @@
+{
+  "head": {
+    "text": "Input capture: read a timestamp after counter wrap",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPPPPP"
+    },
+    {
+      "name": "Counter",
+      "wave": "68256825682568",
+      "data": [
+        "F8",
+        "F9",
+        "FA",
+        "FB",
+        "FC",
+        "FD",
+        "FE",
+        "FF",
+        "00",
+        "01",
+        "02",
+        "03",
+        "04",
+        "05"
+      ]
+    },
+    {
+      "name": "Sense",
+      "wave": "00111000000110"
+    },
+    {
+      "name": "Latch",
+      "wave": "00100000000100"
+    },
+    {
+      "name": "Stamp",
+      "wave": "6.8........2..",
+      "data": [
+        "00",
+        "FA",
+        "03"
+      ]
+    },
+    {
+      "name": "Read",
+      "wave": "00000000010001"
+    },
+    {
+      "name": "Unread",
+      "wave": "00111111100110"
+    },
+    {
+      "name": "RData",
+      "wave": "xxxxxxxxx6xxx8",
+      "data": [
+        "FA",
+        "03"
+      ]
+    },
+    {
+      "name": "Elapsed",
+      "wave": "xxxxxxxxxxxxx6",
+      "data": [
+        "9"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each left edge samples Sense, Read and the pre-increment Counter. Stamp, flags and read results show that edge’s outcome."
+  }
+}

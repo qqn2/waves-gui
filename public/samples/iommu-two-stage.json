@@ -1,0 +1,95 @@
+{
+  "head": {
+    "text": "Two-stage IOMMU: translate the page-table read too",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "6825682",
+      "data": [
+        "Read",
+        "Index",
+        "MapG",
+        "LoadPTE",
+        "Apply",
+        "MapG",
+        "Fetch"
+      ]
+    },
+    {
+      "name": "GVA",
+      "wave": "6......",
+      "data": [
+        "405A8"
+      ]
+    },
+    {
+      "name": "Object",
+      "wave": "68..2..",
+      "data": [
+        "data",
+        "PTE",
+        "data"
+      ]
+    },
+    {
+      "name": "GPA",
+      "wave": "x6..8..",
+      "data": [
+        "30200",
+        "765A8"
+      ]
+    },
+    {
+      "name": "SPA",
+      "wave": "xx6.x8.",
+      "data": [
+        "A0200",
+        "C15A8"
+      ]
+    },
+    {
+      "name": "Leaf",
+      "wave": "xxx6...",
+      "data": [
+        "76000"
+      ]
+    },
+    {
+      "name": "S1",
+      "wave": "xxx6...",
+      "data": [
+        "RW"
+      ]
+    },
+    {
+      "name": "S2",
+      "wave": "xx6.x8.",
+      "data": [
+        "RW",
+        "R"
+      ]
+    },
+    {
+      "name": "Effective",
+      "wave": "xxxxx6.",
+      "data": [
+        "R"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "xxxxxx6",
+      "data": [
+        "6AC1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position completes one walk operation. State is shown afterward; MapG hides a whole second-stage walk, not one clock."
+  }
+}

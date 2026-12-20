@@ -1,0 +1,63 @@
+{
+  "head": {
+    "text": "Wishbone Classic: when to latch a read",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPP"
+    },
+    {
+      "name": "CYC",
+      "wave": "01..0"
+    },
+    {
+      "name": "STB",
+      "wave": "01..0"
+    },
+    {
+      "name": "WE",
+      "wave": "0...."
+    },
+    {
+      "name": "ADR",
+      "wave": "x6..x",
+      "data": [
+        "0x24"
+      ]
+    },
+    {
+      "name": "SEL",
+      "wave": "6....",
+      "data": [
+        "11"
+      ]
+    },
+    {
+      "name": "ACK",
+      "wave": "0..10"
+    },
+    {
+      "name": "DAT_R",
+      "wave": "x..6x",
+      "data": [
+        "6B31"
+      ]
+    },
+    {
+      "name": "Result",
+      "wave": "6..8.",
+      "data": [
+        "0000",
+        "6B31"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample bus pins on each left rising edge. Result shows the register just after that edge."
+  }
+}

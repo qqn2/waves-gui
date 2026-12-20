@@ -1,0 +1,104 @@
+{
+  "head": {
+    "text": "CDC: when can an asynchronous FIFO read?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "write",
+      "wave": "x.6x8x..2x........",
+      "data": [
+        "A5",
+        "3C",
+        "7E"
+      ]
+    },
+    {
+      "name": "wbin",
+      "wave": "6.8.2...5.........",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "wgray",
+      "wave": "6.8.2...5.........",
+      "data": [
+        "000",
+        "001",
+        "011",
+        "010"
+      ]
+    },
+    {
+      "name": "rd_clk",
+      "wave": "010101010101010101"
+    },
+    {
+      "name": "wg1",
+      "wave": "6..8.2...5........",
+      "data": [
+        "000",
+        "001",
+        "011",
+        "010"
+      ]
+    },
+    {
+      "name": "wg2",
+      "wave": "6....8.2...5......",
+      "data": [
+        "000",
+        "001",
+        "011",
+        "010"
+      ]
+    },
+    {
+      "name": "seen_w",
+      "wave": "6....8.2...5......",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "rbin",
+      "wave": "6........8.2...5..",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "empty",
+      "wave": "1......0...1.0.1.."
+    },
+    {
+      "name": "take",
+      "wave": "0........1010..10."
+    },
+    {
+      "name": "rdata",
+      "wave": "x........6.8...2..",
+      "data": [
+        "A5",
+        "3C",
+        "7E"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Write and take mark edges. Read rises use old flags and samples; pointers, flag and data are post-edge."
+  }
+}

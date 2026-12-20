@@ -1,0 +1,96 @@
+{
+  "head": {
+    "text": "Timeout recovery: reuse a slot without accepting its old result",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "Cmd",
+      "wave": "6xxx82xxxx",
+      "data": [
+        "Start",
+        "Reset",
+        "Start"
+      ]
+    },
+    {
+      "name": "Reply",
+      "wave": "xxxxxx6x8x",
+      "data": [
+        "4:2",
+        "5:2"
+      ]
+    },
+    {
+      "name": "Byte",
+      "wave": "xxxxxx6x8x",
+      "data": [
+        "DE",
+        "3C"
+      ]
+    },
+    {
+      "name": "Gen",
+      "wave": "6...8.....",
+      "data": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "name": "Live",
+      "wave": "6..xx8..xx",
+      "data": [
+        "4:2",
+        "5:2"
+      ]
+    },
+    {
+      "name": "Age",
+      "wave": "68256.825.",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "0",
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "State",
+      "wave": "6..825..6.",
+      "data": [
+        "Wait",
+        "Expired",
+        "Idle",
+        "Wait",
+        "Idle"
+      ]
+    },
+    {
+      "name": "Write",
+      "wave": "0000000010"
+    },
+    {
+      "name": "Result",
+      "wave": "6.......8.",
+      "data": [
+        "00",
+        "3C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample commands and replies at each left rising edge against the old Live tag. Write marks that edge; all state and counters are post-edge."
+  }
+}

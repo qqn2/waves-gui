@@ -1,0 +1,85 @@
+{
+  "head": {
+    "text": "AXI4 WRAP: read the requested word first",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "ARVALID",
+      "wave": "11100000"
+    },
+    {
+      "name": "ARREADY",
+      "wave": "00111111"
+    },
+    {
+      "name": "ARADDR",
+      "wave": "6..xxxxx",
+      "data": [
+        "10C"
+      ]
+    },
+    {
+      "name": "ARLEN",
+      "wave": "6..xxxxx",
+      "data": [
+        "3"
+      ]
+    },
+    {
+      "name": "ARSIZE",
+      "wave": "6..xxxxx",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "RVALID",
+      "wave": "00001111"
+    },
+    {
+      "name": "Beat addr",
+      "wave": "xxxx6825",
+      "data": [
+        "10C",
+        "100",
+        "104",
+        "108"
+      ]
+    },
+    {
+      "name": "Lanes",
+      "wave": "xxxx6825",
+      "data": [
+        "7:4",
+        "3:0",
+        "7:4",
+        "3:0"
+      ]
+    },
+    {
+      "name": "R word",
+      "wave": "xxxx6825",
+      "data": [
+        "43",
+        "40",
+        "41",
+        "42"
+      ]
+    },
+    {
+      "name": "RLAST",
+      "wave": "xxxx0001"
+    }
+  ],
+  "foot": {
+    "text": "Sample AR and R at each left rising edge. Beat addr, Lanes and R word decode the current accepted R beat."
+  }
+}

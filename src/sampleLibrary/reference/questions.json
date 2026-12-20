@@ -1,0 +1,2760 @@
+{
+  "iommu/device-context": {
+    "prompt": "B next reads 0x10FC with these mappings. Which address goes to DRAM?",
+    "answers": [
+      "0x80FC",
+      "0xB0FC",
+      "0x60FC"
+    ],
+    "feedback": [
+      "Frame 8 belongs to A’s mapping of page 1; B selected S7.",
+      "B still selects frame 0xB. Only the low 12 bits changed, to 0x0FC.",
+      "0x6000 locates B’s page table. The table points elsewhere for the buffer."
+    ],
+    "correct": 1
+  },
+  "iommu/page-walk": {
+    "prompt": "For 0x424A60A0 the first two indices are unchanged. Which L0 PTE address does the walker read?",
+    "answers": [
+      "0x30528",
+      "0x300A6",
+      "0x30530"
+    ],
+    "feedback": [
+      "That slot belongs to index 0xA5. The next virtual page has index 0xA6.",
+      "0xA6 counts entries, not bytes. An eight-byte PTE address must also be eight-byte aligned.",
+      "The L0 index increased by one, moving the PTE from 0x30528 to 0x30530. Offset 0x0A0 waits for the leaf."
+    ],
+    "correct": 2
+  },
+  "iommu/permissions": {
+    "prompt": "A submits another store at 0x1FFC under the same permissions. What follows the check?",
+    "answers": [
+      "Log A, 0x1FFC, 15:3",
+      "Log A, 0x8FFC, 15:3",
+      "Log A, 0x1FFC, 13:2"
+    ],
+    "feedback": [
+      "The offset changed, but this is still a write to the same read-only page. No payload store issues.",
+      "0x8FFC would be a translated target. This record reports the untranslated address.",
+      "13:2 describes a read page fault. The fault fields describe the attempted operation, not the rights the leaf grants."
+    ],
+    "correct": 0
+  },
+  "iommu/iotlb-hit": {
+    "prompt": "The same device now reads 0x30F0. What does this one-entry IOTLB produce?",
+    "answers": [
+      "Miss; walk count 3",
+      "Hit; read 0xD0F0",
+      "Hit; read 0xD034"
+    ],
+    "feedback": [
+      "S3:3 is still resident. A different offset does not evict or change the key.",
+      "The stored frame is 0xD and read permission is present. Use the new 0x0F0 offset; the counter remains 2.",
+      "The hit supplies a frame, not the previous request’s offset. The new read asks for byte 0x0F0."
+    ],
+    "correct": 1
+  },
+  "iommu/remap": {
+    "prompt": "The drain succeeded and the driver sees cqh past inv but not past IOFENCE.C. What can it do with frame 8?",
+    "answers": [
+      "Release it after drain",
+      "Release it after inv fetch",
+      "Keep it until fence success"
+    ],
+    "feedback": [
+      "Drain settled old payload traffic. It did not synchronize the IOMMU’s cached translation with the PTE.",
+      "The command head can advance on fetch before the invalidation has committed. Passing an ordinary command is not a completion guarantee.",
+      "Keep DMA quiesced and the frame reserved. Here a successful advance past IOFENCE.C establishes completion of the preceding invalidation."
+    ],
+    "correct": 2
+  },
+  "iommu/two-stage": {
+    "prompt": "Just after LoadPTE, which address must next go through the hypervisor’s data mapping?",
+    "answers": [
+      "0x765A8",
+      "0xA0200",
+      "0x76200"
+    ],
+    "feedback": [
+      "The guest frame 0x76000 takes the original byte offset 0x5A8.",
+      "This system address held the entry the walker just read.",
+      "0x200 is the slot offset within the table, not the offset within the data page."
+    ],
+    "correct": 0
+  },
+  "iommu/pasid": {
+    "prompt": "After the third MRd, what would a CplD for (0300, 09) deliver if it arrived before tag 05?",
+    "answers": [
+      "0xB022 to B",
+      "0xA011 to A",
+      "0xA012 to A"
+    ],
+    "feedback": [
+      "That lifetime of tag 09 ended when the earlier complete word reached B.",
+      "A owns this word too, but it is outstanding under 05.",
+      "The new 09 entry points to A’s 0x91038, independent of arrival order."
+    ],
+    "correct": 2
+  },
+  "iommu/ats": {
+    "prompt": "A third read arrives at VA 0x2AFFC with this entry still valid. What goes out next?",
+    "answers": [
+      "AT=01 for 0x2A000",
+      "AT=10 for 0x9DFFC",
+      "AT=10 for 0x9DF10"
+    ],
+    "feedback": [
+      "The existing readable entry already covers all four bytes.",
+      "0xFFC is the last aligned word offset in this 4 KiB translation.",
+      "The ATC stores a page mapping, not the previous read’s offset."
+    ],
+    "correct": 1
+  },
+  "iommu/device-invalidation": {
+    "prompt": "In this driver, which observation first authorizes reuse of 0x91000?",
+    "answers": [
+      "Successful F2",
+      "Successful F1",
+      "Local Evict"
+    ],
+    "feedback": [
+      "The old read is drained, both invalidations finished, and software has observed the final ordering point.",
+      "Only the IOMMU side has been synchronized. A’s device copy is still present.",
+      "The acknowledgement is still outstanding. Device-internal state is not the driver’s completion indication."
+    ],
+    "correct": 0
+  },
+  "iommu/pri": {
+    "prompt": "Immediately after group 06 reports Success, which transaction advances this parked read?",
+    "answers": [
+      "MRd at 0xD8124",
+      "Another Page Request for 06",
+      "ATS lookup of 0x6E000"
+    ],
+    "feedback": [
+      "The host knows the frame, but the endpoint still lacks a readable translation.",
+      "The group has finished. A new service request is not the next step on this path.",
+      "A new translation request obtains the current page and rights before the device issues DMA."
+    ],
+    "correct": 2
+  },
+  "pcie/tag-window": {
+    "prompt": "When can this allocator first transmit the 32-byte read at 0x2800?",
+    "answers": [
+      "At 3",
+      "At 4",
+      "At 5"
+    ],
+    "feedback": [
+      "The first 32 DW leave another 128 bytes due on Tag 0. Neither slot is free.",
+      "Tag 0 becomes free at the end of 4. This allocator does not forward a retiring tag into the same issue decision.",
+      "The free list now includes Tag 0. Its new entry records 0x2800 and 32 bytes."
+    ],
+    "correct": 2
+  },
+  "pcie/byte-enables": {
+    "prompt": "Which lookup determines the byte at 0x1004, and what is its final value?",
+    "answers": [
+      "L0 → A4",
+      "F0 → 14",
+      "L0 → A2"
+    ],
+    "feedback": [
+      "Offset 4 begins the last DW. Bit 0 of 0011 selects its first payload byte.",
+      "F0 protects 0x1000. At 0x1004 the bit number restarts under a different mask.",
+      "L0 is set, but disabled positions do not compress the payload. A2 belongs at 0x1002."
+    ],
+    "correct": 0
+  },
+  "pcie/payload-limit": {
+    "prompt": "If only the Maximum Read Request Size (MRRS) changes from 256 to 512 bytes, what payloads does this packer emit?",
+    "answers": [
+      "256 + 64 B",
+      "128 + 128 + 64 B",
+      "Five 64 B writes"
+    ],
+    "feedback": [
+      "A 256-byte write would require a larger payload allowance. MRRS governs Memory Reads.",
+      "The write path still fills at 128 bytes and drains the remaining 64 on Last.",
+      "A 64-byte input chunk is not a packet boundary. This packer still combines adjacent chunks."
+    ],
+    "correct": 1
+  },
+  "pcie/read-limit": {
+    "prompt": "Just after position 4, how many bytes have arrived, and how many form a continuous prefix?",
+    "answers": [
+      "128 arrived, 128 ready",
+      "384 arrived, 384 ready",
+      "384 arrived, 128 ready"
+    ],
+    "feedback": [
+      "128 is the prefix length. Both Tag 1 payloads are also in the buffer, beyond the gap.",
+      "Three payloads arrived, but the next byte after offset 127 is still missing.",
+      "Subtract 128 owed from 512 requested. Only offsets 0–127 precede the unfilled region."
+    ],
+    "correct": 2
+  },
+  "pcie/page-boundary": {
+    "prompt": "Move the final 192-byte write forward one DW to 0x5F44. What payload sizes does this policy choose?",
+    "answers": [
+      "188 B, then 4 B",
+      "One 192 B write",
+      "128 B, then 64 B"
+    ],
+    "feedback": [
+      "0x6000 − 0x5F44 = 0xBC = 188. Send 47 DW, then one DW at 0x6000.",
+      "The size fits MPS, but its final four bytes would lie at 0x6000–0x6003.",
+      "128 bytes is not the available room. Starting the next 64 bytes at 0x5FC4 would still reach across 0x6000."
+    ],
+    "correct": 0
+  },
+  "pcie/config-read": {
+    "prompt": "After position 4, what frees tag 0F?",
+    "answers": [
+      "A CplD echoing zero",
+      "The matching SC Cpl",
+      "Sending the write"
+    ],
+    "feedback": [
+      "The zero was write data traveling downstream. A successful configuration write does not echo it.",
+      "Yes. The write is non-posted, so status must return, but no data is due.",
+      "That would discard the state needed to recognize the configuration write’s reply."
+    ],
+    "correct": 1
+  },
+  "pcie/unsupported-request": {
+    "prompt": "What does the requester record immediately after the 001 reply?",
+    "answers": [
+      "03 failed; 14 open",
+      "14 read zero; 03 open",
+      "14 failed; 03 open"
+    ],
+    "feedback": [
+      "The fast path answered the younger request. Look up the echoed ID and tag, not the queue head.",
+      "There was no payload to commit. The all-zero word belongs to a later, successful request.",
+      "The matching UR is a final error for 14. It says nothing about the register read under 03."
+    ],
+    "correct": 2
+  },
+  "pcie/credits": {
+    "prompt": "At position 8, how much posted capacity is available after the repeated P14:67?",
+    "answers": [
+      "1 PH and 5 PD",
+      "2 PH and 6 PD",
+      "14 PH and 67 PD"
+    ],
+    "feedback": [
+      "Correct: 14 − 13 = 1 and 67 − 62 = 5. Nothing was spent on the stalled write.",
+      "That would apply the previous increment twice. The cumulative limits did not advance.",
+      "Those are the limits. Subtract the cumulative consumption before admission."
+    ],
+    "correct": 0
+  },
+  "pcie/replay": {
+    "prompt": "When the replayed 4095 arrives with Next RX already 1, what should B do?",
+    "answers": [
+      "Deliver A1 again",
+      "Discard it and ACK through 0",
+      "Ask for sequence 0"
+    ],
+    "feedback": [
+      "A good integrity check is not sufficient. The sequence is already behind the acceptance point.",
+      "Yes. B still expects 1, so 0 is the last contiguous sequence, including the earlier B2.",
+      "Sequence 0 was already accepted. A lost return ACK does not make a gap at B."
+    ],
+    "correct": 1
+  },
+  "pcie/msix": {
+    "prompt": "What does the first TX slot after unmasking commit?",
+    "answers": [
+      "One write carrying 0x52",
+      "Two writes carrying 0x52",
+      "One write carrying 0x02"
+    ],
+    "feedback": [
+      "The single pending bit selects entry 2 once. The payload comes from its Message Data DWORD.",
+      "The PBA is not an event counter. Both masked notifications left the same one bit set.",
+      "Two is the table index, not the programmed interrupt message."
+    ],
+    "correct": 0
+  },
+  "cdc/level": {
+    "prompt": "What is (sync1, sync2) just after the rise at step 13?",
+    "answers": [
+      "(0, 0)",
+      "(0, 1)",
+      "(1, 1)"
+    ],
+    "feedback": [
+      "The low cannot pass both flops at 13. The second flop still samples the high stored at 9.",
+      "The first input is low, but the second input is the old high from sync1.",
+      "The step 12 change precedes this sample. The first flop already captures low at 13."
+    ],
+    "correct": 1
+  },
+  "cdc/toggle": {
+    "prompt": "Which destination rises can a local register use to count the two high event intervals?",
+    "answers": [
+      "8 and 17",
+      "5 and 14",
+      "2 and 11"
+    ],
+    "feedback": [
+      "Each closing rise sees event high just before prev catches up.",
+      "These rises create the high intervals. The old XOR is still low at each sample.",
+      "Those are first-stage captures. The two inputs to the detector still agree."
+    ],
+    "correct": 0
+  },
+  "cdc/handshake": {
+    "prompt": "Which source edge admits the second offer?",
+    "answers": [
+      "9",
+      "15",
+      "17"
+    ],
+    "feedback": [
+      "The source drops req here, but ack2 is high. The first exchange is still returning to zero.",
+      "This edge produces ready high. It samples the old low permission.",
+      "This is the next S edge with both offer and ready already high."
+    ],
+    "correct": 2
+  },
+  "cdc/gray-counter": {
+    "prompt": "Which decimal count is visible just after the destination rise at 10?",
+    "answers": [
+      "2",
+      "0",
+      "7"
+    ],
+    "feedback": [
+      "The new first-stage code 011 represents 2. The second stage has not captured it yet.",
+      "The second bank takes 000, sampled at 6 after the wrap.",
+      "The source did visit 7, but its code 100 was gone before the rise at 6."
+    ],
+    "correct": 1
+  },
+  "cdc/fifo-pointers": {
+    "prompt": "Which read rise first returns 7E from slot 2?",
+    "answers": [
+      "15",
+      "11",
+      "13"
+    ],
+    "feedback": [
+      "The flag clears at 13. The next rise samples permission and reads slot 2.",
+      "The third write becomes visible in wg2 here, but the accepted read still uses slot 1.",
+      "The comparison notices the third write here. The pre-edge flag still blocks this read."
+    ],
+    "correct": 0
+  },
+  "ddr/burst": {
+    "prompt": "Which transfer occupies H13?",
+    "answers": [
+      "Beat 4 · AC",
+      "Beat 5 · AD",
+      "Beat 6 · AE"
+    ],
+    "feedback": [
+      "AC occupies H12. The falling edge one half-cycle later also transfers data.",
+      "13 − 8 = 5. Add that offset to column 8 to get column 13, whose low byte is AD.",
+      "AE arrives at H14. The sixth transfer at H13 has index 5, not 6."
+    ],
+    "correct": 1
+  },
+  "ddr/write-recovery": {
+    "prompt": "Keep WRITE at C2 but increase WL to 3 CK. What is the earliest PRE?",
+    "answers": [
+      "C8",
+      "C11",
+      "C12"
+    ],
+    "feedback": [
+      "C8 now carries the last pair. The recovery counter cannot start until C9.",
+      "C11 used the original data timing. Increasing WL shifts the whole burst one CK later.",
+      "Data occupies [C5, C9). The C9 boundary plus three CK gives C12, later than the C6 active-time limit."
+    ],
+    "correct": 2
+  },
+  "ddr/turnaround": {
+    "prompt": "With the same read and guard but a two-CK write latency, when should WRITE issue for the earliest data slot?",
+    "answers": [
+      "C9",
+      "C8",
+      "C11"
+    ],
+    "feedback": [
+      "C11 is still the target. Subtracting two CK puts the command at C9, one CK later.",
+      "At the shorter latency, C8 would schedule data at C10, which is reserved for the guard.",
+      "C11 is the desired data start. A command there would not deliver data until C13."
+    ],
+    "correct": 0
+  },
+  "ddr/refresh": {
+    "prompt": "Suppose PRE1 moves to C3, with PRE0 unchanged. When can the controller first issue REF?",
+    "answers": [
+      "C4",
+      "C6",
+      "C9"
+    ],
+    "feedback": [
+      "Only one CK would have elapsed since PRE1. B0 being ready does not cover B1.",
+      "B0 is idle at C3; B1 reaches idle at C3 + 3 = C6. Use the later edge.",
+      "Six CK is tRFC, which starts on REF. The wait after PRE1 is only tRP."
+    ],
+    "correct": 1
+  },
+  "sram/read-first": {
+    "prompt": "What pair (Q, Cell B) appears just after C4?",
+    "answers": [
+      "4, 6",
+      "7, 6",
+      "6, 6"
+    ],
+    "feedback": [
+      "The old B word is 4 from C3; the current input 6 replaces it in storage.",
+      "7 was the previous Q. Keeping that output would be NO_CHANGE, not READ_FIRST.",
+      "6 is the incoming word. Showing it immediately on Q would be WRITE_FIRST."
+    ],
+    "correct": 0
+  },
+  "fabric/axi-ids": {
+    "prompt": "At edge 5 both slots belong to ID 2. Which word can be the first ID 2 response?",
+    "answers": [
+      "0x11",
+      "0x31",
+      "Either word"
+    ],
+    "feedback": [
+      "The accepted 0x10 address is at the head of the ID 2 queue.",
+      "The shorter delay makes 0x31 ready internally, but does not change its queue position.",
+      "The choice across different IDs does not extend to two reads with the same ID."
+    ],
+    "correct": 0
+  },
+  "fabric/axi-interleave": {
+    "prompt": "Immediately after edge 5, how many beats still need acceptance for (A, B)?",
+    "answers": [
+      "(0, 1)",
+      "(0, 0)",
+      "(1, 1)"
+    ],
+    "feedback": [
+      "A’s final word has been presented but not accepted. RLAST alone cannot retire it.",
+      "Only the two first words have transferred. B has not even presented its last word yet.",
+      "Both first words transferred, and neither stalled sample of 0xA1 reduces the counts."
+    ],
+    "correct": 2
+  },
+  "fabric/round-robin": {
+    "prompt": "If ready also stayed low at edge 8, which word would the sink see at edge 9 with both requests still pending?",
+    "answers": [
+      "B2",
+      "A3",
+      "A4"
+    ],
+    "feedback": [
+      "Preference 1 wins only a new selection. The mux still owes the sink its stalled offer.",
+      "No service at edge 8 means the pin remains 01 and source 0 keeps A3 at its head.",
+      "Source 0 does not pop A3 until its own take bit is high."
+    ],
+    "correct": 1
+  },
+  "fabric/packet-lock": {
+    "prompt": "Suppose TREADY rises one edge earlier, at edge 4. Both sources have their next offers available immediately. When can B0 first transfer?",
+    "answers": [
+      "Edge 4",
+      "Edge 6",
+      "Edge 5"
+    ],
+    "feedback": [
+      "Edge 4 still belongs to A2. One output can accept only one word on that edge.",
+      "The lock needs no extra idle cycle. B can use the first ready edge after A2 transfers.",
+      "A2 transfers at edge 4 and releases A. With TREADY still high, B wins the next choice and transfers at edge 5."
+    ],
+    "correct": 2
+  },
+  "serial/spi-frame": {
+    "prompt": "If the pause after 0x12 lasts three quiet positions instead of one, what happens before 0x34 starts?",
+    "answers": [
+      "The count resets",
+      "Eight bits stay pending",
+      "The DAC loads 0x012"
+    ],
+    "feedback": [
+      "A longer low clock interval does not deselect the DAC. CS_n never rose.",
+      "No sampling edges arrive and the frame stays open. The next rise will take bit nine.",
+      "The DAC needs a complete 16-bit write followed by a rising CS_n. Neither has occurred."
+    ],
+    "correct": 1
+  },
+  "serial/flash-id": {
+    "prompt": "Just after rising edge 24, which complete ID bytes can the controller report?",
+    "answers": [
+      "BF 26",
+      "9F BF 26",
+      "BF 26 43"
+    ],
+    "feedback": [
+      "Eight command clocks leave 16 reply clocks. Those deliver the manufacturer and type.",
+      "0x9F went to the flash on SI. It was not returned on SO.",
+      "The device ID needs eight more clocks, rises 25–32."
+    ],
+    "correct": 0
+  },
+  "serial/uart": {
+    "prompt": "The assembly first reads 0x53 at tick 120. Which sample authorizes delivery in this receiver?",
+    "answers": [
+      "D6 at tick 120",
+      "D7 at tick 136",
+      "Stop at tick 152"
+    ],
+    "feedback": [
+      "D7 is still unread. Its placeholder zero is not evidence of its wire value.",
+      "The payload is complete, but the required high stop level has not been checked.",
+      "This high sample validates the stop one bit period after D7."
+    ],
+    "correct": 2
+  },
+  "serial/can-arbitration": {
+    "prompt": "At ID2, B’s queued identifier contains a zero. What are B TX and the bus sample?",
+    "answers": [
+      "B TX 0, bus 0",
+      "B TX 1, bus 0",
+      "B TX 1, bus 1"
+    ],
+    "feedback": [
+      "That would keep B transmitting its queued identifier after losing at ID3.",
+      "B has withdrawn. Its recessive level leaves A’s dominant ID2 unchanged.",
+      "B cannot override A’s dominant zero by requesting recessive."
+    ],
+    "correct": 1
+  },
+  "dma/copy": {
+    "prompt": "If Ready stays low through edge 6 and rises at edge 7, what does edge 7 accept?",
+    "answers": [
+      "Read 0x108",
+      "Write 0x204",
+      "Write 0x208"
+    ],
+    "feedback": [
+      "The sole register still holds the second word. The next read must wait until edge 8.",
+      "The pending 55667788 keeps its destination until the first ready edge.",
+      "The destination advances only after acceptance; a stalled cycle consumes no address."
+    ],
+    "correct": 1
+  },
+  "dma/completion": {
+    "prompt": "Suppose edge 3 reports SLVERR and edge 5 still reports OKAY. What is visible just after edge 5?",
+    "answers": [
+      "DONE, IRQ high",
+      "DRAIN, one open",
+      "FAIL, IRQ low"
+    ],
+    "feedback": [
+      "The last OKAY cannot erase an earlier failure in this descriptor.",
+      "An error response still retires a write. All three responses have arrived.",
+      "The wrapper remembers the error while draining. Its success-only IRQ remains low."
+    ],
+    "correct": 2
+  },
+  "dma/ring": {
+    "prompt": "Immediately after D is published, when and where can E first be staged?",
+    "answers": [
+      "Slot 0 after B retires",
+      "Slot 0 immediately",
+      "Slot 1 after B retires"
+    ],
+    "feedback": [
+      "Tail is 0. Once Head advances from 1 to 2, publishing Tail 1 no longer collides with Head.",
+      "Slot 0 is currently the gap that distinguishes full from empty.",
+      "B releases slot 1, but preparation follows Tail, which has already wrapped to 0."
+    ],
+    "correct": 0
+  },
+  "dma/noncoherent": {
+    "prompt": "Suppose the CPU instead stored 3C at D+4, with the same DMA byte A5. What halfword would the final load return?",
+    "answers": [
+      "3CA5",
+      "A53C",
+      "223C"
+    ],
+    "feedback": [
+      "Those are the correct bytes in address order, but the low-address byte is the low half of the value.",
+      "Cleaning preserves 3C, DMA changes only the next byte, and the refill brings both back.",
+      "That would describe the old cached pair. The completed invalidation forces a refill here."
+    ],
+    "correct": 1
+  },
+  "cache/mshr": {
+    "prompt": "If a third load of 0x107C is offered at edge 3, what can this implementation do then?",
+    "answers": [
+      "Return a cache hit",
+      "Allocate another line",
+      "Hold off the load"
+    ],
+    "feedback": [
+      "The line is still in flight. A matching MSHR does not contain the requested bytes yet.",
+      "0x107C is word 15 of the same 64-byte line, and there is only one entry.",
+      "Both targets are occupied. The matching base saves a fetch only if the cache can also remember the requester."
+    ],
+    "correct": 2
+  },
+  "power/power-good": {
+    "prompt": "Starting from 00, the samples are 1, 0, 1, 1. When does power_good first rise?",
+    "answers": [
+      "After sample 2",
+      "After sample 3",
+      "After sample 4"
+    ],
+    "feedback": [
+      "The last pair is 10. The zero broke the run.",
+      "There have been two highs in total, but the pair is only 01.",
+      "The final 1 completes 11. The sequencer can sample the new level on the next edge."
+    ],
+    "correct": 2
+  },
+  "power/wake-request": {
+    "prompt": "What does the AON controller see on the first restarted target edge at C3?",
+    "answers": [
+      "Pending, no ack",
+      "Pending and ack",
+      "Neither"
+    ],
+    "feedback": [
+      "The request survived the stopped clock. Reset still prevents readiness.",
+      "A running clock is only the first prerequisite. The target has not left reset.",
+      "The pulse ended at C2, but only a ready-based acknowledgment clears the stored request."
+    ],
+    "correct": 0
+  },
+  "logic/clock-gate": {
+    "prompt": "Suppose test_en falls at step 13 instead of 15. What happens to the pulse that started at 12?",
+    "answers": [
+      "It ends at 13",
+      "It ends at 14",
+      "It extends to 16"
+    ],
+    "feedback": [
+      "Step 13 is still high. The latch cannot pass the withdrawal to the AND gate yet.",
+      "The latch holds 1 through H2, then the source fall ends the pulse and opens the latch.",
+      "A held enable passes the source level. It cannot drive gclk high during the low phase."
+    ],
+    "correct": 1
+  },
+  "logic/skid-buffer": {
+    "prompt": "At C5 the consumer resumes while B0 is offered. Which transfers occur on that edge?",
+    "answers": [
+      "A5 out and B0 in",
+      "Only B0 in",
+      "Only A5 out"
+    ],
+    "feedback": [
+      "That would require same-edge refill. Registered full still blocks the input at C5.",
+      "The saved A5 owns the output and the full slot cannot accept B0.",
+      "The consumer takes the stored last beat. B0 waits until C6 for in_ready to return."
+    ],
+    "correct": 2
+  },
+  "iommu/device-directory": {
+    "prompt": "With the same links, where would a cold lookup of DID 8101 read its DC?",
+    "answers": [
+      "39008",
+      "39020",
+      "25020"
+    ],
+    "feedback": [
+      "Eight bytes is the stride between links. A base-format DC occupies 32 bytes.",
+      "DDI1 stays 102. Slot 01 on page 39 adds 0x20 bytes.",
+      "Page 25 would follow page 24 in memory, but the root link selects page 39."
+    ],
+    "correct": 1
+  },
+  "iommu/process-directory": {
+    "prompt": "With the same device configuration except DPE=0, how is a request without a PID handled?",
+    "answers": [
+      "Use slot 00",
+      "Reuse slot 2A",
+      "First stage Bare"
+    ],
+    "feedback": [
+      "Replacing a missing PID with zero requires DPE=1.",
+      "A prior request’s process ID is not inherited by a later request.",
+      "With PDTV=1, DPE=0 and no PID, the IOMMU bypasses the PDT and uses Bare for the first stage."
+    ],
+    "correct": 2
+  },
+  "iommu/superpage": {
+    "prompt": "The next word starts at IOVA 600000. Which metadata address must this uncached lookup use next, given the resolved L2 entry?",
+    "answers": [
+      "L1 at 18018",
+      "L1 at 18010",
+      "L0 at 82000000"
+    ],
+    "feedback": [
+      "The 21-bit displacement rolled over. L1 index 3 selects 18000 + 3 × 8. Its contents determine the next mapping.",
+      "Slot 2 stops at IOVA 5FFFFF; it cannot authorize the next word.",
+      "The current PTE is a leaf. Its PPN identifies mapped memory, not a lower-level table."
+    ],
+    "correct": 0
+  },
+  "iommu/page-split": {
+    "prompt": "If page 5 instead maps to frame 32, what is the second read’s physical start and size?",
+    "answers": [
+      "1A000, 64 bytes",
+      "32000, 64 bytes",
+      "32000, 80 bytes"
+    ],
+    "feedback": [
+      "That continues physically from frame 19 rather than looking up virtual page 5.",
+      "The virtual offset is zero, and the engine can issue four beats out of the remaining 80 bytes.",
+      "The frame is right, but five beats exceed the engine’s four-beat limit."
+    ],
+    "correct": 1
+  },
+  "iommu/fault-queue": {
+    "prompt": "Right after the two-record Ack, how many more records can be published before another head update?",
+    "answers": [
+      "Two",
+      "Three",
+      "One"
+    ],
+    "feedback": [
+      "One of three usable places is occupied. Publishing at slots 2 and 3 leaves tail 0 one behind head 1.",
+      "Three physical slots are unused, but advancing the tail all the way to head 1 would encode empty.",
+      "The producer can wrap from slot 3 to 0. The end of memory does not stop the ring."
+    ],
+    "correct": 0
+  },
+  "iommu/command-ring": {
+    "prompt": "Just after fetching A, which slot can software use for its next command?",
+    "answers": [
+      "Slot 2",
+      "Slot 1",
+      "Slot 3"
+    ],
+    "feedback": [
+      "A freed space, but the producer must still append at its tail. Slot 2 becomes the reserved gap after D is published.",
+      "The tail is 1. Publishing that slot advances it to 2, exactly one behind the new head of 3.",
+      "The head now points to B in slot 3. It has not been fetched."
+    ],
+    "correct": 1
+  },
+  "iommu/selective-invalidation": {
+    "prompt": "With all five leaves present, which entries must a guest-5 VMA with GAP = 110 and VPN = 0x12 invalidate?",
+    "answers": [
+      "A only",
+      "A, C and D",
+      "A and C"
+    ],
+    "feedback": [
+      "That would also require process 7. The final zero clears PSCV, so C qualifies too.",
+      "The shared page number is not sufficient. GV is set and D belongs to guest 6.",
+      "Both are in guest 5 on page 0x12. PSCV is clear, so process ID does not distinguish them."
+    ],
+    "correct": 2
+  },
+  "iommu/fence": {
+    "prompt": "If F instead has AV = 0, what can software observe after successful fence completion here?",
+    "answers": [
+      "cqh = 3, word = 0",
+      "cqh = 2, word = 0",
+      "cqh = 3, word = C0DE"
+    ],
+    "feedback": [
+      "Passing slot 2 still establishes prior command completion. AV = 0 suppresses the optional store.",
+      "That fits a pending fence, but disabling the store does not pin a completed fence at the head.",
+      "The DATA operand is ignored with AV clear. No other writer changes the word."
+    ],
+    "correct": 0
+  },
+  "iommu/interrupt-remap": {
+    "prompt": "If the write to 0x244000 carries identity 26 instead of 45, where does it go?",
+    "answers": [
+      "0x321000",
+      "0x301000",
+      "0x80020"
+    ],
+    "feedback": [
+      "That is the target of index 3. Identity 26 did not select it; page 0x245 did.",
+      "The GPA still packs to index 2. The same interrupt file receives the new identity, 26.",
+      "That address is where the IOMMU reads the PTE. The device write goes to the page named by the entry."
+    ],
+    "correct": 1
+  },
+  "iommu/nested-permissions": {
+    "prompt": "If G-stage page 0x31 were read-only from the start, what would the write through 0x12008 and the next read through 0x11008 produce?",
+    "answers": [
+      "Cause 15, then 0x22",
+      "Success, then 0xC3",
+      "Cause 23, then 0x22"
+    ],
+    "feedback": [
+      "The old word survives, but first-stage page 0x12 still grants writes. The denial comes from the G-stage.",
+      "First-stage RW is insufficient. The shared guest page must also allow the write.",
+      "The G-stage rejects 0xC3. Both aliases can still read the unchanged word."
+    ],
+    "correct": 2
+  },
+  "pcie/bar-size": {
+    "prompt": "If Command originally read 0400 instead, what should the final Command be?",
+    "answers": [
+      "0402",
+      "0400",
+      "0000"
+    ],
+    "feedback": [
+      "That would enable a mapping the owner had left disabled.",
+      "Restore the saved word. Sizing grants no permission to enable decode.",
+      "This would also clear the unrelated saved bit 10."
+    ],
+    "correct": 1
+  },
+  "pcie/bar-window": {
+    "prompt": "With MSE high, which SRAM word does 900040A0 select?",
+    "answers": [
+      "028",
+      "0A0",
+      "No hit"
+    ],
+    "feedback": [
+      "Subtract the base and divide the A0 hex byte displacement by four.",
+      "A0 is a byte displacement. The SRAM is indexed in four-byte units.",
+      "This address is below 90008000 and at or above the base."
+    ],
+    "correct": 0
+  },
+  "pcie/peer-write": {
+    "prompt": "For the same address, what would effective ACS Request Redirect change at the first Try?",
+    "answers": [
+      "Store immediately",
+      "Wait for B’s slot",
+      "Send toward Root"
+    ],
+    "feedback": [
+      "B’s store is a separate local action, not a switch routing decision.",
+      "The first slot is free. Redirection changes the path, not the slot occupancy.",
+      "The direct shortcut is unavailable. Whether the host path can deliver the write is a separate platform question."
+    ],
+    "correct": 2
+  },
+  "pcie/virtual-function": {
+    "prompt": "Immediately after position 2, which VF can issue another read with Tag 03?",
+    "answers": [
+      "VF0 only",
+      "VF1 only",
+      "Both VFs"
+    ],
+    "feedback": [
+      "VF0 still has the original 1080 read open under that tag.",
+      "Its successful one-word return retired (0318,03), but not (0310,03).",
+      "A completion frees one matching pair, not that tag number across the whole port."
+    ],
+    "correct": 1
+  },
+  "pcie/function-reset": {
+    "prompt": "At 103 ms the configuration probe succeeds. What may the host conclude from that probe alone?",
+    "answers": [
+      "F0 answers configuration",
+      "F0 can already issue DMA",
+      "F1 restarted at 40"
+    ],
+    "feedback": [
+      "The probe establishes reachability. The queue and DMA permission still need restoration.",
+      "BME remains clear and the new queue is not yet set up.",
+      "F1 is outside this reset. Its continuing read sequence has reached 46."
+    ],
+    "correct": 0
+  },
+  "pcie/retrain": {
+    "prompt": "Immediately after RX run reaches eight TS2s, what can this port send next?",
+    "answers": [
+      "The queued MWr",
+      "More TS2s",
+      "Logical Idle"
+    ],
+    "feedback": [
+      "0xB6 is ready locally, but the transmitter is still training.",
+      "Only seven TS2s count toward the 16 required after the first received TS2.",
+      "The receive threshold alone does not finish RcvrCfg. The transmit minimum still applies."
+    ],
+    "correct": 1
+  },
+  "pcie/hot-reset": {
+    "prompt": "What does Min left = 1,022 mean at the endpoint?",
+    "answers": [
+      "Reset has already qualified",
+      "Wait for zero to enter reset",
+      "Wait for PERST# to fall"
+    ],
+    "feedback": [
+      "Two consecutive marked TS1s were received. The remaining count belongs to the Root Port.",
+      "That would use a transmitter minimum as a receiver threshold.",
+      "This reset travels in-band. The external reset is not its trigger."
+    ],
+    "correct": 0
+  },
+  "pcie/l0s": {
+    "prompt": "What may B send while A’s transmitter is in L0s idle?",
+    "answers": [
+      "Only an L1 acknowledgment",
+      "Nothing until A sends FTS",
+      "An UpdateFC DLLP"
+    ],
+    "feedback": [
+      "ASPM L0s has no L1 request to acknowledge.",
+      "FTS restores reception at B. It does not grant B permission to use its own transmitter.",
+      "B’s transmitter and A’s receiver remain active in this direction."
+    ],
+    "correct": 2
+  },
+  "pcie/l1": {
+    "prompt": "The Root Port has sent PM_Request_Ack but still sees the endpoint’s EIOS. What is it waiting for?",
+    "answers": [
+      "A Completion TLP",
+      "Electrical idle on its RX",
+      "Another ordinary Ack"
+    ],
+    "feedback": [
+      "No non-posted transaction was used to request this transition.",
+      "The endpoint idles first. The Root Port observes that idle before silencing its own transmitter.",
+      "The ordinary Ack already drained the last endpoint TLP; it was not the L1 acceptance."
+    ],
+    "correct": 1
+  },
+  "pcie/correctable": {
+    "prompt": "Immediately after the final Ack, what will a read of the endpoint’s status low byte show?",
+    "answers": [
+      "0x00",
+      "0x80",
+      "0x40"
+    ],
+    "feedback": [
+      "The Ack retires the sender’s copy. It does not clear receiver diagnostics.",
+      "Bit 7 denotes Bad DLLP. The corrupted packet was the Memory Write TLP.",
+      "Bad TLP is sticky. Replay fixed delivery, not the recorded history."
+    ],
+    "correct": 2
+  },
+  "ddr/column-spacing": {
+    "prompt": "At a second operating point with 2 ns CK, CL8, CWL6, AL=0 and tCCD=4 CK, when can the second READ issue after the C2 READ?",
+    "answers": [
+      "C5",
+      "C6",
+      "C10"
+    ],
+    "feedback": [
+      "C3, C4 and C5 account for only three intervals after C2.",
+      "The four-clock command gap gives C2 + 4 = C6. With AL=0, CL8 puts the first data at C2 + 8 = C10.",
+      "That is the new first-data edge, not the next command slot."
+    ],
+    "correct": 1
+  },
+  "ddr/auto-precharge": {
+    "prompt": "Move the READ with AP to C9, keeping the ACT at C0. When can another ACT first use this bank?",
+    "answers": [
+      "C13",
+      "C16",
+      "C18"
+    ],
+    "feedback": [
+      "C9 + 4 gives the start of precharge. The bank still needs tRP.",
+      "The original row-cycle limit is met, but the later READ moves the close to C13.",
+      "The read deadline C13 now wins over C11. Five more clocks make the bank available at C18."
+    ],
+    "correct": 2
+  },
+  "ddr/dqs-write": {
+    "prompt": "At 6.0 ns, just after DQ changes to 87 but before the next strobe edge, what does Sample hold?",
+    "answers": [
+      "D2",
+      "87",
+      "2D"
+    ],
+    "feedback": [
+      "The fall at 5.5 ns took D2. The next rise is at 6.5 ns.",
+      "That is the new input byte. The receiver has not sampled it yet.",
+      "The rise at 4.5 ns took 2D, but the following fall already replaced it."
+    ],
+    "correct": 0
+  },
+  "ddr/self-refresh": {
+    "prompt": "If ACT slips to C4510 while SRX remains at C4001, what is the first legal READ edge?",
+    "answers": [
+      "C4513",
+      "C4516",
+      "C4522"
+    ],
+    "feedback": [
+      "The DLL is ready, but only three clocks have passed since ACT.",
+      "Use the later of C4001 + 512 and C4510 + 6. Row readiness now sets the limit.",
+      "That is the first data edge if READ issues at C4516, not the command edge."
+    ],
+    "correct": 1
+  },
+  "ddr/queue": {
+    "prompt": "If B0 instead becomes locally ready at C7 and everything else stays the same, who gets the C6 READ slot?",
+    "answers": [
+      "A",
+      "Nobody",
+      "C"
+    ],
+    "feedback": [
+      "A is oldest but still cannot issue to B0 at C6.",
+      "The command gap from C2 has expired, and B1 still has a request ready.",
+      "C can use B1 at C6. A then waits for the next shared slot at C10."
+    ],
+    "correct": 2
+  },
+  "sram/byte-enable": {
+    "prompt": "Starting with the final word at 0x10, write DEADBEEF with BE=1010. What will a read return?",
+    "answers": [
+      "11AD5AEF",
+      "DEBBBEDD",
+      "DEADBEEF"
+    ],
+    "feedback": [
+      "That replaces lanes 2 and 0. The ones in 1010 select lanes 3 and 1.",
+      "DE replaces 11 and BE replaces 5A. BB and DD retain their old values.",
+      "Only 1111 would replace every byte. Lanes 2 and 0 are disabled here."
+    ],
+    "correct": 1
+  },
+  "sram/dual-port": {
+    "prompt": "Immediately after the two writes at edge 4, what is (Q0, Q1)?",
+    "answers": [
+      "(7, 3)",
+      "(6, 9)",
+      "(9, 6)"
+    ],
+    "feedback": [
+      "Those are the input payloads. Neither output register loads on a write.",
+      "That was the cell order A, B before the writes. The preceding reads addressed B, A.",
+      "Each Q retains the read captured at edge 3, even though both cells change."
+    ],
+    "correct": 2
+  },
+  "sram/register-bypass": {
+    "prompt": "Repeat edge 1’s addresses with WE=0 and WD=1 immediately after writing R3=8. What are Fwd and (SrcA, SrcB)?",
+    "answers": [
+      "00, (8, 5)",
+      "01, (1, 5)",
+      "00, (2, 5)"
+    ],
+    "feedback": [
+      "R3 already contains 8. Both operands use the array because no write is enabled.",
+      "The address comparison succeeds, but WE=0 prevents the A mux from selecting 1.",
+      "The old 2 was visible before edge 1. That edge committed 8 to R3."
+    ],
+    "correct": 0
+  },
+  "sram/cam": {
+    "prompt": "What does the A lookup captured on the Clr0 edge return?",
+    "answers": [
+      "100, index 2",
+      "101, index 0",
+      "001, index 0"
+    ],
+    "feedback": [
+      "That is the following search, after the validity change has taken effect.",
+      "Both matches qualify under 111. Row 0 wins this lookup before the clear takes effect.",
+      "Priority chooses one index but does not remove row 2 from the full hit mask."
+    ],
+    "correct": 1
+  },
+  "sram/scrub": {
+    "prompt": "Immediately after the first Check at edge 3, what are Data and Stored?",
+    "answers": [
+      "1011 and 1000101",
+      "1011 and 1010101",
+      "1001 and 1000101"
+    ],
+    "feedback": [
+      "The decoder has corrected its result. The array still awaits the write edge.",
+      "That storage value appears at edge 4, when the scrubber actually asserts WE.",
+      "1001 is the uncorrected payload. The decoder applies the position-5 correction before producing Data."
+    ],
+    "correct": 0
+  },
+  "streams/position-bytes": {
+    "prompt": "In the first packet, what is the zero-based offset of 77?",
+    "answers": [
+      "4",
+      "6",
+      "8"
+    ],
+    "feedback": [
+      "Four data values precede 77, but the two position bytes also consume space.",
+      "Both accepted words before 77 contribute three slots each. Null lanes add nothing.",
+      "That counts every bus lane in two words, including the removable EE and BB lanes."
+    ],
+    "correct": 1
+  },
+  "streams/routing": {
+    "prompt": "At edge 5, suppose ready0 were also high. Where would B0 transfer?",
+    "answers": [
+      "Both ports",
+      "Port 1 only",
+      "Port 0 only"
+    ],
+    "feedback": [
+      "Ready indicates capacity. Only port 0 has a matching valid.",
+      "Port 1 took the preceding packet. The new offer has TDEST=0.",
+      "TDEST selects valid0 and returns ready0. The B0 handshake would close its packet at 5."
+    ],
+    "correct": 2
+  },
+  "streams/id": {
+    "prompt": "Immediately after edge 5, what remains in the unfinished packets?",
+    "answers": [
+      "Only B1 for ID 5",
+      "B1 and A2 together",
+      "Nothing"
+    ],
+    "feedback": [
+      "A2 closed ID 2 immediately. ID 5 has accepted B1 but not its tail.",
+      "A common destination does not collapse different TID values into one stream.",
+      "The accepted TLAST at 5 closes only (2,3); it cannot clear (5,3)."
+    ],
+    "correct": 0
+  },
+  "streams/width": {
+    "prompt": "If AA776655 were offered with TKEEP=0011 and TLAST=1, what output would that word require here?",
+    "answers": [
+      "6655/11, then 0077/01",
+      "6655/11 with TLAST",
+      "6655/11, then 0000/00 with TLAST"
+    ],
+    "feedback": [
+      "Mask 0011 excludes 77 as well as AA. Only the lower half has data.",
+      "Both kept lanes fit in the first fragment. It is also the last fragment, so it carries the endpoint.",
+      "This converter puts the endpoint on the last nonempty fragment of a nonempty word. It adds no empty transfer."
+    ],
+    "correct": 1
+  },
+  "streams/rate": {
+    "prompt": "Suppose the initial budget were one token instead of two. Which byte would still be at the input at edge 2?",
+    "answers": [
+      "A0",
+      "A2",
+      "A1"
+    ],
+    "feedback": [
+      "A0 would already have transferred at 1. The stall at 0 did not spend the token.",
+      "Reaching A2 would require a second accepted beat. The token was consumed by A0.",
+      "The source can advance after A0 transfers at 1, but the gate now lacks a token for A1."
+    ],
+    "correct": 2
+  },
+  "logic/show-ahead": {
+    "prompt": "At C8, which words do the show-ahead and registered receivers take, respectively?",
+    "answers": [
+      "B6, D2",
+      "D2, B6",
+      "D2, D2"
+    ],
+    "feedback": [
+      "B6 was removed at C7. It is now the registered response, not the stored head.",
+      "The C8 pop takes the current head D2. The response at C8 belongs to the C7 pop of B6.",
+      "The registered receiver cannot take D2 until C9, one cycle after the C8 read."
+    ],
+    "correct": 1
+  },
+  "logic/elastic-two": {
+    "prompt": "Immediately after C4, which words occupy the front and rear, respectively?",
+    "answers": [
+      "H0, A1",
+      "A2, empty",
+      "A1, A2"
+    ],
+    "feedback": [
+      "Those are the contents before C4. H0 leaves on that edge.",
+      "A2 cannot bypass A1 or traverse two registers on one edge.",
+      "The old rear word advances first in queue order. The new word takes its place."
+    ],
+    "correct": 2
+  },
+  "logic/packet-fifo": {
+    "prompt": "If B1 arrives at C14 instead of C12, what is visible to the receiver at C13?",
+    "answers": [
+      "No valid beat",
+      "B0 without EOP",
+      "A2 with EOP"
+    ],
+    "feedback": [
+      "A2 was consumed at C12. B0 occupies space but cannot be offered until B1 commits it.",
+      "That would expose a partial packet. Its last beat has not arrived yet.",
+      "The C12 output handshake still consumes A2 even if the input is idle."
+    ],
+    "correct": 0
+  },
+  "logic/overflow": {
+    "prompt": "How many slots are free just after C11, before Z0 arrives?",
+    "answers": [
+      "One",
+      "Three",
+      "Four"
+    ],
+    "feedback": [
+      "That was the space after B0 left at C10. The rollback has now reclaimed two more slots.",
+      "Only committed B1 remains. The two staged U beats are no longer allocated.",
+      "Rollback restores the last commit boundary. It does not erase the unread end of B."
+    ],
+    "correct": 1
+  },
+  "logic/cut-through": {
+    "prompt": "Keep the requests unchanged but raise the start threshold to three beats. When does P0 leave?",
+    "answers": [
+      "C4",
+      "C5",
+      "C6"
+    ],
+    "feedback": [
+      "Only P0 and P1 have arrived by C4. Two beats no longer open the gate.",
+      "C5 accepts P2. The gate changes after sampling, and there is no request on this edge.",
+      "C5 supplies the third beat and EOP. The next request is C6, and the oldest word is still P0."
+    ],
+    "correct": 2
+  },
+  "cdc/bundled-data": {
+    "prompt": "Which source rise can first replace A5 using the returned acknowledgement?",
+    "answers": [
+      "S6",
+      "S6.5",
+      "S7"
+    ],
+    "feedback": [
+      "Only the first return flop gets the high here. The source controller does not use a1.",
+      "This rise produces a high a2, but its pre-edge value is still low.",
+      "The source sees a2 already high. A5 is safely in dst_q, and ack prevents another capture."
+    ],
+    "correct": 2
+  },
+  "cdc/fifo-full": {
+    "prompt": "Which write rise actually stores B0?",
+    "answers": [
+      "W12",
+      "W9",
+      "W11"
+    ],
+    "feedback": [
+      "W11 registered the low flag. W12 is the first rise that can use it.",
+      "A physical slot is free, but its read credit has only reached the first sample.",
+      "The comparison clears full here. The old flag still prevents a store."
+    ],
+    "correct": 0
+  },
+  "cdc/fifo-empty": {
+    "prompt": "What appears just after R5?",
+    "answers": [
+      "C0, empty = 1",
+      "C1, empty = 1",
+      "C1, empty = 0"
+    ],
+    "feedback": [
+      "C0 was held during the pause. R5 started with permission and replaces it with C1.",
+      "The last read succeeds, and its candidate pointer sets the flag for the following rise.",
+      "The comparison uses the candidate 101, not the old 111. No further read is needed to set empty."
+    ],
+    "correct": 1
+  },
+  "cdc/watermark": {
+    "prompt": "Just after position 9, how many words does the reader count, and how many are stored?",
+    "answers": [
+      "2 counted, 2 stored",
+      "1 counted, 1 stored",
+      "1 counted, 2 stored"
+    ],
+    "feedback": [
+      "That agreement comes at 11, when the reader can finally use write pointer 0.",
+      "The reader counts one, but the store at 8 already put another word in RAM.",
+      "The reader still subtracts 14 from 15. The actual write pointer has wrapped to 0."
+    ],
+    "correct": 2
+  },
+  "cdc/related-clock": {
+    "prompt": "How much setup slack remains for the capture at 15 ns?",
+    "answers": [
+      "0.50 ns",
+      "1.00 ns",
+      "0.90 ns"
+    ],
+    "feedback": [
+      "The 3 ns edge separation pays for 2 ns of path delay, 0.30 ns of setup and 0.20 ns of uncertainty.",
+      "That is the raw gap from latest arrival to capture, before setup and uncertainty.",
+      "That is the hold slack against the next launch, which uses the minimum path delay."
+    ],
+    "correct": 0
+  },
+  "fabric/axi-fixed": {
+    "prompt": "If RREADY also drops at C6 for just one clock, when is the final word accepted?",
+    "answers": [
+      "C8",
+      "C9",
+      "C10"
+    ],
+    "feedback": [
+      "That would count the C6 offer of 0x38 as a transfer despite the extra stall.",
+      "The four handshakes move to C5, C7, C8 and C9. The stalled head stays 0x38.",
+      "The C4 stall was already in the trace. Only one more edge is lost."
+    ],
+    "correct": 1
+  },
+  "fabric/axi-wrap": {
+    "prompt": "If ARADDR were 0x104 with the same length and size, which addresses would follow the first word?",
+    "answers": [
+      "108, 10C, 110",
+      "100, 108, 10C",
+      "108, 10C, 100"
+    ],
+    "feedback": [
+      "That continues past the 16-byte window as an INCR burst would.",
+      "The address does not drop to the base until an increment reaches the upper limit.",
+      "Two increments stay in the window. The third reaches 0x110 and wraps to 0x100."
+    ],
+    "correct": 2
+  },
+  "fabric/axi-narrow": {
+    "prompt": "For the same halfword stream starting at 0x06, which two masks transfer first?",
+    "answers": [
+      "C0 then 03",
+      "03 then 0C",
+      "C0 then C0"
+    ],
+    "feedback": [
+      "Offset 6 selects lanes 6 and 7. Adding two reaches address 8, which selects lanes 0 and 1.",
+      "Those masks start at offset zero, not six.",
+      "The second halfword has a new offset. The 64-bit bus does not set the address stride."
+    ],
+    "correct": 0
+  },
+  "fabric/axi-unaligned": {
+    "prompt": "If the same nine-byte payload starts at 0x1002, which three binary masks does this sender use?",
+    "answers": [
+      "1100, 1111, 0011",
+      "1100, 1111, 0111",
+      "1110, 1111, 0011"
+    ],
+    "feedback": [
+      "Those lanes carry only eight bytes. Three bytes remain after the first six.",
+      "Two bytes fit before 0x1004, then four fit at 0x1004 and three at 0x1008.",
+      "That first mask starts in lane 1. The new start is in lane 2."
+    ],
+    "correct": 1
+  },
+  "fabric/axi-boundary": {
+    "prompt": "For the same 16-byte job starting at 0x0FF8, what AWLEN values would the writer issue?",
+    "answers": [
+      "0 then 2",
+      "2 then 2",
+      "1 then 1"
+    ],
+    "feedback": [
+      "Only one word fits from 0x0FFC. Starting four bytes earlier makes room for two.",
+      "Two is the number of words in each piece, but AWLEN encodes one less.",
+      "Eight bytes fit before 0x1000 and eight remain after it. Each two-beat request uses LEN=1."
+    ],
+    "correct": 2
+  },
+  "fabric/axi-writes": {
+    "prompt": "If BREADY stays low through edge 8 and rises at 9, which base retires at 9?",
+    "answers": [
+      "0x40",
+      "0x80",
+      "0xC0"
+    ],
+    "feedback": [
+      "Its result becomes eligible at 8, but cannot replace a stalled B offer.",
+      "BID 7 has been held since edge 5. Its handshake must finish before the target can present another reply.",
+      "This result is behind 0x40 in the ID 2 queue and cannot displace BID 7."
+    ],
+    "correct": 1
+  },
+  "fabric/axi-exclusive": {
+    "prompt": "If ID 9 writes 0x77 to 0x40 instead, what does ID 3 get at the final B event?",
+    "answers": [
+      "OKAY; 0x77 stays",
+      "EXOKAY; 0x2B wins",
+      "SLVERR; 0x77 stays"
+    ],
+    "feedback": [
+      "The intervening write clears the reservation. The supporting target suppresses the exclusive update.",
+      "Matching address and ID do not restore a reservation lost since the read.",
+      "A lost reservation is an expected exclusive failure, not a target error."
+    ],
+    "correct": 0
+  },
+  "fabric/axi-upsize": {
+    "prompt": "Which byte addresses can the second input word change?",
+    "answers": [
+      "0x101 and 0x103",
+      "0x105 and 0x107",
+      "0x104 and 0x106"
+    ],
+    "feedback": [
+      "Those are odd lanes of the first word. The second word starts at 0x104.",
+      "Those lanes would require 0xA, not 0x5.",
+      "Bits 0 and 2 of 0x5 select offsets 0 and 2 from the second word’s base."
+    ],
+    "correct": 2
+  },
+  "fabric/axi-downsize": {
+    "prompt": "If the word at 0x20C returns DECERR, what is offered at edge 6?",
+    "answers": [
+      "SLVERR, LAST=0",
+      "DECERR, LAST=0",
+      "DECERR, LAST=1"
+    ],
+    "feedback": [
+      "Remembering only the first error would miss the higher-priority decode error.",
+      "DECERR dominates SLVERR within the first group. Another wide beat is still owed.",
+      "The decode error changes status, not the original two-beat length."
+    ],
+    "correct": 1
+  },
+  "fabric/axi-crossbar": {
+    "prompt": "If X remains stalled at edge 3 and becomes ready at 4, who takes its first two handshakes?",
+    "answers": [
+      "B then C",
+      "A then B",
+      "B then A"
+    ],
+    "feedback": [
+      "B keeps the stalled offer. C arrived at 0, earlier than A at 3, so C wins next.",
+      "Alphabetic priority only breaks age ties. It cannot preempt an offered address.",
+      "After B transfers, C still has the older waiting request."
+    ],
+    "correct": 0
+  },
+  "coherence/shared": {
+    "prompt": "Suppose P0 had evicted its clean copy before Rd1. With no other holder and an exclusive-on-first-read policy, what does P1 receive?",
+    "answers": [
+      "S with 37",
+      "E with 37",
+      "M with 37"
+    ],
+    "feedback": [
+      "Shared would be needed if a peer retained a copy. No peer remains in this case.",
+      "Home has the clean word, and the first reader can hold it exclusively.",
+      "A read of clean backing data has not modified the line."
+    ],
+    "correct": 1
+  },
+  "coherence/upgrade": {
+    "prompt": "If Ack1 arrives one event after Inv1 instead of after two Waits, when does P0 first hold 28?",
+    "answers": [
+      "At Wr0",
+      "At Inv1",
+      "At the earlier Ack1"
+    ],
+    "feedback": [
+      "Wr0 captures the operand but another readable copy still exists.",
+      "P1 has discarded its copy, but confirmation has not reached P0.",
+      "The grant follows the acknowledgment, not a fixed number of Wait events."
+    ],
+    "correct": 2
+  },
+  "coherence/intervention": {
+    "prompt": "If Wr0 were omitted, which word would this same dirty Fill deliver to P1 and home?",
+    "answers": [
+      "42 to both",
+      "17 to both",
+      "42 only to P1"
+    ],
+    "feedback": [
+      "The initial Modified copy is newer than home even without the second store.",
+      "Home is stale before the intervention and cannot supply this read.",
+      "That would leave home stale with only Shared copies. This model refreshes home at Fill."
+    ],
+    "correct": 0
+  },
+  "coherence/false-sharing": {
+    "prompt": "Move y to 0x103C instead, still aligned to four bytes. How many handoffs occur in the same six stores?",
+    "answers": [
+      "Zero",
+      "Five",
+      "Six"
+    ],
+    "feedback": [
+      "0x103C starts the last word of the original line, not the next line.",
+      "The bytes at offsets 60–63 still belong to the 0x1000 line, so every change of writer transfers it.",
+      "There are six stores but the first obtains a line from home, not another writer."
+    ],
+    "correct": 1
+  },
+  "coherence/directory": {
+    "prompt": "If Ack3 returned first instead, which Owed mask would remain after that one acknowledgment?",
+    "answers": [
+      "1000",
+      "0100",
+      "0001"
+    ],
+    "feedback": [
+      "That leaves agent 3 outstanding, which is the result of receiving Ack0 first.",
+      "Bit 2 identifies the requester. It was never an invalidation target.",
+      "Clearing bit 3 of 1001 leaves only agent 0 to confirm."
+    ],
+    "correct": 2
+  },
+  "noc/flits": {
+    "prompt": "If Ready stayed low at edge 6, what would Cross and Saved show in that column?",
+    "answers": [
+      "T83, free",
+      "No transfer, P2",
+      "No transfer, P3"
+    ],
+    "feedback": [
+      "That requires an accepted tail. With Ready low, the source must keep offering it.",
+      "The tail is still pending, so the open packet retains P2.",
+      "The low bits of 0x83 are payload. Only a head can choose a new port."
+    ],
+    "correct": 1
+  },
+  "noc/virtual-channels": {
+    "prompt": "If a fresh packet on input C offered a head at edge 4, what could cross?",
+    "answers": [
+      "C’s head on VC0",
+      "B’s head on VC1",
+      "Neither head"
+    ],
+    "feedback": [
+      "VC0 has been free since C’s earlier tail. A still owns VC1, so only the new VC0 head is eligible.",
+      "Priority applies after the VC test. A has not sent its tail yet.",
+      "A holds only VC1. Its reservation does not block a free VC0 from using the link."
+    ],
+    "correct": 0
+  },
+  "noc/vc-credits": {
+    "prompt": "If A2 were waiting at edge 6, when could it first use the slot vacated by A1?",
+    "answers": [
+      "Edge 5",
+      "Edge 6",
+      "Edge 7"
+    ],
+    "feedback": [
+      "The pop at 5 only launches the credit. B1 also takes that edge’s link slot.",
+      "The return arrives at 6, but the grant uses the opening count of zero.",
+      "C0 rises after 6. At 7 the opening balance is one and the link is available."
+    ],
+    "correct": 2
+  },
+  "noc/head-of-line": {
+    "prompt": "If east also stayed open at 5, which packets would leave the FIFO and the VOQs at that edge?",
+    "answers": [
+      "B and D",
+      "B and C",
+      "C and C"
+    ],
+    "feedback": [
+      "B is the FIFO head. D is ready too, but it would lose the VOQ tie to eastbound C.",
+      "The FIFO still has B first. The split scheduler sees C and D and picks eastbound C.",
+      "Only the split design can pick C over B. The single FIFO must first retire B."
+    ],
+    "correct": 1
+  },
+  "noc/wormhole": {
+    "prompt": "Suppose S paused again at edge 6. Which locks would be set just after that edge?",
+    "answers": [
+      "Lock12 and Lock2S",
+      "All three",
+      "Only Lock2S"
+    ],
+    "feedback": [
+      "D2 would stay in R2, trapping T in R1. Neither remaining output could pass the tail.",
+      "T already crossed Hop01 at 5. A later stall cannot reacquire that output.",
+      "Lock12 cannot clear until T enters R2. D2 still occupies its only slot."
+    ],
+    "correct": 0
+  },
+  "cache/write-allocate": {
+    "prompt": "With the same fill and address, what would BE = 10 and WDATA = CD00 return on the first load?",
+    "answers": [
+      "12CD",
+      "CD34",
+      "CD00"
+    ],
+    "feedback": [
+      "That would replace the lower byte. Bit 1 selects address 0043.",
+      "CD replaces 12 in the high byte of 1234. The low byte 34 survives.",
+      "The zero in the disabled low lane cannot overwrite 34."
+    ],
+    "correct": 1
+  },
+  "cache/write-through": {
+    "prompt": "If READY first rises at edge 4 instead of 3, when can the waiting second store first enter this buffer?",
+    "answers": [
+      "Edge 3",
+      "Edge 5",
+      "Edge 4"
+    ],
+    "feedback": [
+      "The sole entry still holds the unaccepted high byte. This buffer cannot coalesce the writes.",
+      "A registered output delays transmission of the next entry, not its admission on the drain edge.",
+      "The first offer transfers at edge 4, freeing space for the low-byte store on that same edge."
+    ],
+    "correct": 2
+  },
+  "cache/refill": {
+    "prompt": "Defer subsequent hits until after the waiting reply. If RR also stays low at edge 4 and then stays high, when does the waiting load receive 3A5B?",
+    "answers": [
+      "Edge 7",
+      "Edge 5",
+      "Edge 6"
+    ],
+    "feedback": [
+      "Beat 2 transfers at 5, beat 3 at 6, and the pending load reads the complete line at 7.",
+      "This is when the requested word arrives, but the last position is still missing.",
+      "This is the installation edge. The saved load reads the installed line one edge later."
+    ],
+    "correct": 0
+  },
+  "cache/nonblocking": {
+    "prompt": "Suppose the first reply at edge 3 is T0 carrying A55A1234 instead. Which destination wakes and which line still waits?",
+    "answers": [
+      "R5 gets 1234; 0300 waits",
+      "R5 gets A55A; 0300 waits",
+      "R8 gets A55A; 0200 waits"
+    ],
+    "feedback": [
+      "The ID is right, but 0202 selected the upper word, not the lower one.",
+      "T0 remembers offset 2 and R5. The record for T1 is untouched.",
+      "R8 belongs to T1. Only a T1 response can free its slot."
+    ],
+    "correct": 1
+  },
+  "cache/forward": {
+    "prompt": "If S1 also enabled both bytes and carried 77AA, where would the edge 3 load get its bytes?",
+    "answers": [
+      "Both from S1",
+      "High from S0, low from S1",
+      "Both from S2"
+    ],
+    "feedback": [
+      "S1 would be the youngest 0060 writer for both bytes. The result would be 77AA.",
+      "That split applies only while S1 leaves the high byte disabled.",
+      "S2 is younger but targets 0062, not either byte of the requested word."
+    ],
+    "correct": 0
+  },
+  "serial/flash-program": {
+    "prompt": "What should advance the controller from polling to array readback?",
+    "answers": [
+      "The last bit of 3C",
+      "SR1 bit 0 reads zero",
+      "WEL becomes one"
+    ],
+    "feedback": [
+      "The following deselection only starts the self-timed work.",
+      "The second status reply reports ready. The data comparison is still ahead.",
+      "That permits a program before any data has been sent."
+    ],
+    "correct": 1
+  },
+  "serial/qspi-read": {
+    "prompt": "By the end of rise 43, which complete bytes has the receive shifter assembled in this read?",
+    "answers": [
+      "Two bytes",
+      "No complete byte",
+      "A5 only"
+    ],
+    "feedback": [
+      "The low half of 3C is not sampled until rise 44.",
+      "Rises 41 and 42 already supplied eight bits.",
+      "The shifter also holds 0011, but that is just the upper half of the next byte."
+    ],
+    "correct": 2
+  },
+  "serial/i2c-write": {
+    "prompt": "At the end of clock 18, what state has the target accepted?",
+    "answers": [
+      "Ptr = 03, register = 00",
+      "Ptr = 03, register = 03",
+      "Ptr = 03, register = 7C"
+    ],
+    "feedback": [
+      "Only the destination index has arrived. The payload will follow.",
+      "The second byte is an index, not the register contents.",
+      "The payload is accepted nine clocks later."
+    ],
+    "correct": 0
+  },
+  "serial/i2c-recovery": {
+    "prompt": "If SDA is still low at the ninth recovery rise with C released, what can the controller conclude?",
+    "answers": [
+      "The bus is free",
+      "Bus clear failed",
+      "A NACK was sampled"
+    ],
+    "feedback": [
+      "Nine clocks are a recovery budget, not proof that the shared line rose.",
+      "Report the stuck line. A STOP cannot be observed while a device holds SDA low; reset or power recovery is a separate system policy.",
+      "A NACK requires SDA high during that ninth high phase."
+    ],
+    "correct": 1
+  },
+  "serial/i2c-ten-bit": {
+    "prompt": "Who can pull SDA low for ACK3 after F5?",
+    "answers": [
+      "Both A and B",
+      "Controller C",
+      "Only A"
+    ],
+    "feedback": [
+      "Both matched F4, but B did not match the second byte AB.",
+      "C sent the header and must release SDA for the addressed receiver.",
+      "The saved full match qualifies A to answer the read header."
+    ],
+    "correct": 2
+  },
+  "firmware/level": {
+    "prompt": "Suppose Cause falls at 3 and stays low through completion at 4. Which run has a new request at 4?",
+    "answers": [
+      "Level only",
+      "Neither",
+      "Both"
+    ],
+    "feedback": [
+      "A level gateway tests the current level on completion. Its earlier high is not enough.",
+      "Both original requests were claimed. Completion sees a low level and no rising edge.",
+      "Completion releases the gateways; it does not itself supply a trigger."
+    ],
+    "correct": 1
+  },
+  "firmware/pending": {
+    "prompt": "If Enable changes to 0x05 just after the read at 4, what remains after the saved acknowledgment at 5?",
+    "answers": [
+      "0x00, IRQ low",
+      "0x04, IRQ low",
+      "0x04, IRQ high"
+    ],
+    "feedback": [
+      "The write uses the earlier enabled subset, not every bit visible at write time.",
+      "Bit 2 does survive, but the new Enable now passes it to IRQ.",
+      "The saved write still clears only bit 0. Bit 2 remains set and is now enabled."
+    ],
+    "correct": 2
+  },
+  "firmware/priority": {
+    "prompt": "If both priorities were 3 at the first claim, which ID would the PLIC return?",
+    "answers": [
+      "2",
+      "5",
+      "0"
+    ],
+    "feedback": [
+      "With equal priority, the smaller source ID wins. A would remain pending.",
+      "The larger priority wins, not the larger ID. Here the priorities tie.",
+      "A tie has a deterministic winner. Zero would mean no claimable interrupt."
+    ],
+    "correct": 0
+  },
+  "firmware/coalescing": {
+    "prompt": "If another frame completes at 14 in the second batch, when does IRQ first rise for that batch?",
+    "answers": [
+      "14 µs",
+      "16 µs",
+      "24 µs"
+    ],
+    "feedback": [
+      "That brings Batch to two, below four, at an age of only eight.",
+      "The oldest frame still dates from 6. At 16 the timer wins with two queued frames.",
+      "That would restart the timer at 14. This interval is anchored to the first frame."
+    ],
+    "correct": 1
+  },
+  "firmware/polling": {
+    "prompt": "With the same finish and polling schedule, suppose the mask instead drops at 6. Which response comes first?",
+    "answers": [
+      "Polling at 8",
+      "Handler at 6",
+      "Tie at 8"
+    ],
+    "feedback": [
+      "The read is still at 8, but the shorter mask brings handler entry forward to the same step.",
+      "The CPU accepts at 6. Two more steps are needed before the first handler instruction.",
+      "Acceptance at 6 plus two steps gives entry at 8, matching the first read of 1."
+    ],
+    "correct": 2
+  },
+  "iommu/ats-range": {
+    "prompt": "If only pages 42 and 43 changed, what smallest single request would cover them?",
+    "answers": [
+      "Two pages at 42000",
+      "Four pages at 40000",
+      "One page at 42000"
+    ],
+    "feedback": [
+      "42 is even, so the aligned pair covers 42000 through 43FFF.",
+      "That covers both, but an aligned pair now suffices.",
+      "A single 4 KiB page ends at 42FFF, short of 43."
+    ],
+    "correct": 0
+  },
+  "iommu/pri-window": {
+    "prompt": "Immediately after sending page 61, how many reservations does 08 hold and how many messages has it sent?",
+    "answers": [
+      "Two held, two sent",
+      "Three held, three sent",
+      "Three held, two sent"
+    ],
+    "feedback": [
+      "The reservation for 62 was taken at admission, not at issue.",
+      "Page 62 has a reservation but is still waiting its turn.",
+      "Pages 60 and 61 are out; one reserved request remains to send."
+    ],
+    "correct": 2
+  },
+  "iommu/demand-page": {
+    "prompt": "Just after A retries, which operation can the pager perform for B without another storage read?",
+    "answers": [
+      "Reuse A’s group response",
+      "Publish B’s 71 → D8 leaf",
+      "Copy A’s offset 024"
+    ],
+    "feedback": [
+      "A:05 retires only A’s group, even though the numerical index matches.",
+      "B is authorized and the file page is resident. Its own mapping can now precede B:05.",
+      "The shared object identifies a page; B’s job still names byte 08C within it."
+    ],
+    "correct": 1
+  },
+  "iommu/bare": {
+    "prompt": "After the trace, a Bare write puts 99 at 3020. What does a 1LVL read of 3020 return?",
+    "answers": [
+      "99",
+      "31",
+      "C7"
+    ],
+    "feedback": [
+      "The new write changed physical 3020, not the mapped target.",
+      "That was the earlier value at physical 3020; the mapped read never targeted it.",
+      "Page 3 still selects frame A. The last write at A020 was C7."
+    ],
+    "correct": 2
+  },
+  "iommu/context-cache": {
+    "prompt": "Immediately after Fence, where is the new tag for device 12 in this model?",
+    "answers": [
+      "Only in the memory leaf",
+      "In both memory and DC12",
+      "In device 19’s slot"
+    ],
+    "feedback": [
+      "Invalidation removed the cached copy; there is no prefetch on fence completion.",
+      "The first resumed read, not the fence, refills the slot.",
+      "DID selects a context, not an alternate location for the updated tag."
+    ],
+    "correct": 0
+  },
+  "pcie/completion-boundary": {
+    "prompt": "If the Root Complex combines just the first two pieces, what does the first CplD report?",
+    "answers": [
+      "19 DW, Byte Count 75",
+      "19 DW, Byte Count 109",
+      "16 DW, Byte Count 109"
+    ],
+    "feedback": [
+      "75 is the useful part of this payload. The first Byte Count must include the remaining 34 too.",
+      "The payload runs from the DW at 0x1034 up to 0x1080: 76 bytes including a pad. All 109 requested bytes are due at its start.",
+      "Sixteen DW cover the middle interval alone. The offset first interval adds three DW."
+    ],
+    "correct": 1
+  },
+  "pcie/tag-namespaces": {
+    "prompt": "After position 6, the next 16-DW CplD has RID 0400, Tag 05, Lower 0x40 and Byte Count 64. What is its first address, and how many bytes remain for (A, B) afterward?",
+    "answers": [
+      "0x2140; (64, 0)",
+      "0x2240; (0, 64)",
+      "0x2140; (0, 0)"
+    ],
+    "feedback": [
+      "RID 0400 selects B. Its first 64 bytes advanced 0x2100 to 0x2140. This payload consumes B’s last 64 bytes and leaves A untouched.",
+      "That would be the result for RID 0300. The shared Lower value cannot select A’s address.",
+      "The address belongs to B, but one 64-byte payload cannot satisfy both reads. A still needs its second fragment."
+    ],
+    "correct": 0
+  },
+  "pcie/msi": {
+    "prompt": "If the first Grant moves one position earlier and all other inputs stay fixed, what is transmitted there?",
+    "answers": [
+      "MWr FEE02000 ← 00000045",
+      "An Assert_INTx message",
+      "A request to read an MSI-X table"
+    ],
+    "feedback": [
+      "The event was already queued. The earlier grant commits that pair and frees the entry.",
+      "This enabled MSI source signals by a memory write, not the legacy assertion mechanism.",
+      "The MSI capability already supplied both values. No MSI-X table participates."
+    ],
+    "correct": 0
+  },
+  "pcie/switch-routing": {
+    "prompt": "If the root uses Tag 12 instead of 06 for its first read, which ports carry that read and its reply out of the switch?",
+    "answers": [
+      "D3 then U",
+      "D4 then U",
+      "D4 then D3"
+    ],
+    "feedback": [
+      "D3 decodes 0x800xxxxx. Changing a tag does not move 0x80100024 into that window.",
+      "The request still hits D4 and the reply still targets bus 00. Only the root’s matching key changes.",
+      "A completion targets the requester, not the branch that answered the other read."
+    ],
+    "correct": 1
+  },
+  "pcie/power-budget": {
+    "prompt": "If RP advertises 010 instead of 011 and all other fields stay fixed, what is the final root-facing test?",
+    "answers": [
+      "4 us, keep",
+      "10 us, drop",
+      "6 us, keep"
+    ],
+    "feedback": [
+      "Both ends now decode to 4, but reaching this link still crosses two switches.",
+      "The two exit values are not summed. Take their maximum before adding the switch allowance.",
+      "max(4, 4) + 2 = 6 microseconds. The root-facing link now fits the 8-microsecond budget."
+    ],
+    "correct": 2
+  },
+  "coherence/snoop-filter": {
+    "prompt": "After C1 returns Miss, which peer still needs a probe?",
+    "answers": [
+      "None",
+      "C3",
+      "C0 and C2"
+    ],
+    "feedback": [
+      "A negative reply excludes only C1. Bit 3 is still pending.",
+      "Bit 3 was possible at lookup and has not yet answered.",
+      "Their bits were clear in a filter that covers every resident tag."
+    ],
+    "correct": 1
+  },
+  "coherence/read-unique": {
+    "prompt": "With CR and both CD beats finished but only one R beat accepted, what can this cache do?",
+    "answers": [
+      "Store immediately",
+      "Pulse RACK",
+      "Keep 32 bytes pending"
+    ],
+    "feedback": [
+      "The chosen fill policy still lacks the upper 32 bytes.",
+      "RACK cannot precede the cycle after the last R handshake.",
+      "Only one R transfer has reached the requester. Wait for the second before installation."
+    ],
+    "correct": 2
+  },
+  "coherence/snoop-channels": {
+    "prompt": "What has crossed the interface by the end of edge 4 for B?",
+    "answers": [
+      "One CD beat, no CR",
+      "CR and one CD beat",
+      "Only the AC request"
+    ],
+    "feedback": [
+      "CDREADY accepts C4; CRREADY holds off the response.",
+      "CRVALID is high but its own READY is low.",
+      "A pending CR does not block an independently accepted CD beat."
+    ],
+    "correct": 0
+  },
+  "coherence/chi-read": {
+    "prompt": "Immediately after DataID 10, what is still due?",
+    "answers": [
+      "A separate Comp on RSP",
+      "Sixteen bytes on DAT",
+      "A CompAck from R2"
+    ],
+    "feedback": [
+      "The selected Home path already carries the completion in CompData.",
+      "Mask 1000 names the remaining slot 11. It covers 0x4070 through 0x407F.",
+      "ExpCompAck is zero and the read payload is not yet complete."
+    ],
+    "correct": 1
+  },
+  "coherence/chi-retry": {
+    "prompt": "Just after the first grant at position 3, which read may R2 retry?",
+    "answers": [
+      "A, because it saw RetryAck",
+      "B, because type 5 arrived",
+      "Neither read"
+    ],
+    "feedback": [
+      "A needs a type 3 grant from H7. Two free REQ link credits cannot substitute.",
+      "The grant has no transaction association. B still needs its own RetryAck.",
+      "A lacks the right credit and B lacks RetryAck. Save the type 5 credit."
+    ],
+    "correct": 2
+  },
+  "chiplets/cxl-cache": {
+    "prompt": "If the response is delayed after the probe, what does the host retain?",
+    "answers": [
+      "Q7 and no write permission",
+      "Permission and a new byte",
+      "A request for dirty data"
+    ],
+    "feedback": [
+      "Yes. The device is already in I, but the host still needs the matching reply.",
+      "Neither follows from a remote lookup. The host must receive the reply, then perform its store.",
+      "The device held a clean copy. No modified data needs to come back."
+    ],
+    "correct": 0
+  },
+  "chiplets/cxl-mem": {
+    "prompt": "Immediately after position 3, which tag-to-address entries are live?",
+    "answers": [
+      "T8 → 0x1040 only",
+      "T5 → 0x1000; T8 → 0x1080",
+      "T5 → 0x1080; T8 → 0x1000"
+    ],
+    "feedback": [
+      "That binding retired with the first MemData. The original T5 is still outstanding.",
+      "Correct. The second use of T8 starts after the first response freed it.",
+      "The new address uses T8. The older read retains the T5 it was issued with."
+    ],
+    "correct": 1
+  },
+  "chiplets/hdm": {
+    "prompt": "Which target and local address would an access to HPA 960 select?",
+    "answers": [
+      "A:448",
+      "B:192",
+      "B:448"
+    ],
+    "feedback": [
+      "The local address is right, but 960 is in odd stripe 3. That selects B.",
+      "192 is only the offset within stripe 3. Include B’s previous 256-byte stripe.",
+      "Yes. Stripe 3 selects B, and local row 1 plus 192 bytes gives DPA 448."
+    ],
+    "correct": 2
+  },
+  "chiplets/ucie-flit": {
+    "prompt": "If Ready stays low for one extra edge while D is offered, what is visible just after edge 6?",
+    "answers": [
+      "ABC buffered, no flit emitted",
+      "ABCD emitted, buffer empty",
+      "AB buffered, C discarded"
+    ],
+    "feedback": [
+      "Correct. Three accepted slices occupy 192 bytes. D must remain available for a later edge.",
+      "D being visible is insufficient. The fourth slice still needs a handshake.",
+      "C was accepted at edge 4. A later stall does not undo that transfer."
+    ],
+    "correct": 0
+  },
+  "chiplets/ucie-retry": {
+    "prompt": "Just after B passes at position 7, which states coexist?",
+    "answers": [
+      "B released; receiver expects C",
+      "B retained; receiver expects C",
+      "B retained; receiver expects B"
+    ],
+    "feedback": [
+      "The receiver has moved on, but the sender has not yet processed AckB.",
+      "Yes. Delivery advances the receive side before feedback reaches the transmit side.",
+      "That describes the rejection. The successful replay has already delivered blue."
+    ],
+    "correct": 1
+  },
+  "boardbus/wishbone-read": {
+    "prompt": "If the target adds one more wait before ACK, when does Result first contain 0x6B31?",
+    "answers": [
+      "Edge 3",
+      "Edge 4",
+      "Edge 5"
+    ],
+    "feedback": [
+      "With the extra wait, edge 3 still samples ACK low. The address alone cannot qualify data.",
+      "Right. The master keeps the request active through edge 4 and captures the word on that ACK.",
+      "Edge 5 would show the released bus. The register updates on the preceding ACK edge."
+    ],
+    "correct": 1
+  },
+  "boardbus/wishbone-pipeline": {
+    "prompt": "Suppose the master also offers 0x12 at edge 4. With the same stall policy and first ACK, what is Open just after that edge?",
+    "answers": [
+      "Two",
+      "Three",
+      "One"
+    ],
+    "feedback": [
+      "Two would require accepting the new read as the first retires. Edge 4 is the blocked edge after the take at 3.",
+      "The new offer is stalled, and the old ACK still counts. An asserted STB alone adds nothing.",
+      "Yes. STALL blocks 0x12, not the reply for 0x10. The count is 2 + 0 − 1 = 1."
+    ],
+    "correct": 2
+  },
+  "boardbus/wishbone-retry": {
+    "prompt": "If the master instead waits for three idle edges after RTY at edge 2, when does attempt two start?",
+    "answers": [
+      "Edge 6",
+      "Edge 5",
+      "Edge 7"
+    ],
+    "feedback": [
+      "Correct. Edges 3, 4 and 5 are idle. Edge 6 can present 0x38 again.",
+      "That would leave only edges 3 and 4 idle. The RTY edge itself was active.",
+      "With three idle edges, edge 7 is the second active edge of the new attempt, when ACK would arrive."
+    ],
+    "correct": 0
+  },
+  "boardbus/tilelink-get": {
+    "prompt": "If the host had D ready high continuously, which edge would deliver the word?",
+    "answers": [
+      "Edge 1",
+      "Edge 3",
+      "Edge 5"
+    ],
+    "feedback": [
+      "That handshake sends the Get. It carries the address and byte selection, not the read result.",
+      "Yes. The device first offers the reply two edges after acceptance; a ready host takes it immediately.",
+      "That is the capture with the two blocked D edges shown. An always-ready host removes both waits."
+    ],
+    "correct": 1
+  },
+  "boardbus/tilelink-put": {
+    "prompt": "If the host lowers D ready for edge 5 only, what happens when it raises ready at edge 6?",
+    "answers": [
+      "The device writes again",
+      "The host takes AccessAckData",
+      "The host takes AccessAck 6/2"
+    ],
+    "feedback": [
+      "The write was tied to A at edge 3. A held D reply cannot trigger another write.",
+      "Backpressure changes the transfer edge, not the response opcode. PutFullData has no readback payload.",
+      "Correct. The device holds the same dataless reply until edge 6. The word has not changed since edge 3."
+    ],
+    "correct": 2
+  },
+  "networking/mac-frame": {
+    "prompt": "For 45 client bytes with the same header, how many pad bytes must the MAC insert?",
+    "answers": [
+      "None",
+      "One",
+      "Five"
+    ],
+    "feedback": [
+      "The four FCS bytes would bring 14 + 45 only to 63. One more byte is required.",
+      "The payload and pad together need 46 bytes. One zero byte makes the pre-FCS count 60.",
+      "Five would bring the count to 64 before the FCS, counting its four bytes twice."
+    ],
+    "correct": 1
+  },
+  "networking/pause": {
+    "prompt": "Keep the two-quanta load at zero. If a second, zero-quanta PAUSE takes effect at 768, when does B start?",
+    "answers": [
+      "At 768",
+      "At 864",
+      "At 1,024"
+    ],
+    "feedback": [
+      "Zero replaces the remaining pause time with zero. A and its gap are already finished.",
+      "Releasing PAUSE does not impose another 96-bit gap. The previous gap ended at 256.",
+      "That is the original expiry with no update. An accepted zero is different from no update."
+    ],
+    "correct": 0
+  },
+  "networking/mii": {
+    "prompt": "The next enabled samples are 2 then B. Which source-address byte does the monitor emit?",
+    "answers": [
+      "0x2B",
+      "0xB0",
+      "0xB2"
+    ],
+    "feedback": [
+      "That puts the first nibble in bits 7:4. This MII sends the low half first.",
+      "B supplies the upper half, but the saved lower half is 2, not zero.",
+      "Keep 2 in bits 3:0 and shift B left four places before combining."
+    ],
+    "correct": 2
+  },
+  "networking/rgmii": {
+    "prompt": "On a later clean transfer, TXD is E on the rise and 1 on the fall, with TX_CTL high on both. What is recovered?",
+    "answers": [
+      "0xE1, ER=0",
+      "0x1E, ER=0",
+      "0x1E, ER=1"
+    ],
+    "feedback": [
+      "The control decode is right, but E belongs in the low half.",
+      "The rising E is the low nibble. Equal control samples give zero error, and the first high enables the byte.",
+      "A high falling control sample means EN XOR ER is one. With EN already one, ER must be zero."
+    ],
+    "correct": 1
+  },
+  "networking/xgmii": {
+    "prompt": "If only lane 0 holds the last FCS byte, with Terminate next and Idle in every remaining lane, what is TXC[3:0]?",
+    "answers": [
+      "1110",
+      "0001",
+      "0010"
+    ],
+    "feedback": [
+      "Bit 0 stays clear for the FCS byte. Bits 1, 2 and 3 mark Terminate, Idle and Idle.",
+      "This would mark only lane 0 as control, the opposite of the required data/control split.",
+      "Bit 1 does mark Terminate, but the two Idle characters also need their control bits set."
+    ],
+    "correct": 0
+  },
+  "media/line": {
+    "prompt": "If only the front porch grows to two clocks, where does HSYNC rise and how long is a line?",
+    "answers": [
+      "X = 5; 9 clocks",
+      "X = 6; 8 clocks",
+      "X = 6; 9 clocks"
+    ],
+    "feedback": [
+      "The total grows, but the extra clock comes before sync, so the rising edge must move too.",
+      "Keeping eight clocks would require shortening a different region by one clock.",
+      "Four active plus two front-porch clocks place sync at 6. Add two sync clocks and one back porch for nine."
+    ],
+    "correct": 2
+  },
+  "media/exposure": {
+    "prompt": "If A’s output delay grows from two to four ticks, when does integration end and when does A first qualify D0?",
+    "answers": [
+      "End 6; D0 at 10",
+      "End 8; D0 at 10",
+      "End 6; D0 at 9"
+    ],
+    "feedback": [
+      "The trigger and exposure still give 1 + 5 = 6. Only the output moves, to 6 + 4 = 10.",
+      "This extends integration by two ticks. The changed delay is downstream of the exposure timer.",
+      "Tick 9 is the fourth waiting interval, not its end. Count four whole intervals from tick 6."
+    ],
+    "correct": 0
+  },
+  "media/short-packet": {
+    "prompt": "A Frame Start carries short-data bytes 05 then 02. What follows its checked ECC?",
+    "answers": [
+      "517 payload bytes",
+      "The next packet’s Data ID",
+      "Two CRC bytes"
+    ],
+    "feedback": [
+      "0x0205 is 517, but FS uses that number as a frame label, not a word count.",
+      "The frame number is 0x0205. After byte four this packet has neither a payload nor a footer.",
+      "A payload CRC belongs to a long packet. ECC is the final byte of this short packet."
+    ],
+    "correct": 1
+  },
+  "media/long-packet": {
+    "prompt": "For eight RAW10 pixels in one unpadded long packet, what are WC and total packet size?",
+    "answers": [
+      "WC 8; total 14 bytes",
+      "WC 16; total 16 bytes",
+      "WC 10; total 16 bytes"
+    ],
+    "feedback": [
+      "Eight is the pixel count. Each group of four needs a fifth byte for its low bits.",
+      "Sixteen includes the header and footer. Neither belongs in WC.",
+      "Two groups use ten payload bytes. Add one four-byte header and one two-byte footer."
+    ],
+    "correct": 2
+  },
+  "media/virtual-channel": {
+    "prompt": "If the VC1 packet at position 6 arrives just before VC0’s Frame End instead, where does it write?",
+    "answers": [
+      "0x2004",
+      "0x2000",
+      "0x1008"
+    ],
+    "feedback": [
+      "VC1 already has one four-byte line. Moving a VC0 marker does not change that offset.",
+      "This is the base for a new VC1 frame. No new VC1 Frame Start has arrived.",
+      "That is the address after two VC0 lines. The top bits of 0x6A select VC1 instead."
+    ],
+    "correct": 0
+  },
+  "usb/reset": {
+    "prompt": "After the first four recovery frames, what can the host rely on?",
+    "answers": [
+      "A reply at address 5",
+      "Another 6 ms of recovery is due",
+      "An immediate reply at address 0"
+    ],
+    "feedback": [
+      "Reset discarded the old address; recovery does not restore it.",
+      "Four 1 ms frames used 4 ms of the 10 ms recovery interval.",
+      "The register is zero, but responses during recovery are not guaranteed."
+    ],
+    "correct": 1
+  },
+  "usb/control": {
+    "prompt": "After the host ACKs the descriptor prefix, which packet comes next?",
+    "answers": [
+      "IN to 5:0",
+      "Device DATA0",
+      "OUT to 5:0"
+    ],
+    "feedback": [
+      "The host already has wLength bytes. A full packet need not be followed by an extra IN here.",
+      "The device cannot start another transaction and has no remaining requested bytes.",
+      "The host starts the opposite-direction status transaction with an OUT token."
+    ],
+    "correct": 2
+  },
+  "usb/bulk-out": {
+    "prompt": "What does the endpoint do when the second DATA0 arrives intact?",
+    "answers": [
+      "ACK without writing",
+      "Write 0x31 and ACK",
+      "NAK until DATA1 arrives"
+    ],
+    "feedback": [
+      "The PID is the previous sequence number. A second ACK lets the host catch up without duplicating the byte.",
+      "An intact payload is not sufficient: new data must also match the endpoint’s expected PID.",
+      "A NAK would leave the host retrying DATA0. A duplicate is acknowledged, not treated as backpressure."
+    ],
+    "correct": 0
+  },
+  "usb/interrupt": {
+    "prompt": "How long from the 0x2A arrival to the start of the IN that collects it?",
+    "answers": [
+      "0.10 ms",
+      "3.90 ms",
+      "4.00 ms"
+    ],
+    "feedback": [
+      "That is how late the report was for the previous poll, not the delay until the next one.",
+      "Subtract 0.10 ms from the 4.00 ms poll spacing. The result excludes response and software latency.",
+      "That is the spacing of two IN tokens. The event occurred after the first token."
+    ],
+    "correct": 1
+  },
+  "usb/isochronous": {
+    "prompt": "What should the host send for this endpoint in frame 22?",
+    "answers": [
+      "DATA1 with 0x1040 after OUT",
+      "DATA0 with 0x1030 after OUT",
+      "DATA0 with 0x1040 after OUT"
+    ],
+    "feedback": [
+      "The value is current, but full-speed isochronous OUT does not alternate data PIDs.",
+      "That would replay the missed interval. This source advances every frame without feedback.",
+      "The schedule advances by one setpoint, with no retry or data-toggle change."
+    ],
+    "correct": 2
+  },
+  "serial/uart-parity": {
+    "prompt": "With 0x87 in the same 8E1 format, what does RX carry at 9.5T and 10.5T, in order?",
+    "answers": [
+      "0 then 1",
+      "1 then 1",
+      "1 then 0"
+    ],
+    "feedback": [
+      "D7 adds a fourth data one, so parity is zero. Stop is still high.",
+      "That was the pair for 0x07. A high parity bit would bring the new count to five.",
+      "The parity slot comes first. A stop is always high in this logic convention."
+    ],
+    "correct": 0
+  },
+  "serial/oversample": {
+    "prompt": "If the timer continues unchanged, when does D3 commit?",
+    "answers": [
+      "Tick 65",
+      "Tick 72",
+      "Tick 73"
+    ],
+    "feedback": [
+      "Eight ticks after D2 commits is only half a bit. The voting window advances by sixteen.",
+      "This is the center of D3, but the third sample is still due.",
+      "D3 begins at tick 64. Its last voting phase is 9, so 64 + 9 = 73."
+    ],
+    "correct": 2
+  },
+  "serial/flow-control": {
+    "prompt": "If CTS_n returned low before slot 9 and stayed low, when could 0x39 start?",
+    "answers": [
+      "Slot 9",
+      "Slot 10",
+      "Slot 12"
+    ],
+    "feedback": [
+      "Slot 9 still belongs to the required stop of 0xA6.",
+      "The stop is complete at the left edge of slot 10. Permission is already present, so no idle slot is required.",
+      "The two idle slots are caused by the observed high input, not a mandatory recovery time."
+    ],
+    "correct": 1
+  },
+  "serial/can-stuff": {
+    "prompt": "Immediately after the stuff bit in slot 10, what are the wire run and the number of retained data bits?",
+    "answers": [
+      "Run 1, retained 9",
+      "Run 0, retained 9",
+      "Run 1, retained 10"
+    ],
+    "feedback": [
+      "The complementary zero begins a run but leaves the payload cursor still pointing at B6.",
+      "The inserted zero is already the first wire bit of the next run.",
+      "That would shift the inserted zero into the payload. The tenth retained bit is B6 in slot 11."
+    ],
+    "correct": 0
+  },
+  "serial/can-fd": {
+    "prompt": "How long from the start of the CRC delimiter to the end of the ACK slot, excluding the ACK delimiter?",
+    "answers": [
+      "1000 ns",
+      "2500 ns",
+      "2800 ns"
+    ],
+    "feedback": [
+      "That prices both bits at the data rate, ignoring the return at the delimiter sample.",
+      "ACK is 2000 ns, but the delimiter does not keep its 100 ns fast tail.",
+      "The delimiter costs 400 + 400 ns. Add a full 2000 ns nominal ACK."
+    ],
+    "correct": 2
+  },
+  "peripherals/timer": {
+    "prompt": "With PSC changed to 2 before startup and ARR still 2, how many source clocks separate pulses?",
+    "answers": [
+      "6 clocks",
+      "9 clocks",
+      "12 clocks"
+    ],
+    "feedback": [
+      "That keeps the old divide-by-two setting. PSC = 2 divides by three.",
+      "Three source clocks per tick times the three states 2, 1 and 0 gives nine clocks.",
+      "That adds a fourth counter tick. The underflow edge already performs the reload."
+    ],
+    "correct": 1
+  },
+  "peripherals/watchdog": {
+    "prompt": "If tick 7 only acknowledged the first warning and no service arrived, when would ResetReq rise?",
+    "answers": [
+      "Tick 8",
+      "Tick 13",
+      "Tick 15"
+    ],
+    "feedback": [
+      "Acknowledgement changes only Pending. Age would advance from 6 to 7 to 8.",
+      "This is the second bark in the trace, which depends on a successful service at tick 7.",
+      "That deadline requires a count clear at tick 7, not a status clear."
+    ],
+    "correct": 0
+  },
+  "peripherals/pwm": {
+    "prompt": "If the write at CNT = 4 programmed 2 instead, how many high ticks would the first and second periods contain?",
+    "answers": [
+      "2 then 2",
+      "3 then 3",
+      "3 then 2"
+    ],
+    "feedback": [
+      "The first pulse has already lasted three ticks before the write arrives.",
+      "The threshold changes at rollover, and equality at 2 is low in the second period.",
+      "The current period keeps 3. After the transfer only counts 0 and 1 are high."
+    ],
+    "correct": 2
+  },
+  "peripherals/capture": {
+    "prompt": "If the first read moved to Counter = 02, what would software receive, and how old would the capture be?",
+    "answers": [
+      "02, zero ticks",
+      "FA, eight ticks",
+      "FA, seven ticks"
+    ],
+    "feedback": [
+      "02 is the live timer, not the value stored on the rising edge.",
+      "FA survives rollover. Counting six increments to 00 and two more to 02 gives eight.",
+      "Seven ticks is the original latency at 01. Moving the read one tick later adds one."
+    ],
+    "correct": 1
+  },
+  "peripherals/encoder": {
+    "prompt": "Starting from AB = 00 and Position = 0, what do samples 01 → 11 → 01 → 00 produce?",
+    "answers": [
+      "Position 0, flag clear",
+      "Position 4, flag clear",
+      "Position 0, flag set"
+    ],
+    "feedback": [
+      "Two forward edges are retraced by two reverse edges. Every move changes exactly one bit.",
+      "There are four edges, but the last two undo the first two.",
+      "A reversal is allowed. The move from 11 back to 01 changes just A."
+    ],
+    "correct": 0
+  },
+  "power/frequency": {
+    "prompt": "If the downshift clock reply slips from C9 to C11, what are v_cmd and f_cmd just after C10?",
+    "answers": [
+      "750 mV, 400 MHz",
+      "900 mV, 400 MHz",
+      "900 mV, 800 MHz"
+    ],
+    "feedback": [
+      "The clock command is lower, but the clock has not confirmed the change. Keep the higher rail requested.",
+      "The slower rate is requested throughout the wait. Only F permits the lower voltage request.",
+      "800 is still the confirmed rate. The outstanding command already asks for 400."
+    ],
+    "correct": 1
+  },
+  "power/dependency": {
+    "prompt": "With need_A low throughout and the same B request, when can A_en first fall after startup?",
+    "answers": [
+      "C7",
+      "C8",
+      "C10"
+    ],
+    "feedback": [
+      "This removes the child command, but the child has not acknowledged shutdown.",
+      "B_good has dropped after one low command. The off indication still needs two more.",
+      "C7, C8 and C9 supply the three lows. C10 samples B_off high with no remaining client."
+    ],
+    "correct": 2
+  },
+  "power/thermal": {
+    "prompt": "If C10 reads 80 °C instead of 79 and C11 still reads 82, what is issued after C11?",
+    "answers": [
+      "7",
+      "8",
+      "6"
+    ],
+    "feedback": [
+      "The trip persists. C10 is the next enabled hot edge and C11 is skipped, adding one to 6.",
+      "That would require recovery. Exactly 80 °C does not satisfy the below-80 rule.",
+      "Hot mode still admits alternate operations. C10 adds one even without recovery."
+    ],
+    "correct": 0
+  },
+  "power/brownout": {
+    "prompt": "If C7 reads 905 mV instead of 890, when does reset_n first return high after the trip?",
+    "answers": [
+      "C6",
+      "C8",
+      "C10"
+    ],
+    "feedback": [
+      "The first 910 clears the flag, but it is only the first high sample.",
+      "C6, C7 and C8 now read 910, 905 and 920. The third consecutive high releases reset.",
+      "That is the original release edge. The new C7 sample no longer breaks the run."
+    ],
+    "correct": 1
+  },
+  "power/always-on": {
+    "prompt": "At C7, which observation lets AON move from CLAMP to GATE?",
+    "answers": [
+      "The low drain_done level",
+      "A stopped local clock",
+      "The high clamp_active level"
+    ],
+    "feedback": [
+      "The clamp now forces that low. It is not a new response from the local block.",
+      "C7 still passes a local pulse. Stopping the next pulse is a result of this decision.",
+      "CLAMP already records a completed drain. The independent isolation acknowledgment is the remaining condition."
+    ],
+    "correct": 2
+  },
+  "logic/pipeline": {
+    "prompt": "Which value and tag accompany out valid at edge 5?",
+    "answers": [
+      "24, B",
+      "2, C",
+      "0, D"
+    ],
+    "feedback": [
+      "B launched at edge 2, so its result was available one edge earlier.",
+      "C launched at edge 3. Its sum of 129 doubles to 258, leaving 2 in the low byte.",
+      "D has reached the sum register at edge 5. Its output follows at edge 6."
+    ],
+    "correct": 1
+  },
+  "logic/fsm": {
+    "prompt": "Keep the first ack at edge 5. If the second request first raises start at edge 7, with finish at 8 and ack at 9, what does edge 6 show?",
+    "answers": [
+      "001, not accepted",
+      "010, accepted",
+      "100, not accepted"
+    ],
+    "feedback": [
+      "Edge 5 returns the controller to IDLE. Start is still low at edge 6, so the state holds and no job is accepted.",
+      "IDLE means the controller is ready, but acceptance also requires start. The second request arrives at edge 7.",
+      "The acknowledgement already cleared DONE at edge 5, independently of start."
+    ],
+    "correct": 0
+  },
+  "logic/moore-mealy": {
+    "prompt": "If level stays high at step 3 and through the rise at step 4, what settles just after that rise?",
+    "answers": [
+      "PULSE, Moore high",
+      "ARM, Mealy high",
+      "HIGH, both low"
+    ],
+    "feedback": [
+      "PULSE reports only the first sampled high. A further high moves the register on.",
+      "A sampled low is required to return to ARM. No such sample occurs here.",
+      "PULSE with level high selects HIGH. The new state satisfies neither output condition."
+    ],
+    "correct": 2
+  },
+  "logic/reorder": {
+    "prompt": "Keep the first three dispatches and writebacks, but omit U3. What can retire on edge 6?",
+    "answers": [
+      "U2 with 73",
+      "U0 with 86",
+      "All three results"
+    ],
+    "feedback": [
+      "Slot 2 finished first, but it is still behind both older instructions.",
+      "Before edge 6 the head is U0 and its done bit is set. Only that head can leave.",
+      "Mask 111 makes each instruction complete, but this retirement port removes only one per edge."
+    ],
+    "correct": 1
+  },
+  "logic/clock-mux": {
+    "prompt": "Move the selection request to step 7. Under the same falling-edge rule, when is the first B rise passed?",
+    "answers": [
+      "Step 9",
+      "Step 11",
+      "Step 13"
+    ],
+    "feedback": [
+      "A’s fall at step 6 preceded the request, so A still owns the output at step 9.",
+      "A releases on its fall at 10. Step 11 is the B fall that grants ownership, not a rise.",
+      "After the request, A falls at 10 and B falls at 11. The following B rise is at 13."
+    ],
+    "correct": 2
+  },
+  "firmware/start": {
+    "prompt": "Just after edge 4, which word is the engine processing?",
+    "answers": [
+      "0x38",
+      "0x25",
+      "No word"
+    ],
+    "feedback": [
+      "That is the new staging value. It has not been launched yet.",
+      "Edge 3 captured 0x25. The ADDR write at edge 4 cannot redirect this job.",
+      "The first job remains active until Done at edge 5."
+    ],
+    "correct": 1
+  },
+  "firmware/set-clear": {
+    "prompt": "If edge 2 instead wrote 01 with the same event 10, what would the edge 3 reads return?",
+    "answers": [
+      "S=10, C=00",
+      "S=11, C=11",
+      "S=10, C=10"
+    ],
+    "feedback": [
+      "C only suppresses an event on a selected bit. Mask 01 does not select bit 1.",
+      "The clear of bit 0 is unopposed, so neither design retains it.",
+      "Both clear bit 0 and keep bit 1. No bit has competing updates."
+    ],
+    "correct": 2
+  },
+  "firmware/mailbox": {
+    "prompt": "What can firmware do immediately after the first Reply A, before Take?",
+    "answers": [
+      "Read 0x2B with Take",
+      "Claim the slot for B",
+      "Wait for A to run"
+    ],
+    "feedback": [
+      "The reply belongs to the host. Taking it returns the byte and frees the slot.",
+      "The peer finished, but the host still owns unread data.",
+      "The matching reply already completed A. No further peer action is needed."
+    ],
+    "correct": 0
+  },
+  "firmware/timeout": {
+    "prompt": "If the 5:2 reply first arrived at edge 9 instead of edge 8, what would edge 9 leave behind?",
+    "answers": [
+      "Idle, Result=3C",
+      "Expired, Result=00",
+      "Wait, Age=2"
+    ],
+    "feedback": [
+      "The third opportunity was edge 8. There is no live tag left at edge 9.",
+      "Edge 8 would expire the job. A late reply cannot release Expired or write Result.",
+      "The old reply at edge 6 counted as a miss. It did not pause or restart the timer."
+    ],
+    "correct": 1
+  },
+  "firmware/clock-enable": {
+    "prompt": "If Running first sampled high at edge 4, when would 0x36 commit and how many columns would show Stall high?",
+    "answers": [
+      "Edge 2, zero",
+      "Edge 5, three",
+      "Edge 4, two"
+    ],
+    "feedback": [
+      "Issue cannot reach CFG at edge 2 because Running is still low.",
+      "The bridge does not add a register delay after sampling the acknowledgment.",
+      "Edges 2 and 3 retain the byte. Edge 4 commits it and clears Stall."
+    ],
+    "correct": 2
+  },
+  "dma/peripheral": {
+    "prompt": "If W ready stays low at edge 4, what must the DMA do on that edge?",
+    "answers": [
+      "Hold 0x31 and leave 0xA7 queued",
+      "Pop 0xA7 into the register",
+      "Move the offer to 0x84"
+    ],
+    "feedback": [
+      "The only slot still owes RAM a write at 0x80. There is no room for another pop.",
+      "That register still holds 0x31 because RAM has not accepted it.",
+      "The destination advances on a RAM handshake, not on the arrival of another peripheral word."
+    ],
+    "correct": 0
+  },
+  "dma/scatter-gather": {
+    "prompt": "Which transaction follows the write to 0x804?",
+    "answers": [
+      "Read at 0x108",
+      "Write at 0x808",
+      "Fetch at 0x20"
+    ],
+    "feedback": [
+      "That would extend the first span past its two-word count.",
+      "The destination cursor is ready, but the slot is empty and the next source is not loaded yet.",
+      "The last write consumed the first span. Its saved link selects the next entry."
+    ],
+    "correct": 2
+  },
+  "dma/burst": {
+    "prompt": "After six accepted data beats, what AWLEN should the DMA issue at 0x1010?",
+    "answers": [
+      "1",
+      "2",
+      "3"
+    ],
+    "feedback": [
+      "That promises only two beats. Eight bytes of capacity cannot cover the ten remaining bytes.",
+      "Ten bytes need three four-byte beats. Encode three minus one and strobe only two lanes on the last beat.",
+      "Four beats is the cap. The planner uses only the three needed for this tail."
+    ],
+    "correct": 1
+  },
+  "dma/pause": {
+    "prompt": "If the first two replies arrive at edges 4 and 5 instead, when can PauseAck first rise?",
+    "answers": [
+      "Edge 5",
+      "Edge 2",
+      "Edge 4"
+    ],
+    "feedback": [
+      "The second reply drains the last open slot on edge 5, while Pause is still asserted.",
+      "Pause stops new requests at edge 2, but two accepted writes still need replies.",
+      "Only the oldest request has retired by then. One slot is still occupied."
+    ],
+    "correct": 0
+  },
+  "dma/coherent": {
+    "prompt": "At DMAget, which word can the DMA consume before MemAck?",
+    "answers": [
+      "1 from backing memory",
+      "No word until MemAck",
+      "2 from the directory reply"
+    ],
+    "feedback": [
+      "That copy predates the ordered CPU store. The directory has already obtained a newer word.",
+      "The reply queue has its own copy. This directory does not gate delivery on the writeback acknowledgment.",
+      "The directory captured the modified word, so delivery need not wait for RAM to change."
+    ],
+    "correct": 2
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "head": { "text": "Two pipeline slots · A stall holds work, a flush discards it", "tick": 0 },
+  "config": { "hscale": 3 },
+  "signal": [
+    { "name": "clk",        "wave": "P........" },
+    { "name": "issue_tag",  "wave": "64x.8x...", "data": ["J1", "W2", "T3"] },
+    { "name": "stall",      "wave": "0.1.010.." },
+    { "name": "flush",      "wave": "0..10...." },
+    { "name": "young_tag",  "wave": "x64.x8.x.", "data": ["J1", "W2", "T3"] },
+    { "name": "old_tag",    "wave": "x.6.x..8x", "data": ["J1", "T3"] },
+    { "name": "kill_tag",   "wave": "x..4x....", "data": ["W2"] },
+    { "name": "retire_tag", "wave": "x..6x..8x", "data": ["J1", "T3"] },
+    { "name": "write_en",   "wave": "0..10..10" },
+    { "name": "write_data", "wave": "x..6x..8x", "data": ["14", "2A"] },
+    { "name": "r1",         "wave": "2...6...8", "data": ["00", "14", "2A"] }
+  ],
+  "foot": { "text": "Flush overrides stall here. Only a retiring tag writes r1 at the right edge. Read the result one column later." }
+}

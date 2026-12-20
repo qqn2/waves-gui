@@ -1,0 +1,27 @@
+{
+  "head": {
+    "text": "AXI4-Lite — two outstanding reads, two ordered responses",
+    "tick": 0
+  },
+  "config": { "hscale": 4 },
+  "signal": [
+    { "name": "ACLK", "wave": "P........" },
+    [
+      "Read address (hex)",
+      { "name": "ARADDR", "wave": "x.68x....", "data": ["40000000", "40000004"] },
+      { "name": "ARVALID", "wave": "0.1.0...." },
+      { "name": "ARREADY", "wave": "1...0..1." }
+    ],
+    [
+      "Read data (hex) and status",
+      { "name": "RDATA", "wave": "x...6..8x", "data": ["11223344", "55667788"] },
+      { "name": "RRESP", "wave": "x...=...x", "data": ["OKAY"] },
+      { "name": "RVALID", "wave": "0...1...0" },
+      { "name": "RREADY", "wave": "0.....1.." }
+    ],
+    { "name": "Outstanding", "wave": "=..==..==", "data": ["0", "1", "2", "1", "0"] }
+  ],
+  "foot": {
+    "text": "Sample at each cycle’s right edge. AR transfers in 2 and 3; R transfers in 6 and 7. Outstanding is the count before each edge."
+  }
+}

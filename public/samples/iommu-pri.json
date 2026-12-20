@@ -1,0 +1,114 @@
+{
+  "head": {
+    "text": "PCIe PRI: service a page, retry ATS, then fetch data",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "68256825682",
+      "data": [
+        "Read",
+        "ATreq",
+        "ATcpl",
+        "PageReq",
+        "Install",
+        "Sync",
+        "PRGresp",
+        "ATreq",
+        "ATcpl",
+        "MRd",
+        "CplD"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "68x2xxx5x6x",
+      "data": [
+        "6E124",
+        "6E000",
+        "6E000",
+        "6E000",
+        "D8124"
+      ]
+    },
+    {
+      "name": "Tag",
+      "wave": "x68xxxx2568",
+      "data": [
+        "02",
+        "02",
+        "03",
+        "03",
+        "04",
+        "04"
+      ]
+    },
+    {
+      "name": "Group",
+      "wave": "xxx6xx8xxxx",
+      "data": [
+        "06",
+        "06"
+      ]
+    },
+    {
+      "name": "Last",
+      "wave": "xxx1xxxxxxx"
+    },
+    {
+      "name": "Result",
+      "wave": "xx6xxx8x2x5",
+      "data": [
+        "SC:--",
+        "Success",
+        "SC:R",
+        "SC"
+      ]
+    },
+    {
+      "name": "PTE",
+      "wave": "6...8......",
+      "data": [
+        "none",
+        "D8000"
+      ]
+    },
+    {
+      "name": "ATC",
+      "wave": "6.......8..",
+      "data": [
+        "empty",
+        "D8000"
+      ]
+    },
+    {
+      "name": "Job",
+      "wave": "6825..68256",
+      "data": [
+        "need",
+        "ATS",
+        "page",
+        "group",
+        "retry",
+        "ATS",
+        "ready",
+        "DMA",
+        "done"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "xxxxxxxxxx6",
+      "data": [
+        "5A3C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position ends a local action or decoded packet. State updates then; host service and synchronization may each take many cycles."
+  }
+}

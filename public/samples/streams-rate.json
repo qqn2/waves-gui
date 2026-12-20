@@ -1,0 +1,72 @@
+{
+  "head": {
+    "text": "AXI-Stream: spend one token per transferred beat",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPP"
+    },
+    {
+      "name": "sTVALID",
+      "wave": "111111"
+    },
+    {
+      "name": "sTREADY",
+      "wave": "011000"
+    },
+    {
+      "name": "sTDATA",
+      "wave": "6.82..",
+      "data": [
+        "A0",
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "name": "sTLAST",
+      "wave": "000111"
+    },
+    {
+      "name": "mTVALID",
+      "wave": "111000"
+    },
+    {
+      "name": "mTREADY",
+      "wave": "011101"
+    },
+    {
+      "name": "mTDATA",
+      "wave": "6.8xxx",
+      "data": [
+        "A0",
+        "A1"
+      ]
+    },
+    {
+      "name": "mTLAST",
+      "wave": "000xxx"
+    },
+    {
+      "name": "spend",
+      "wave": "011000"
+    },
+    {
+      "name": "tokens",
+      "wave": "682...",
+      "data": [
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each left ACLK rise, sample both interfaces using the pre-edge budget. spend marks that transfer; tokens shows the post-edge balance."
+  }
+}

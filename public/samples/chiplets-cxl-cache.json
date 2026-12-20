@@ -1,0 +1,84 @@
+{
+  "head": {
+    "text": "CXL.cache: clear a clean sharer before a store",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "68256",
+      "data": [
+        "Upgrade",
+        "Issue",
+        "Probe",
+        "Reply",
+        "Store"
+      ]
+    },
+    {
+      "name": "H2D Req",
+      "wave": "x6xxx",
+      "data": [
+        "SnpInv"
+      ]
+    },
+    {
+      "name": "H2D ID",
+      "wave": "x6xxx",
+      "data": [
+        "Q7"
+      ]
+    },
+    {
+      "name": "Device",
+      "wave": "6.8..",
+      "data": [
+        "S",
+        "I"
+      ]
+    },
+    {
+      "name": "D2H Rsp",
+      "wave": "xxx6x",
+      "data": [
+        "RspIHitSE"
+      ]
+    },
+    {
+      "name": "D2H ID",
+      "wave": "xxx6x",
+      "data": [
+        "Q7"
+      ]
+    },
+    {
+      "name": "Pending",
+      "wave": "01100"
+    },
+    {
+      "name": "May write",
+      "wave": "00011"
+    },
+    {
+      "name": "Store",
+      "wave": "xxxx6",
+      "data": [
+        "0x5C"
+      ]
+    },
+    {
+      "name": "Host byte",
+      "wave": "6...8",
+      "data": [
+        "0x3A",
+        "0x5C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is one ordered event. State is shown after the event; transport and lookup latencies are not to scale."
+  }
+}

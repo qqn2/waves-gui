@@ -1,0 +1,99 @@
+{
+  "head": {
+    "text": "USB control read: reverse direction for status",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Stage",
+      "wave": "6..8..2..",
+      "data": [
+        "Setup",
+        "Data",
+        "Status"
+      ]
+    },
+    {
+      "name": "Sender",
+      "wave": "682568256",
+      "data": [
+        "Host",
+        "Host",
+        "Device",
+        "Host",
+        "Device",
+        "Host",
+        "Host",
+        "Host",
+        "Device"
+      ]
+    },
+    {
+      "name": "PID",
+      "wave": "682568256",
+      "data": [
+        "SETUP",
+        "DATA0",
+        "ACK",
+        "IN",
+        "DATA1",
+        "ACK",
+        "OUT",
+        "DATA1",
+        "ACK"
+      ]
+    },
+    {
+      "name": "Target",
+      "wave": "6xx8xx2xx",
+      "data": [
+        "5:0",
+        "5:0",
+        "5:0"
+      ]
+    },
+    {
+      "name": "Bytes",
+      "wave": "x6xx8xx2x",
+      "data": [
+        "8",
+        "8",
+        "0"
+      ]
+    },
+    {
+      "name": "First4",
+      "wave": "x6xx8xxxx",
+      "data": [
+        "80060001",
+        "12010002"
+      ]
+    },
+    {
+      "name": "Last4",
+      "wave": "x6xx8xxxx",
+      "data": [
+        "00000800",
+        "00000008"
+      ]
+    },
+    {
+      "name": "Left",
+      "wave": "x6..8....",
+      "data": [
+        "8",
+        "0"
+      ]
+    },
+    {
+      "name": "Done",
+      "wave": "0.......1"
+    }
+  ],
+  "foot": {
+    "text": "One decoded packet per position, in bus order. Left and Done include the packet just received. Width does not measure time."
+  }
+}

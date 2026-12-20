@@ -1,0 +1,96 @@
+{
+  "head": {
+    "text": "NoC head-of-line blocking: north is open, so why wait?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "Arrive",
+      "wave": "6825xxxx",
+      "data": [
+        "A:E",
+        "B:N",
+        "C:E",
+        "D:N"
+      ]
+    },
+    {
+      "name": "E open",
+      "wave": "00001011"
+    },
+    {
+      "name": "N open",
+      "wave": "11111111"
+    },
+    {
+      "name": "FIFO head",
+      "wave": "x6...825",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "FIFO sent",
+      "wave": "xxxx6825",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "FIFO left",
+      "wave": "6825682x",
+      "data": [
+        "A",
+        "AB",
+        "ABC",
+        "ABCD",
+        "BCD",
+        "CD",
+        "D"
+      ]
+    },
+    {
+      "name": "E left",
+      "wave": "6.8.2.xx",
+      "data": [
+        "A",
+        "AC",
+        "C"
+      ]
+    },
+    {
+      "name": "N left",
+      "wave": "x6x8.xxx",
+      "data": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "name": "VOQ sent",
+      "wave": "xx6x825x",
+      "data": [
+        "B",
+        "A",
+        "D",
+        "C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each left rising edge, dispatch from existing heads, then enqueue Arrive. Rows marked left show the resulting queues."
+  }
+}

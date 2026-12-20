@@ -1,0 +1,71 @@
+{
+  "head": {
+    "text": "SRAM read-first: old word out, new word stored",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CLK",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "WE",
+      "wave": "0101100"
+    },
+    {
+      "name": "Addr",
+      "wave": "68.2..5",
+      "data": [
+        "B",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "D",
+      "wave": "x6x82xx",
+      "data": [
+        "9",
+        "4",
+        "6"
+      ]
+    },
+    {
+      "name": "Q",
+      "wave": "6825682",
+      "data": [
+        "7",
+        "3",
+        "9",
+        "7",
+        "4",
+        "6",
+        "9"
+      ]
+    },
+    {
+      "name": "Cell A",
+      "wave": "68.....",
+      "data": [
+        "3",
+        "9"
+      ]
+    },
+    {
+      "name": "Cell B",
+      "wave": "6..82..",
+      "data": [
+        "7",
+        "4",
+        "6"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample WE, Addr and D at the left CLK rise. Q and both cells show the settled result of that same edge."
+  }
+}

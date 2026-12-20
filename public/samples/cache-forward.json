@@ -1,0 +1,139 @@
+{
+  "head": {
+    "text": "Store-to-load forwarding: choose a writer per byte",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "CLK",
+      "wave": "PPPPPPPPPPP"
+    },
+    {
+      "name": "OP",
+      "wave": "68256825682",
+      "data": [
+        "ST",
+        "ST",
+        "ST",
+        "LD",
+        "POP",
+        "LD",
+        "POP",
+        "LD",
+        "LD",
+        "POP",
+        "LD"
+      ]
+    },
+    {
+      "name": "ADDR",
+      "wave": "6825x6x82x5",
+      "data": [
+        "0060",
+        "0060",
+        "0062",
+        "0060",
+        "0060",
+        "0060",
+        "0062",
+        "0062"
+      ]
+    },
+    {
+      "name": "BE",
+      "wave": "6825x6x82x5",
+      "data": [
+        "11",
+        "01",
+        "11",
+        "11",
+        "11",
+        "11",
+        "11",
+        "11"
+      ]
+    },
+    {
+      "name": "DATA",
+      "wave": "682xxxxxxxx",
+      "data": [
+        "1122",
+        "00AA",
+        "BEEF"
+      ]
+    },
+    {
+      "name": "ENTRY",
+      "wave": "682x5x6xx8x",
+      "data": [
+        "S0",
+        "S1",
+        "S2",
+        "S0",
+        "S1",
+        "S2"
+      ]
+    },
+    {
+      "name": "COUNT",
+      "wave": "682.5.6..8.",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "LINE",
+      "wave": "6...8.2..5.",
+      "data": [
+        "33445566",
+        "33441122",
+        "334411AA",
+        "BEEF11AA"
+      ]
+    },
+    {
+      "name": "HI",
+      "wave": "xxx6x8x25x6",
+      "data": [
+        "S0",
+        "L1",
+        "L1",
+        "S2",
+        "L1"
+      ]
+    },
+    {
+      "name": "LO",
+      "wave": "xxx6x8x25x6",
+      "data": [
+        "S1",
+        "S1",
+        "L1",
+        "S2",
+        "L1"
+      ]
+    },
+    {
+      "name": "RDATA",
+      "wave": "xxx6x8x25x6",
+      "data": [
+        "11AA",
+        "11AA",
+        "11AA",
+        "BEEF",
+        "BEEF"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One operation per left rising edge. Loads search older queued stores before falling back to L1. COUNT and LINE show post-edge state; HI and LO annotate each load."
+  }
+}

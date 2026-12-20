@@ -1,0 +1,71 @@
+import type { SampleLearningNotes } from './learningTypes';
+
+export const PACKET_EXTENSIONS: Record<string, SampleLearningNotes> = {
+  'pcie/split-completion': {
+    protocol: 'PCIe', order: 3, timeUnit: 'position',
+    summary: 'Reassemble one 256-byte Memory Read from two Completions with Data (CplDs). Both report success and the same Lower Address. Which half of the buffer does each fill?',
+    timingNote: 'Each position is an observation, not a clock cycle. Positions 0, 1 and 3 show decoded packets. Position 2 inspects the requester’s saved state, not another packet or a required delay. Read local state after each event.',
+    modelNote: 'All bytes are enabled. The maximum read request size permits 256 bytes. Maximum Payload Size (MPS) and Read Completion Boundary (RCB) are both 128 bytes. The read is aligned, stays within one 4 KiB page and succeeds with Byte Count Modified clear. Payload contents, errors and link traffic are omitted. An x means not applicable.',
+    stages: [
+      { title: 'Reserve a buffer for one read', start: 0, end: 1, signals: ['Event', 'TLP', 'Requester ID', 'Tag', 'Address', 'Length (DW)', 'Tag busy'],
+        description: 'Send one MRd for 64 doublewords: 64 × 4 = 256 bytes at 0x4000–0x40FF. Save the base address and size under (0x0300, 0x17). The request carries no data, so the 128-byte payload limit does not force two requests.' },
+      { title: 'Place the first 128 bytes', start: 1, end: 2, signals: ['TLP', 'Tag', 'Status', 'Length (DW)', 'Byte Count', 'Lower Addr', 'Dest offset'],
+        description: 'The first matching CplD carries 32 DW, or 128 bytes. Byte Count is 256 because it includes this payload. Write 0x4000–0x407F to buffer offsets 0–127. SC means this piece succeeded, not that all requested data arrived.' },
+      { title: 'Check what is still owed', start: 2, end: 3, signals: ['Event', 'TLP', 'Bytes left', 'Tag busy'],
+        description: 'Subtract 128 from 256. The requester still needs 128 bytes, starting at 0x4080, a legal 128-byte split boundary. Keep Tag 0x17 busy. Separate reads with different tags can finish out of order, but pieces of this read must arrive in increasing address order.' },
+      { title: 'Fill the second half and free the tag', start: 3, end: 4, signals: ['Requester ID', 'Tag', 'Lower Addr', 'Byte Count', 'Length (DW)', 'Dest offset', 'Bytes left', 'Tag busy'],
+        description: 'The same key returns with Byte Count 128. Both 0x4000 and 0x4080 have low seven bits 0x00. Use the saved size minus Byte Count: 256 − 128 = offset 128. Place 0x4080–0x40FF at offsets 128–255. This 32 DW payload leaves zero bytes, so retire the tag now.' },
+    ],
+    signals: [
+      { name: 'Event', meaning: 'Requester action: send a request, receive a completion or check local state without transferring a packet.' },
+      { name: 'TLP', meaning: 'Transaction Layer Packet type: Memory Read (MRd) or Completion with Data (CplD).' },
+      { name: 'Requester ID', meaning: 'Function that issued the read. Both completions repeat its identifier.' },
+      { name: 'Tag', meaning: 'Tracking number paired with Requester ID to find the same outstanding read for both replies.' },
+      { name: 'Address', meaning: 'Full starting byte address, sent in the MRd only.' },
+      { name: 'Length (DW)', meaning: 'Number of four-byte doublewords requested by the MRd or carried by this CplD.' },
+      { name: 'Status', meaning: 'SC is Successful Completion. It is not a last-packet flag.' },
+      { name: 'Byte Count', meaning: 'Bytes still due including this completion, before subtracting its payload.' },
+      { name: 'Lower Addr', meaning: 'Low seven bits of the first returned byte address. They repeat every 128 bytes.' },
+      { name: 'Dest offset', meaning: 'Local byte index of the first write in this payload, relative to buffer byte 0. Not a header field.' },
+      { name: 'Bytes left', meaning: 'Local count of bytes still missing after this event, not the incoming Byte Count.' },
+      { name: 'Tag busy', meaning: 'Local reservation for 0x17. High prevents reuse by this requester until the entire read finishes.' },
+    ],
+    exercise: {
+      question: 'Suppose the requester instead reads 192 bytes from 0x4000. Keep the first payload at 128 bytes. What Length and Byte Count fields should the two replies carry?',
+      answer: 'The request is 48 DW. The first CplD reports Length 32 DW and Byte Count 192. Subtract 128 bytes to get 64. The last CplD starts at 0x4080 with Length 16 DW and Byte Count 64. It can end at 0x40BF because it finishes the request.',
+    },
+    reference: { label: 'AMD/Xilinx PG213 v1.3 · pp. 155, 159–160, 186 · split order, completion fields and tag reuse', url: 'https://www.xilinx.com/support/documents/ip_documentation/pcie4_uscale_plus/v1_3/pg213-pcie4-ultrascale-plus.pdf#page=155' },
+  },
+  'networking/interpacket-gap': {
+    protocol: 'Ethernet', order: 1, timeUnit: 'cycle',
+    summary: 'Measure the Ethernet interpacket gap (IPG) from the end of one frame’s check sequence to the start of the next preamble. Count idle octet times, not the distance between two active samples.',
+    timingNote: 'Sample each column at the rising edge of GTX_CLK on its right. At 125 MHz a cycle lasts 8 ns. The byte-wide GMII carries eight bits per cycle at 1 Gbit/s, so one cycle is one octet time.',
+    modelNote: 'Full-duplex MAC transmit side of the Gigabit Media Independent Interface (GMII), with normal gap enforcement and no errors. Only the end of one packet and the beginning of the next are shown. The example does not check the CRC or model receive tolerance, collisions or PHY encoding.',
+    stages: [
+      { title: 'Find the last active octet', start: 0, end: 4, signals: ['GTX_CLK', 'TX_EN', 'TXD[7:0]', 'Phase'],
+        description: 'The four frame check sequence (FCS) bytes are ED, 4A, B3 and 98 in transmit order. TX_EN is still high for 98 in cycle 3. That octet belongs to the old frame, so counting it as idle would start the gap too soon.' },
+      { title: 'Count eleven idle slots', start: 4, end: 15, signals: ['TX_EN', 'TX_ER', 'TXD[7:0]', 'Idle count'],
+        description: 'TX_EN falls and TX_ER stays low. Cycle 4 is idle slot 1. The 00 on the data pins is not a padding byte. Through cycle 14 only 11 octet times have elapsed: 11 × 8 = 88 bit times. Starting the next preamble in cycle 15 would be too early.' },
+      { title: 'Complete the minimum gap', start: 15, end: 16, signals: ['GTX_CLK', 'TX_EN', 'Idle count'],
+        description: 'Keep TX_EN low through cycle 15. Cycles 4–15 inclusive give 12 idle octet times, or 96 bit times. At 1 Gbit/s that is 96 ns. The MAC may wait longer if the next packet is not ready.' },
+      { title: 'Stop counting at the first 55', start: 16, end: 23, signals: ['TX_EN', 'TXD[7:0]', 'Phase', 'Idle count'],
+        description: 'TX_EN rises for the first preamble octet in cycle 16. All seven 55 octets are active. Check the count independently: 16 − 3 − 1 = 12 cycles strictly between the final FCS octet and the first preamble octet.' },
+      { title: 'Recognize the delimiter', start: 23, end: 24, signals: ['TX_EN', 'TXD[7:0]', 'Phase'],
+        description: 'D5 is the start frame delimiter (SFD). TX_EN remains high. The destination address comes next, outside the capture. Measuring the gap up to D5 would incorrectly include the seven preamble octets.' },
+    ],
+    signals: [
+      { name: 'GTX_CLK', meaning: '125 MHz transmit clock supplied by the MAC. It keeps running during the gap.' },
+      { name: 'TX_EN', meaning: 'Transmit enable. High qualifies every active octet, including the preamble and FCS.' },
+      { name: 'TX_ER', meaning: 'Transmit error indication. Low throughout; both TX_EN and TX_ER are low in idle slots.' },
+      { name: 'TXD[7:0]', meaning: 'One hexadecimal octet per cycle. The MAC drives 00 during this gap, but idle data is not part of either packet.' },
+      { name: 'Phase', meaning: 'Teaching labels for the FCS, idle interval, preamble and start frame delimiter, not a GMII pin.' },
+      { name: 'Idle count', meaning: 'Running count including the current idle slot. An x marks an active octet, outside the count.' },
+    ],
+    exercise: {
+      question: 'A later capture still ends the FCS in cycle 3 but shows D5 in cycle 26 after seven preamble octets. How much extra idle time did the MAC insert?',
+      answer: 'The first 55 was in cycle 26 − 7 = 19. Cycles 4–18 give 15 idle slots, or 120 ns. That is 3 more than the minimum 12, so the extra delay was 3 × 8 ns = 24 ns.',
+    },
+    // GMII octet notation: https://github.com/alexforencich/verilog-ethernet/blob/master/rtl/axis_gmii_tx.v#L103-L105
+    reference: { label: 'Texas Instruments SPRUGV9D · p. 30, §§2.3.2.2.5–7 · transmit gap enforcement and default size', url: 'https://www.ti.com/lit/ug/sprugv9d/sprugv9d.pdf#page=30' },
+  },
+};

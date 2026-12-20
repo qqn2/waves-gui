@@ -1,0 +1,108 @@
+{
+  "head": {
+    "text": "Classical CAN: a stuff bit starts the next run",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "head",
+      "wave": "6........8........",
+      "data": [
+        "07",
+        "A5"
+      ]
+    },
+    {
+      "name": "slot",
+      "wave": "682568256825682568",
+      "data": [
+        "A7",
+        "A6",
+        "A5",
+        "A4",
+        "A3",
+        "stuff",
+        "A2",
+        "A1",
+        "A0",
+        "B7",
+        "stuff",
+        "B6",
+        "B5",
+        "B4",
+        "B3",
+        "B2",
+        "B1",
+        "B0"
+      ]
+    },
+    {
+      "name": "bus",
+      "wave": "0....1....0.10.101"
+    },
+    {
+      "name": "run",
+      "wave": "682568256825682568",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "1",
+        "2",
+        "1",
+        "1",
+        "2",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "keep",
+      "wave": "1....01...01......"
+    },
+    {
+      "name": "bits",
+      "wave": "68256.8256.8256825",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ]
+    },
+    {
+      "name": "byte",
+      "wave": "xxxxxxxx6xxxxxxxx8",
+      "data": [
+        "07",
+        "A5"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One step per physical bit starting at A7. Sample bus once per slot; run, bits and byte include that sample. Only keep advances the payload."
+  }
+}

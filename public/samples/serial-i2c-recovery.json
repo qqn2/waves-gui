@@ -1,0 +1,73 @@
+{
+  "head": {
+    "text": "I²C bus clear: release SDA and form STOP",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "SCL",
+      "wave": "1NNNNNNNN0.10.1.."
+    },
+    {
+      "name": "C low",
+      "wave": "0............1.0."
+    },
+    {
+      "name": "T low",
+      "wave": "1.........0......"
+    },
+    {
+      "name": "SDA",
+      "wave": "0.........1..0.1."
+    },
+    {
+      "name": "Pulses",
+      "wave": "682568256..8.....",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "name": "Phase",
+      "wave": "68256825682568256",
+      "data": [
+        "ACK",
+        "D7",
+        "D6",
+        "D5",
+        "D4",
+        "D3",
+        "D2",
+        "D1",
+        "D0",
+        "Hold",
+        "Rel",
+        "NACK",
+        "Low",
+        "Set0",
+        "High",
+        "STOP",
+        "Free"
+      ]
+    },
+    {
+      "name": "Bus free",
+      "wave": "0...............1"
+    }
+  ],
+  "foot": {
+    "text": "Eight full pulses sample on their rises; surrounding steps show ordered levels, not equal delays. Final step includes tBUF."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "head": {
+    "text": "FIFO reads: show-ahead vs. registered response",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "wr",
+      "wave": "0100011000"
+    },
+    {
+      "name": "din",
+      "wave": "x6xxx82xxx",
+      "data": [
+        "A5",
+        "B6",
+        "D2"
+      ]
+    },
+    {
+      "name": "space",
+      "wave": "1111111011"
+    },
+    {
+      "name": "valid",
+      "wave": "0011101110"
+    },
+    {
+      "name": "dout",
+      "wave": "xx6..x8.2x",
+      "data": [
+        "A5",
+        "B6",
+        "D2"
+      ]
+    },
+    {
+      "name": "pop",
+      "wave": "0000100110"
+    },
+    {
+      "name": "rsp_valid",
+      "wave": "0000010011"
+    },
+    {
+      "name": "rsp_data",
+      "wave": "xxxxx6xx82",
+      "data": [
+        "A5",
+        "B6",
+        "D2"
+      ]
+    },
+    {
+      "name": "used",
+      "wave": "68..25682.",
+      "data": [
+        "0",
+        "1",
+        "0",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample the interface just before each left rising edge. Only used shows the count just after that edge."
+  }
+}

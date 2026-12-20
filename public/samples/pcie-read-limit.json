@@ -1,0 +1,125 @@
+{
+  "head": {
+    "text": "PCIe MRRS: two reads, four data completions",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "TLP",
+      "wave": "682568",
+      "data": [
+        "MRd",
+        "MRd",
+        "CplD",
+        "CplD",
+        "CplD",
+        "CplD"
+      ]
+    },
+    {
+      "name": "TX tag",
+      "wave": "68xxxx",
+      "data": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "RX tag",
+      "wave": "xx6825",
+      "data": [
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "68xxxx",
+      "data": [
+        "0x6000",
+        "0x6100"
+      ]
+    },
+    {
+      "name": "Length DW",
+      "wave": "682568",
+      "data": [
+        "64",
+        "64",
+        "32",
+        "32",
+        "32",
+        "32"
+      ]
+    },
+    {
+      "name": "Data B",
+      "wave": "682568",
+      "data": [
+        "0",
+        "0",
+        "128",
+        "128",
+        "128",
+        "128"
+      ]
+    },
+    {
+      "name": "Byte Count",
+      "wave": "xx6825",
+      "data": [
+        "256",
+        "256",
+        "128",
+        "128"
+      ]
+    },
+    {
+      "name": "Dest B",
+      "wave": "xx6825",
+      "data": [
+        "256",
+        "0",
+        "384",
+        "128"
+      ]
+    },
+    {
+      "name": "Unasked B",
+      "wave": "68....",
+      "data": [
+        "256",
+        "0"
+      ]
+    },
+    {
+      "name": "Owed B",
+      "wave": "682568",
+      "data": [
+        "256",
+        "512",
+        "384",
+        "256",
+        "128",
+        "0"
+      ]
+    },
+    {
+      "name": "Ready B",
+      "wave": "6..8.2",
+      "data": [
+        "0",
+        "128",
+        "512"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One decoded packet per position in observation order, not fixed latency. Apply the packet first, then read the three local byte counts."
+  }
+}

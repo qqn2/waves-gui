@@ -1,0 +1,101 @@
+{
+  "head": {
+    "text": "PCIe retraining: hold a write through Recovery",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "RL",
+      "wave": "010....."
+    },
+    {
+      "name": "PERST#",
+      "wave": "1......."
+    },
+    {
+      "name": "Offer",
+      "wave": "6xx8xxxx",
+      "data": [
+        "2A",
+        "B6"
+      ]
+    },
+    {
+      "name": "Span",
+      "wave": "xx68256x",
+      "data": [
+        "1",
+        "7",
+        "9",
+        "8",
+        "8"
+      ]
+    },
+    {
+      "name": "PHY",
+      "wave": "6x825682",
+      "data": [
+        "MWr",
+        "TS2",
+        "TS2",
+        "TS2",
+        "Idle",
+        "Idle",
+        "MWr"
+      ]
+    },
+    {
+      "name": "RX run",
+      "wave": "xx68256x",
+      "data": [
+        "1",
+        "8",
+        "17",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "name": "TX count",
+      "wave": "xx68256x",
+      "data": [
+        "0",
+        "7",
+        "16",
+        "8",
+        "16"
+      ]
+    },
+    {
+      "name": "LTSSM",
+      "wave": "68..2.5.",
+      "data": [
+        "L0",
+        "R.Cfg",
+        "R.Idle",
+        "L0"
+      ]
+    },
+    {
+      "name": "Queued",
+      "wave": "xxx6...x",
+      "data": [
+        "B6"
+      ]
+    },
+    {
+      "name": "MWr data",
+      "wave": "6xxxxxx8",
+      "data": [
+        "2A",
+        "B6"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Events, not cycles. Sample offers and RL first. Counts include the shown burst; LTSSM and queue are post-event."
+  }
+}

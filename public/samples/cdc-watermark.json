@@ -1,0 +1,125 @@
+{
+  "head": {
+    "text": "Dual-clock FIFO: why the two watermarks disagree",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "edge",
+      "wave": "6825682568256",
+      "data": [
+        "W",
+        "R",
+        "W",
+        "R",
+        "W",
+        "R",
+        "W",
+        "R",
+        "W",
+        "R",
+        "W",
+        "R",
+        "W"
+      ]
+    },
+    {
+      "name": "req",
+      "wave": "01..0101..0.."
+    },
+    {
+      "name": "wbin",
+      "wave": "6.8.....2....",
+      "data": [
+        "14",
+        "15",
+        "0"
+      ]
+    },
+    {
+      "name": "r_seen",
+      "wave": "6...8.2.5.6.8",
+      "data": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "name": "w_used",
+      "wave": "6.8.2.5...6.8",
+      "data": [
+        "5",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "name": "almost_full",
+      "wave": "0.1.0........"
+    },
+    {
+      "name": "rbin",
+      "wave": "68.2.5.6.8...",
+      "data": [
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "name": "w_seen",
+      "wave": "6....8.....2.",
+      "data": [
+        "14",
+        "15",
+        "0"
+      ]
+    },
+    {
+      "name": "r_used",
+      "wave": "68.2...5.6.8.",
+      "data": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "almost_empty",
+      "wave": "0........1.0."
+    },
+    {
+      "name": "actual",
+      "wave": "6825.6.825...",
+      "data": [
+        "5",
+        "4",
+        "5",
+        "4",
+        "3",
+        "2",
+        "3",
+        "2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Request is sampled at the indicated rise. Pointers, second-stage decodes, counts and warnings are post-edge."
+  }
+}

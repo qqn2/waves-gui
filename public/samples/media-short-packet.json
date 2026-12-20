@@ -1,0 +1,88 @@
+{
+  "head": {
+    "text": "CSI-2 short packets: frame and line numbers, not lengths",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Byte in",
+      "wave": "68256825",
+      "data": [
+        "80",
+        "23",
+        "01",
+        "ECC",
+        "82",
+        "01",
+        "00",
+        "ECC"
+      ]
+    },
+    {
+      "name": "Field",
+      "wave": "68256825",
+      "data": [
+        "ID",
+        "DataLo",
+        "DataHi",
+        "ECC",
+        "ID",
+        "DataLo",
+        "DataHi",
+        "ECC"
+      ]
+    },
+    {
+      "name": "VC",
+      "wave": "6...8...",
+      "data": [
+        "2",
+        "2"
+      ]
+    },
+    {
+      "name": "DT",
+      "wave": "6...8...",
+      "data": [
+        "00",
+        "02"
+      ]
+    },
+    {
+      "name": "Data16",
+      "wave": "xx6.xx8.",
+      "data": [
+        "0123",
+        "0001"
+      ]
+    },
+    {
+      "name": "Accept",
+      "wave": "xxx6xxx8",
+      "data": [
+        "FS",
+        "LS"
+      ]
+    },
+    {
+      "name": "Frame #",
+      "wave": "xxx6....",
+      "data": [
+        "0123"
+      ]
+    },
+    {
+      "name": "Line #",
+      "wave": "xxxxxxx6",
+      "data": [
+        "0001"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One position consumes one decoded byte, not one clock. Read receiver state after that byte. PHY timing, lane striping and gaps are omitted."
+  }
+}

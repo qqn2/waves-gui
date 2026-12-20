@@ -1,0 +1,13 @@
+{
+  "head": { "text": "Power retention: recover a mode register after sleep", "tick": 0 },
+  "config": { "hscale": 2 },
+  "signal": [
+    { "name": "pwr_good", "wave": "1...0..1...." },
+    { "name": "run",      "wave": "1.0.......1." },
+    { "name": "save",     "wave": "0.10........" },
+    { "name": "restore",  "wave": "0.......10.." },
+    { "name": "mode",     "wave": "6...x..2.6..", "data": ["5", "0", "5"] },
+    { "name": "backup",   "wave": "3..6........", "data": ["2", "5"] }
+  ],
+  "foot": { "text": "Digital steps. Save and restore each take effect one step later. Mode 0 is the wake default." }
+}

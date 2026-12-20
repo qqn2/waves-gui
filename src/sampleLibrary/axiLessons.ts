@@ -31,7 +31,7 @@ export const AXI_LESSONS: Record<string, SampleLearningNotes> = {
         title: 'Hold beat 1 through backpressure',
         start: 6,
         end: 9,
-        description: 'Cycles 6–7 offer beat 1, value 0x22 for address 0x1004, but RREADY=0. The subordinate keeps RVALID, RDATA, RRESP and RLAST unchanged. Cycle 8 raises RREADY and accepts that same beat at the right-hand edge. Three visible cycles still count as one beat.',
+        description: 'The subordinate must not wait for RREADY to assert RVALID. In cycles 6–7 it offers 0x22 for address 0x1004 while the manager holds RREADY low. Neither edge transfers data. Keep RVALID=1, RDATA=0x22, RRESP=OKAY and RLAST=0 through the rising edge ending cycle 8. Only then is RREADY also high: three columns, one transfer.',
         signals: ['RDATA', 'RRESP', 'RLAST', 'RVALID', 'RREADY'],
       },
       {
@@ -71,8 +71,8 @@ export const AXI_LESSONS: Record<string, SampleLearningNotes> = {
       { name: 'RREADY', meaning: 'Manager → subordinate: the read-data receiver can accept the offered beat.' },
     ],
     exercise: {
-      question: 'Why is cycle 8 only the second received word, and which address supplies the last word?',
-      answer: 'The only earlier handshake was cycle 5. Cycles 6–7 hold the same unaccepted beat, so cycle 8 receives beat 1 at 0x1004. The final beat is beat 3: 0x1000 + 3×4 = 0x100C, accepted with RLAST at the end of cycle 12.',
+      question: 'Intentionally incorrect example (not plotted): change RDATA to 0x33 in cycle 7 only, then restore 0x22 in cycle 8. Would counting handshakes catch the bug? Could the source drop RVALID in cycle 7 instead?',
+      answer: 'No to both. The same four words still transfer at edges 5, 8, 10 and 12. But cycle 6 ended with RVALID=1 and RREADY=0, so changing data or withdrawing the offer in cycle 7 violates AXI. Hold 0x22 and its status with RVALID high through acceptance in cycle 8. Cycle 9 is a legal bubble because the previous beat has transferred.',
     },
     reference: axiReference,
   },

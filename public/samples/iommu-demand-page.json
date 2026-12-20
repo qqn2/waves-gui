@@ -1,0 +1,102 @@
+{
+  "head": {
+    "text": "Demand paging: one page-in, two device mappings",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "682568256",
+      "data": [
+        "Arrive",
+        "Arrive",
+        "Filled",
+        "Map",
+        "Reply",
+        "Retry",
+        "Map",
+        "Reply",
+        "Retry"
+      ]
+    },
+    {
+      "name": "Source",
+      "wave": "68xxx2xx5",
+      "data": [
+        "A",
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "JobVA",
+      "wave": "68xxxxxxx",
+      "data": [
+        "23024",
+        "7108C"
+      ]
+    },
+    {
+      "name": "Index",
+      "wave": "68xxxxxxx",
+      "data": [
+        "05",
+        "05"
+      ]
+    },
+    {
+      "name": "Fetch",
+      "wave": "100000000"
+    },
+    {
+      "name": "Frame",
+      "wave": "6.8......",
+      "data": [
+        "Busy",
+        "D8"
+      ]
+    },
+    {
+      "name": "Wait",
+      "wave": "68..2..5.",
+      "data": [
+        "A",
+        "AB",
+        "B",
+        "none"
+      ]
+    },
+    {
+      "name": "Mapped",
+      "wave": "6..8..2..",
+      "data": [
+        "none",
+        "A",
+        "AB"
+      ]
+    },
+    {
+      "name": "Success",
+      "wave": "xxxx6xx8x",
+      "data": [
+        "A:05",
+        "B:05"
+      ]
+    },
+    {
+      "name": "SPA",
+      "wave": "xxxxx6xx8",
+      "data": [
+        "D8024",
+        "D808C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is a completed pager action or a device event. Map includes publication; Retry folds ATS request, grant and address calculation together. State is post-event."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "head": {
+    "text": "NoC wormhole routing: follow the tail across three hops",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "Offer",
+      "wave": "6825..xx",
+      "data": [
+        "H",
+        "D1",
+        "D2",
+        "T"
+      ]
+    },
+    {
+      "name": "S ready",
+      "wave": "11100111"
+    },
+    {
+      "name": "Hop01",
+      "wave": "682xx5xx",
+      "data": [
+        "H",
+        "D1",
+        "D2",
+        "T"
+      ]
+    },
+    {
+      "name": "Hop12",
+      "wave": "x68xx25x",
+      "data": [
+        "H",
+        "D1",
+        "D2",
+        "T"
+      ]
+    },
+    {
+      "name": "Hop2S",
+      "wave": "xx6xx825",
+      "data": [
+        "H",
+        "D1",
+        "D2",
+        "T"
+      ]
+    },
+    {
+      "name": "R1 slot",
+      "wave": "682..5xx",
+      "data": [
+        "H",
+        "D1",
+        "D2",
+        "T"
+      ]
+    },
+    {
+      "name": "R2 slot",
+      "wave": "x68..25x",
+      "data": [
+        "H",
+        "D1",
+        "D2",
+        "T"
+      ]
+    },
+    {
+      "name": "Lock01",
+      "wave": "11111000"
+    },
+    {
+      "name": "Lock12",
+      "wave": "01111100"
+    },
+    {
+      "name": "Lock2S",
+      "wave": "00111110"
+    }
+  ],
+  "foot": {
+    "text": "Left rising edge: compute simultaneous hop transfers from opening slots and S ready. Slots and local output locks show post-edge state."
+  }
+}

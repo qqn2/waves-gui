@@ -1,0 +1,82 @@
+{
+  "head": {
+    "text": "AXI-Stream: split a 32-bit word and place TLAST",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPPPPP"
+    },
+    {
+      "name": "sTVALID",
+      "wave": "11111111100"
+    },
+    {
+      "name": "sTREADY",
+      "wave": "10001000101"
+    },
+    {
+      "name": "sTDATA",
+      "wave": "68...2...xx",
+      "data": [
+        "44332211",
+        "AA776655",
+        "DDCCBB88"
+      ]
+    },
+    {
+      "name": "sTKEEP",
+      "wave": "68...2...xx",
+      "data": [
+        "1111",
+        "0111",
+        "0001"
+      ]
+    },
+    {
+      "name": "sTLAST",
+      "wave": "011111111xx"
+    },
+    {
+      "name": "mTVALID",
+      "wave": "01110111010"
+    },
+    {
+      "name": "mTREADY",
+      "wave": "11011101111"
+    },
+    {
+      "name": "mTDATA",
+      "wave": "x68.x25.x6x",
+      "data": [
+        "2211",
+        "4433",
+        "6655",
+        "0077",
+        "0088"
+      ]
+    },
+    {
+      "name": "mTKEEP",
+      "wave": "x68.x25.x6x",
+      "data": [
+        "11",
+        "11",
+        "11",
+        "01",
+        "01"
+      ]
+    },
+    {
+      "name": "mTLAST",
+      "wave": "x000x011x1x"
+    }
+  ],
+  "foot": {
+    "text": "Sample s (input) and m (output) at each left ACLK rise. A load or fragment retirement changes the offers seen at the next rise."
+  }
+}

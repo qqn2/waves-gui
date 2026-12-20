@@ -1,0 +1,130 @@
+{
+  "head": {
+    "text": "PCIe Unsupported Request: retire a read without data",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Port",
+      "wave": "682568",
+      "data": [
+        "Issue",
+        "Issue",
+        "Reply",
+        "Issue",
+        "Reply",
+        "Reply"
+      ]
+    },
+    {
+      "name": "TLP",
+      "wave": "682568",
+      "data": [
+        "MRd",
+        "MRd",
+        "Cpl",
+        "MRd",
+        "CplD",
+        "CplD"
+      ]
+    },
+    {
+      "name": "Requester",
+      "wave": "682568",
+      "data": [
+        "00:01.0",
+        "00:01.0",
+        "00:01.0",
+        "00:01.0",
+        "00:01.0",
+        "00:01.0"
+      ]
+    },
+    {
+      "name": "Tag",
+      "wave": "682568",
+      "data": [
+        "03",
+        "14",
+        "14",
+        "14",
+        "03",
+        "14"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "68x2xx",
+      "data": [
+        "80000040",
+        "80001000",
+        "80000044"
+      ]
+    },
+    {
+      "name": "BAR",
+      "wave": "68x2xx",
+      "data": [
+        "hit",
+        "miss",
+        "hit"
+      ]
+    },
+    {
+      "name": "Status",
+      "wave": "xx6x82",
+      "data": [
+        "001",
+        "000",
+        "000"
+      ]
+    },
+    {
+      "name": "Pay DW",
+      "wave": "682568",
+      "data": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "Data",
+      "wave": "xxxx68",
+      "data": [
+        "13572468",
+        "00000000"
+      ]
+    },
+    {
+      "name": "Retire",
+      "wave": "xx6x82",
+      "data": [
+        "error",
+        "word",
+        "word"
+      ]
+    },
+    {
+      "name": "Open tags",
+      "wave": "682568",
+      "data": [
+        "03",
+        "03+14",
+        "03",
+        "03+14",
+        "14",
+        "none"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One decoded TLP per position. BAR summarizes endpoint decode; Retire and Open tags reflect requester state after the packet. x means not applicable."
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "head": {
+    "text": "PCIe switch: route the read by address and the reply by ID",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "In",
+      "wave": "6825",
+      "data": [
+        "U",
+        "U",
+        "D3",
+        "D4"
+      ]
+    },
+    {
+      "name": "TLP",
+      "wave": "6825",
+      "data": [
+        "MRd",
+        "MRd",
+        "CplD",
+        "CplD"
+      ]
+    },
+    {
+      "name": "MRd addr",
+      "wave": "68xx",
+      "data": [
+        "80100024",
+        "80000024"
+      ]
+    },
+    {
+      "name": "RID",
+      "wave": "6825",
+      "data": [
+        "0008",
+        "0008",
+        "0008",
+        "0008"
+      ]
+    },
+    {
+      "name": "Tag",
+      "wave": "6825",
+      "data": [
+        "06",
+        "07",
+        "07",
+        "06"
+      ]
+    },
+    {
+      "name": "Cpl ID",
+      "wave": "xx68",
+      "data": [
+        "0300",
+        "0400"
+      ]
+    },
+    {
+      "name": "Lower",
+      "wave": "xx68",
+      "data": [
+        "24",
+        "24"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "xx68",
+      "data": [
+        "D333",
+        "D444"
+      ]
+    },
+    {
+      "name": "Lookup",
+      "wave": "6825",
+      "data": [
+        "801",
+        "800",
+        "bus00",
+        "bus00"
+      ]
+    },
+    {
+      "name": "Out",
+      "wave": "6825",
+      "data": [
+        "D4",
+        "D3",
+        "U",
+        "U"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "6825",
+      "data": [
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One complete switch traversal per position. In and Out describe the same packet; Open is updated after delivery. Internal queues and transit time are omitted."
+  }
+}

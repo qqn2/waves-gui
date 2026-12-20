@@ -1,0 +1,91 @@
+{
+  "head": {
+    "text": "CSI-2 long packet: four RAW10 pixels in five payload bytes",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Byte in",
+      "wave": "68256825682",
+      "data": [
+        "2B",
+        "05",
+        "00",
+        "ECC",
+        "10",
+        "20",
+        "30",
+        "40",
+        "E4",
+        "CRC-A",
+        "CRC-B"
+      ]
+    },
+    {
+      "name": "Field",
+      "wave": "6825682568.",
+      "data": [
+        "ID",
+        "WClo",
+        "WChi",
+        "ECC",
+        "High0",
+        "High1",
+        "High2",
+        "High3",
+        "Lows",
+        "Footer"
+      ]
+    },
+    {
+      "name": "Format",
+      "wave": "6..........",
+      "data": [
+        "RAW10"
+      ]
+    },
+    {
+      "name": "WC",
+      "wave": "xx6........",
+      "data": [
+        "5"
+      ]
+    },
+    {
+      "name": "Left",
+      "wave": "xxx682568..",
+      "data": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "P0:P1",
+      "wave": "xxxxxxxx6..",
+      "data": [
+        "040:081"
+      ]
+    },
+    {
+      "name": "P2:P3",
+      "wave": "xxxxxxxx6..",
+      "data": [
+        "0C2:103"
+      ]
+    },
+    {
+      "name": "Commit",
+      "wave": "0.........1"
+    }
+  ],
+  "foot": {
+    "text": "One position consumes one decoded byte, not one clock. Read receiver state after that byte. PHY timing, lane striping and gaps are omitted."
+  }
+}

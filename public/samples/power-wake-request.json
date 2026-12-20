@@ -1,0 +1,42 @@
+{
+  "head": {
+    "text": "Wake request: catch a pulse with the target clock stopped",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "aon_clk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "wake_req",
+      "wave": "010....."
+    },
+    {
+      "name": "wake_pending",
+      "wave": "0.1....0"
+    },
+    {
+      "name": "target_clk",
+      "wave": "0..PPPPP"
+    },
+    {
+      "name": "reset_n",
+      "wave": "0....1.."
+    },
+    {
+      "name": "ready",
+      "wave": "0.....1."
+    },
+    {
+      "name": "wake_ack",
+      "wave": "0.....10"
+    }
+  ],
+  "foot": {
+    "text": "Each clock pulse rises at the left edge. Read all other lanes just before that edge; register updates appear in the next column. A flat target clock has no edge."
+  }
+}

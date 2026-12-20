@@ -1,0 +1,96 @@
+{
+  "head": {
+    "text": "SPI NOR: program the last two bytes of a page",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CSn",
+      "wave": "010...10.10.10...1"
+    },
+    {
+      "name": "Clocks",
+      "wave": "682568256825682568",
+      "data": [
+        "8",
+        "0",
+        "8",
+        "24",
+        "8",
+        "8",
+        "0",
+        "8",
+        "8",
+        "0",
+        "8",
+        "8",
+        "0",
+        "8",
+        "24",
+        "8",
+        "8",
+        "0"
+      ]
+    },
+    {
+      "name": "TX",
+      "wave": "6x8256x8xx2xx56xxx",
+      "data": [
+        "06",
+        "02",
+        "0012FE",
+        "A5",
+        "3C",
+        "05",
+        "05",
+        "03",
+        "0012FE"
+      ]
+    },
+    {
+      "name": "RX",
+      "wave": "xxxxxxxx6xx8xxx25x",
+      "data": [
+        "03",
+        "00",
+        "A5",
+        "3C"
+      ]
+    },
+    {
+      "name": "tPP end",
+      "wave": "0........10......."
+    },
+    {
+      "name": "WEL",
+      "wave": "01.......0........"
+    },
+    {
+      "name": "BUSY",
+      "wave": "0.....1..0........"
+    },
+    {
+      "name": "Pair",
+      "wave": "6........8........",
+      "data": [
+        "FFFF",
+        "A53C"
+      ]
+    },
+    {
+      "name": "Checked",
+      "wave": "6..............82.",
+      "data": [
+        "0",
+        "1",
+        "2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One SPI field or CSn-high gap per position. Sample on SCK rises; state shown after the field or gap."
+  }
+}

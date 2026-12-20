@@ -1,0 +1,84 @@
+{
+  "head": {
+    "text": "START writes: launch once and snapshot the address",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "Reg",
+      "wave": "68..2x568x",
+      "data": [
+        "ADDR",
+        "CTRL",
+        "ADDR",
+        "CTRL",
+        "CTRL",
+        "CTRL"
+      ]
+    },
+    {
+      "name": "WData",
+      "wave": "68..2x568x",
+      "data": [
+        "25",
+        "01",
+        "38",
+        "00",
+        "01",
+        "01"
+      ]
+    },
+    {
+      "name": "Reply",
+      "wave": "68256x825x",
+      "data": [
+        "OK",
+        "WAIT",
+        "WAIT",
+        "OK",
+        "OK",
+        "OK",
+        "ERR",
+        "OK"
+      ]
+    },
+    {
+      "name": "Done",
+      "wave": "0000010001"
+    },
+    {
+      "name": "Commit",
+      "wave": "1001101010"
+    },
+    {
+      "name": "Addr",
+      "wave": "6...8.....",
+      "data": [
+        "25",
+        "38"
+      ]
+    },
+    {
+      "name": "Launch",
+      "wave": "0001000010"
+    },
+    {
+      "name": "Active",
+      "wave": "xxx6.xxx8x",
+      "data": [
+        "25",
+        "38"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample Reg, WData, Reply and Done at each left rising edge. Commit and Launch mark that edge; Addr and Active are post-edge."
+  }
+}

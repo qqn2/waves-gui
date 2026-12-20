@@ -1,0 +1,106 @@
+{
+  "head": {
+    "text": "MESI directory: select targets and retire two replies",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Op",
+      "wave": "68256825",
+      "data": [
+        "Rd2",
+        "Wr2",
+        "Inv3",
+        "Inv0",
+        "Ack0",
+        "Wait",
+        "Ack3",
+        "Rd2"
+      ]
+    },
+    {
+      "name": "Store in",
+      "wave": "x6xxxxxx",
+      "data": [
+        "72"
+      ]
+    },
+    {
+      "name": "Dir mask",
+      "wave": "6.....8.",
+      "data": [
+        "1101",
+        "0100"
+      ]
+    },
+    {
+      "name": "Targets",
+      "wave": "x6xxxxxx",
+      "data": [
+        "1001"
+      ]
+    },
+    {
+      "name": "Owed",
+      "wave": "68..2.5.",
+      "data": [
+        "0000",
+        "1001",
+        "1000",
+        "0000"
+      ]
+    },
+    {
+      "name": "Agent 0",
+      "wave": "6..8....",
+      "data": [
+        "S:31",
+        "I"
+      ]
+    },
+    {
+      "name": "Agent 1",
+      "wave": "6.......",
+      "data": [
+        "I"
+      ]
+    },
+    {
+      "name": "Agent 2",
+      "wave": "6.....8.",
+      "data": [
+        "S:31",
+        "M:72"
+      ]
+    },
+    {
+      "name": "Agent 3",
+      "wave": "6.8.....",
+      "data": [
+        "S:31",
+        "I"
+      ]
+    },
+    {
+      "name": "Home",
+      "wave": "6.......",
+      "data": [
+        "31"
+      ]
+    },
+    {
+      "name": "Load",
+      "wave": "6xxxxxx8",
+      "data": [
+        "31",
+        "72"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position takes one Op. States and words are shown after it; events are ordered, not timed in cycles."
+  }
+}

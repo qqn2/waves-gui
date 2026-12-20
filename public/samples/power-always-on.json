@@ -1,0 +1,71 @@
+{
+  "head": {
+    "text": "Always-on handoff: drain, clamp, then switch off",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "aon_clk",
+      "wave": "PPPPPPPPPPPP"
+    },
+    {
+      "name": "sleep",
+      "wave": "010........."
+    },
+    {
+      "name": "aon_state",
+      "wave": "68...2.56.8.",
+      "data": [
+        "RUN",
+        "DRAIN",
+        "CLAMP",
+        "GATE",
+        "OFF",
+        "START"
+      ]
+    },
+    {
+      "name": "local_clk",
+      "wave": "PPPPPPPP0..."
+    },
+    {
+      "name": "retire",
+      "wave": "0.1010......"
+    },
+    {
+      "name": "open",
+      "wave": "6.8.2..xxxxx",
+      "data": [
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "drain_done",
+      "wave": "0....1.0...."
+    },
+    {
+      "name": "clamp_req",
+      "wave": "0....1......"
+    },
+    {
+      "name": "clamp_active",
+      "wave": "0......1...."
+    },
+    {
+      "name": "switch_off",
+      "wave": "0.......1.0."
+    },
+    {
+      "name": "wake",
+      "wave": "0.........10"
+    }
+  ],
+  "foot": {
+    "text": "At each AON rising edge sample replies and events. Local pulses follow the prior gate setting. Show open, AON state and commands after the edge."
+  }
+}

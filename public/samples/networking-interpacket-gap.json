@@ -1,0 +1,13 @@
+{
+  "head": { "text": "Ethernet · Minimum transmit gap at 1 Gbit/s", "tick": 0 },
+  "config": { "hscale": 2 },
+  "signal": [
+    { "name": "GTX_CLK",    "wave": "P......................." },
+    { "name": "TX_EN",      "wave": "1...0...........1......." },
+    { "name": "TX_ER",      "wave": "0......................." },
+    { "name": "TXD[7:0]",   "wave": "66662...........88888885", "data": ["ED", "4A", "B3", "98", "00", "55", "55", "55", "55", "55", "55", "55", "D5"] },
+    { "name": "Phase",      "wave": "6...2...........8......5", "data": ["FCS", "Idle", "Preamble", "SFD"] },
+    { "name": "Idle count", "wave": "x...222222222222x.......", "data": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"] }
+  ],
+  "foot": { "text": "GMII transmit · Hex data · Count only idle cycles 4–15, after the FCS and before the next preamble." }
+}

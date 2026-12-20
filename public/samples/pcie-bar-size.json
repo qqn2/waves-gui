@@ -1,0 +1,79 @@
+{
+  "head": {
+    "text": "PCIe BAR sizing: restore the base before enabling decode",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Access",
+      "wave": "6825682",
+      "data": [
+        "CfgRd",
+        "CfgWr",
+        "CfgRd",
+        "CfgWr",
+        "CfgRd",
+        "CfgWr",
+        "CfgWr"
+      ]
+    },
+    {
+      "name": "Reg",
+      "wave": "6825682",
+      "data": [
+        "Cmd",
+        "Cmd",
+        "BAR0",
+        "BAR0",
+        "BAR0",
+        "BAR0",
+        "Cmd"
+      ]
+    },
+    {
+      "name": "Write",
+      "wave": "x6x8x25",
+      "data": [
+        "0400",
+        "FFFFFFFF",
+        "90004000",
+        "0402"
+      ]
+    },
+    {
+      "name": "Read",
+      "wave": "6x8x2xx",
+      "data": [
+        "0402",
+        "90004000",
+        "FFFFC000"
+      ]
+    },
+    {
+      "name": "MSE",
+      "wave": "10....1"
+    },
+    {
+      "name": "BAR0",
+      "wave": "6..8.2.",
+      "data": [
+        "90004000",
+        "FFFFC000",
+        "90004000"
+      ]
+    },
+    {
+      "name": "Bytes",
+      "wave": "xxxx6..",
+      "data": [
+        "4000"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One completed configuration operation per position. Read data belongs to that operation; register and software state are shown afterward. x means not applicable or not known yet."
+  }
+}

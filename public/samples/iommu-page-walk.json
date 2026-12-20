@@ -1,0 +1,100 @@
+{
+  "head": {
+    "text": "IOMMU: walk three Sv39 page tables",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "68256",
+      "data": [
+        "accept",
+        "L2",
+        "L1",
+        "L0",
+        "issue"
+      ]
+    },
+    {
+      "name": "IOVA",
+      "wave": "6xxxx",
+      "data": [
+        "424A5034"
+      ]
+    },
+    {
+      "name": "Offset",
+      "wave": "6....",
+      "data": [
+        "034"
+      ]
+    },
+    {
+      "name": "Index",
+      "wave": "x682x",
+      "data": [
+        "1",
+        "12",
+        "A5"
+      ]
+    },
+    {
+      "name": "Table PA",
+      "wave": "x682x",
+      "data": [
+        "10000",
+        "20000",
+        "30000"
+      ]
+    },
+    {
+      "name": "PTE PA",
+      "wave": "x682x",
+      "data": [
+        "10008",
+        "20090",
+        "30528"
+      ]
+    },
+    {
+      "name": "PTE",
+      "wave": "x682x",
+      "data": [
+        "8001",
+        "C001",
+        "2453"
+      ]
+    },
+    {
+      "name": "Kind",
+      "wave": "x682x",
+      "data": [
+        "table",
+        "table",
+        "leaf"
+      ]
+    },
+    {
+      "name": "Out base",
+      "wave": "x682x",
+      "data": [
+        "20000",
+        "30000",
+        "9000"
+      ]
+    },
+    {
+      "name": "DMA PA",
+      "wave": "xxxx6",
+      "data": [
+        "9034"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Accept samples the IOVA. Each level combines a DRAM lookup and its result in one position; issue shows the outgoing read. No cycle scale; x means not applicable."
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "head": {
+    "text": "CAN FD: switch rates inside BRS and the CRC delimiter",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "field",
+      "wave": "68256825682568",
+      "data": [
+        "SOF",
+        "ID",
+        "RRS",
+        "IDE",
+        "FDF",
+        "res",
+        "BRS",
+        "ESI",
+        "DLC",
+        "Data",
+        "SBC+CRC",
+        "CRCdel",
+        "ACK",
+        "ACKdel"
+      ]
+    },
+    {
+      "name": "wire",
+      "wave": "68256825682568",
+      "data": [
+        "0",
+        "1-11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18-21",
+        "22-29",
+        "30-56",
+        "57",
+        "58",
+        "59"
+      ]
+    },
+    {
+      "name": "TX",
+      "wave": "6825682568x256",
+      "data": [
+        "0",
+        "555",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1",
+        "A5",
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "peer",
+      "wave": "1...........01"
+    },
+    {
+      "name": "bus",
+      "wave": "6825682568x256",
+      "data": [
+        "0",
+        "555",
+        "0",
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "1",
+        "A5",
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "rate",
+      "wave": "6.....82...56.",
+      "data": [
+        "N/N",
+        "N/D",
+        "D/D",
+        "D/N",
+        "N/N"
+      ]
+    },
+    {
+      "name": "to SP",
+      "wave": "6......8....2.",
+      "data": [
+        "1600",
+        "400",
+        "1600"
+      ]
+    },
+    {
+      "name": "tail",
+      "wave": "6.....8....2..",
+      "data": [
+        "400",
+        "100",
+        "400"
+      ]
+    },
+    {
+      "name": "bit ns",
+      "wave": "6.....82...56.",
+      "data": [
+        "2000",
+        "1700",
+        "500",
+        "800",
+        "2000"
+      ]
+    },
+    {
+      "name": "end us",
+      "wave": "68256825682568",
+      "data": [
+        "2",
+        "24",
+        "26",
+        "28",
+        "30",
+        "32",
+        "33.7",
+        "34.2",
+        "36.2",
+        "40.2",
+        "53.7",
+        "54.5",
+        "56.5",
+        "58.5"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One position per labeled field or group, not to scale. Sample each wire bit at to SP, then apply its tail. Read end us after the entire range."
+  }
+}

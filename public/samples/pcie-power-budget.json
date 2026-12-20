@@ -1,0 +1,104 @@
+{
+  "head": {
+    "text": "PCIe ASPM: which links fit the L1 exit budget?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Source",
+      "wave": "6825682",
+      "data": [
+        "EP.Dev",
+        "EP",
+        "B.D",
+        "B.U",
+        "A.D",
+        "A.U",
+        "RP"
+      ]
+    },
+    {
+      "name": "Code",
+      "wave": "6825682",
+      "data": [
+        "011",
+        "001",
+        "011",
+        "010",
+        "001",
+        "010",
+        "011"
+      ]
+    },
+    {
+      "name": "Decoded us",
+      "wave": "6825682",
+      "data": [
+        "8",
+        "2",
+        "8",
+        "4",
+        "2",
+        "4",
+        "8"
+      ]
+    },
+    {
+      "name": "Budget us",
+      "wave": "6......",
+      "data": [
+        "8"
+      ]
+    },
+    {
+      "name": "Add us",
+      "wave": "x6.8.2.",
+      "data": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "Test us",
+      "wave": "xx6x8x2",
+      "data": [
+        "8",
+        "5",
+        "10"
+      ]
+    },
+    {
+      "name": "Margin us",
+      "wave": "xx6x8x2",
+      "data": [
+        "0",
+        "3",
+        "-2"
+      ]
+    },
+    {
+      "name": "L1",
+      "wave": "xx6x8x2",
+      "data": [
+        "keep",
+        "keep",
+        "drop"
+      ]
+    },
+    {
+      "name": "Candidates",
+      "wave": "6.....8",
+      "data": [
+        "111",
+        "110"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One field per position in a software calculation, not bus or link timing. Compare when both ends of a link are known; the mask is post-comparison state."
+  }
+}

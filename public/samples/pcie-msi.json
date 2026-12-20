@@ -1,0 +1,72 @@
+{
+  "head": {
+    "text": "PCIe MSI: turn a device event into a posted write",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Setup",
+      "wave": "682xxxxx",
+      "data": [
+        "Addr",
+        "Data",
+        "Enable"
+      ]
+    },
+    {
+      "name": "Value",
+      "wave": "682xxxxx",
+      "data": [
+        "FEE02000",
+        "0045",
+        "1"
+      ]
+    },
+    {
+      "name": "MSI en",
+      "wave": "00111111"
+    },
+    {
+      "name": "Event",
+      "wave": "00010010"
+    },
+    {
+      "name": "Grant",
+      "wave": "00000101"
+    },
+    {
+      "name": "Queued",
+      "wave": "00011010"
+    },
+    {
+      "name": "TX",
+      "wave": "xxxxx6x8",
+      "data": [
+        "MWr",
+        "MWr"
+      ]
+    },
+    {
+      "name": "TX addr",
+      "wave": "xxxxx6x8",
+      "data": [
+        "FEE02000",
+        "FEE02000"
+      ]
+    },
+    {
+      "name": "TX data",
+      "wave": "xxxxx6x8",
+      "data": [
+        "00000045",
+        "00000045"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is a setup or local scheduling step. Grant takes an older entry before a new Event is queued. No hardware clock or CPU latency is shown."
+  }
+}

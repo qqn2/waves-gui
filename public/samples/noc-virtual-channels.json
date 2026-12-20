@@ -1,0 +1,90 @@
+{
+  "head": {
+    "text": "NoC virtual channels: who owns the next link slot?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPP"
+    },
+    {
+      "name": "A req",
+      "wave": "68..x2.xx",
+      "data": [
+        "H",
+        "D",
+        "T"
+      ]
+    },
+    {
+      "name": "B req",
+      "wave": "x6......8",
+      "data": [
+        "H",
+        "T"
+      ]
+    },
+    {
+      "name": "C req",
+      "wave": "x68xxxxxx",
+      "data": [
+        "H",
+        "T"
+      ]
+    },
+    {
+      "name": "Ready",
+      "wave": "111110111"
+    },
+    {
+      "name": "Eligible",
+      "wave": "68.2x5.6.",
+      "data": [
+        "A",
+        "AC",
+        "A",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "Link",
+      "wave": "6825xx682",
+      "data": [
+        "AH:1",
+        "CH:0",
+        "CT:0",
+        "AD:1",
+        "AT:1",
+        "BH:1",
+        "BT:1"
+      ]
+    },
+    {
+      "name": "Owner0",
+      "wave": "682......",
+      "data": [
+        "free",
+        "C",
+        "free"
+      ]
+    },
+    {
+      "name": "Owner1",
+      "wave": "6.....825",
+      "data": [
+        "A",
+        "free",
+        "B",
+        "free"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each left rising edge, filter requests using prior owners, then grant at most one ready transfer. Owner rows show the update."
+  }
+}

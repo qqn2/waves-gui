@@ -1,0 +1,83 @@
+{
+  "head": {
+    "text": "Quadrature encoder: count both edges and reverse direction",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPPPP"
+    },
+    {
+      "name": "A",
+      "wave": "0011001100110"
+    },
+    {
+      "name": "B",
+      "wave": "0110000110100"
+    },
+    {
+      "name": "PrevAB",
+      "wave": "6.8256.825682",
+      "data": [
+        "00",
+        "01",
+        "11",
+        "10",
+        "00",
+        "10",
+        "11",
+        "01",
+        "00",
+        "11",
+        "10"
+      ]
+    },
+    {
+      "name": "Step",
+      "wave": "6825682568256",
+      "data": [
+        "0",
+        "+1",
+        "+1",
+        "+1",
+        "+1",
+        "0",
+        "-1",
+        "-1",
+        "-1",
+        "-1",
+        "0",
+        "+1",
+        "+1"
+      ]
+    },
+    {
+      "name": "Position",
+      "wave": "68256.8256.82",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "PhaseErr",
+      "wave": "0000000000111"
+    }
+  ],
+  "foot": {
+    "text": "Each left rising edge compares sampled A and B with PrevAB. Step, Position and PhaseErr show the result of that comparison."
+  }
+}

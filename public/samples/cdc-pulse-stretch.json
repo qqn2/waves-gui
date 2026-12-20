@@ -1,0 +1,14 @@
+{
+  "head": { "text": "CDC · Stretch the same pulse before sampling it", "tick": 0 },
+  "config": { "hscale": 1 },
+  "signal": [
+    { "name": "dst_clk",     "wave": "0.1.0.1.0.1.0.1.0.1." },
+    { "name": "narrow",      "wave": "0..1.0.............." },
+    { "name": "narrow_q",    "wave": "0..................." },
+    { "name": "narrow_dst",  "wave": "0..................." },
+    { "name": "stretched",   "wave": "0..1.......0........" },
+    { "name": "stretch_q",   "wave": "0.....1.......0....." },
+    { "name": "stretch_dst", "wave": "0.........1.......0." }
+  ],
+  "foot": { "text": "Both inputs rise at step 3. At each dst_clk rise, each _dst flop takes its previous _q value." }
+}

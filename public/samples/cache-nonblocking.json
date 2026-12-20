@@ -1,0 +1,105 @@
+{
+  "head": {
+    "text": "Nonblocking cache: match reverse-order fills by ID",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "CLK",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "LD",
+      "wave": "68xx2xx",
+      "data": [
+        "0202",
+        "0300",
+        "0402"
+      ]
+    },
+    {
+      "name": "DEST",
+      "wave": "68xx2xx",
+      "data": [
+        "R5",
+        "R8",
+        "R9"
+      ]
+    },
+    {
+      "name": "REQ",
+      "wave": "68xx2xx",
+      "data": [
+        "T0",
+        "T1",
+        "T1"
+      ]
+    },
+    {
+      "name": "BASE",
+      "wave": "68xx2xx",
+      "data": [
+        "0200",
+        "0300",
+        "0400"
+      ]
+    },
+    {
+      "name": "RSP",
+      "wave": "xxx6x82",
+      "data": [
+        "T1",
+        "T0",
+        "T1"
+      ]
+    },
+    {
+      "name": "LINE",
+      "wave": "xxx6x82",
+      "data": [
+        "7788BEEF",
+        "A55A1234",
+        "CAFE0099"
+      ]
+    },
+    {
+      "name": "M0",
+      "wave": "6....xx",
+      "data": [
+        "0200"
+      ]
+    },
+    {
+      "name": "M1",
+      "wave": "x6.x8.x",
+      "data": [
+        "0300",
+        "0400"
+      ]
+    },
+    {
+      "name": "WAKE",
+      "wave": "xxx6x82",
+      "data": [
+        "R8",
+        "R5",
+        "R9"
+      ]
+    },
+    {
+      "name": "VALUE",
+      "wave": "xxx6x82",
+      "data": [
+        "BEEF",
+        "A55A",
+        "CAFE"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Loads and replies are sampled at left rising edges. REQ and WAKE are same-edge events; M0 and M1 show state after allocation or release."
+  }
+}

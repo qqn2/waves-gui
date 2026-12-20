@@ -1,0 +1,105 @@
+{
+  "head": {
+    "text": "CHI retry: match RetryAck with a protocol credit",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "New",
+      "wave": "68xxxxxx",
+      "data": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "RSP",
+      "wave": "xx682x5x",
+      "data": [
+        "RetryAck",
+        "Grant",
+        "Grant",
+        "RetryAck"
+      ]
+    },
+    {
+      "name": "RxID",
+      "wave": "xx682x5x",
+      "data": [
+        "0A",
+        "00",
+        "00",
+        "0B"
+      ]
+    },
+    {
+      "name": "RxType",
+      "wave": "xx682x5x",
+      "data": [
+        "3",
+        "5",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "name": "ReqID",
+      "wave": "68xxx2x5",
+      "data": [
+        "0A",
+        "0B",
+        "0A",
+        "0B"
+      ]
+    },
+    {
+      "name": "AllowRetry",
+      "wave": "11xxx0x0"
+    },
+    {
+      "name": "ReqType",
+      "wave": "68xxx2x5",
+      "data": [
+        "0",
+        "0",
+        "3",
+        "5"
+      ]
+    },
+    {
+      "name": "P bank",
+      "wave": "6..825.6",
+      "data": [
+        "0:0",
+        "0:1",
+        "1:1",
+        "0:1",
+        "0:0"
+      ]
+    },
+    {
+      "name": "Eligible",
+      "wave": "xxxx6x8x",
+      "data": [
+        "0A",
+        "0B"
+      ]
+    },
+    {
+      "name": "REQ L",
+      "wave": "68...2.5",
+      "data": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One received RSP or transmitted REQ per position at R2. Balances and eligibility are post-event. Positions do not imply cycle latency."
+  }
+}

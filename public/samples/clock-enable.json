@@ -1,0 +1,60 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P............"
+    },
+    {
+      "name": "reset_n",
+      "wave": "01......01.01"
+    },
+    {
+      "name": "enable",
+      "wave": "0.10.1...010."
+    },
+    {
+      "name": "d",
+      "wave": "==6==8.7==9=.",
+      "data": [
+        "16",
+        "28",
+        "3A",
+        "4B",
+        "5C",
+        "6D",
+        "7E",
+        "8F",
+        "91",
+        "A2",
+        "B3"
+      ]
+    },
+    {
+      "name": "load",
+      "wave": "0.10.1..0.10."
+    },
+    {
+      "name": "q",
+      "wave": "x=.6..8.7=.9=",
+      "data": [
+        "00",
+        "3A",
+        "6D",
+        "7E",
+        "00",
+        "A2",
+        "00"
+      ]
+    }
+  ],
+  "config": {
+    "hscale": 3
+  },
+  "head": {
+    "text": "Clock enable: load, hold, or clear?",
+    "tick": 0
+  },
+  "foot": {
+    "text": "At each right-hand rising edge, reset wins over enable. A load captures d even when q already holds that value."
+  }
+}

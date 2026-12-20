@@ -1,3 +1,4 @@
+import referenceIndex from '../../docs/REFERENCE_INDEX.json';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -133,7 +134,7 @@ describe('guided lesson source consistency', () => {
 
   it('gives every curated sample a complete walkthrough', () => {
     const ids = collectSampleLeaves().map((entry) => entry.id);
-    expect(Object.keys(SAMPLE_LEARNING_NOTES)).toHaveLength(21);
+    expect(Object.keys(SAMPLE_LEARNING_NOTES)).toHaveLength(53 + referenceIndex.length);
     expect(Object.keys(SAMPLE_LEARNING_NOTES).sort()).toEqual(ids.sort());
   });
 

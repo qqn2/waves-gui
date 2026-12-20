@@ -1,0 +1,18 @@
+{
+  "head": { "text": "DDR read — when can I ask, and when does data start?", "tick": 0 },
+  "config": { "hscale": 2 },
+  "signal": [
+    { "name": "CK", "wave": "P..........." },
+    [
+      "Bank 0 commands",
+      { "name": "CMD",  "wave": "2.62.82.....", "data": ["idle", "ACT", "idle", "READ", "idle"] },
+      { "name": "ADDR", "wave": "x.6x.8x.....", "data": ["R4", "C2"] }
+    ],
+    [
+      "Model",
+      { "name": "B0_ROW", "wave": "2..6........", "data": ["none", "R4"] },
+      { "name": "FIRST",  "wave": "0........10." }
+    ]
+  ],
+  "foot": { "text": "Example only: ACT 2 → READ 5 (3 CK minimum) → first data 9 (4 CK later). FIRST marks an event, not DQ." }
+}

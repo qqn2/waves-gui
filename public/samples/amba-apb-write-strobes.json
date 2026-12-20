@@ -1,0 +1,17 @@
+{
+  "head": { "text": "APB4 byte strobes — replace lanes 2 and 0", "tick": 0 },
+  "config": { "hscale": 2 },
+  "signal": [
+    { "name": "PCLK",    "wave": "P......." },
+    { "name": "PSEL",    "wave": "0.1..0.." },
+    { "name": "PENABLE", "wave": "0..1.0.." },
+    { "name": "PWRITE",  "wave": "0.1..0.." },
+    { "name": "PADDR",   "wave": "x.6..x..", "data": ["0x1000"] },
+    { "name": "PWDATA",  "wave": "x.6..x..", "data": ["0x11223344"] },
+    { "name": "PSTRB",   "wave": "2.6..2..", "data": ["0b0000", "0b0101", "0b0000"] },
+    { "name": "PREADY",  "wave": "1..01..." },
+    { "name": "PSLVERR", "wave": "0......." },
+    { "name": "REG32",   "wave": "2....8..", "data": ["0xAABBCCDD", "0xAA22CC44"] }
+  ],
+  "foot": { "text": "REG32 is peripheral state. The write completes at the end of cycle 4; disabled bytes keep their old values." }
+}

@@ -1,0 +1,54 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P........"
+    },
+    {
+      "name": "TVALID",
+      "wave": "0101....0"
+    },
+    {
+      "name": "TREADY",
+      "wave": "1...0.1.."
+    },
+    {
+      "name": "TDATA",
+      "wave": "x3x45..6x",
+      "data": [
+        "44332211",
+        "88776655",
+        "CAFEAA99",
+        "DCBA1234"
+      ]
+    },
+    {
+      "name": "TKEEP",
+      "wave": "x3x45..6x",
+      "data": [
+        "1111",
+        "1111",
+        "0011",
+        "1111"
+      ]
+    },
+    {
+      "name": "TLAST",
+      "wave": "0...1...0"
+    },
+    {
+      "name": "accept",
+      "wave": "01010.1.0"
+    }
+  ],
+  "config": {
+    "hscale": 4
+  },
+  "head": {
+    "text": "AXI-Stream: count bytes, not cycles",
+    "tick": 0
+  },
+  "foot": {
+    "text": "TKEEP[0] qualifies TDATA[7:0]. Count a kept byte only at a TVALID and TREADY handshake."
+  }
+}

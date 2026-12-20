@@ -1,0 +1,95 @@
+{
+  "head": {
+    "text": "MSHR merging: one line fetch, two load results",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "Load",
+      "wave": "6x8xxxx",
+      "data": [
+        "L7",
+        "L2"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "6x8xxxx",
+      "data": [
+        "0x1040",
+        "0x104C"
+      ]
+    },
+    {
+      "name": "Fetch",
+      "wave": "x6xxxxx",
+      "data": [
+        "0x1040"
+      ]
+    },
+    {
+      "name": "Fill",
+      "wave": "xxxx6xx",
+      "data": [
+        "0x1040"
+      ]
+    },
+    {
+      "name": "MSHR",
+      "wave": "6.....x",
+      "data": [
+        "0x1040"
+      ]
+    },
+    {
+      "name": "Phase",
+      "wave": "68..2.5",
+      "data": [
+        "QUEUED",
+        "FLIGHT",
+        "DRAIN",
+        "FREE"
+      ]
+    },
+    {
+      "name": "T0",
+      "wave": "6....xx",
+      "data": [
+        "L7:0"
+      ]
+    },
+    {
+      "name": "T1",
+      "wave": "xx6...x",
+      "data": [
+        "L2:3"
+      ]
+    },
+    {
+      "name": "Reply",
+      "wave": "xxxxx68",
+      "data": [
+        "L7",
+        "L2"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "xxxxx68",
+      "data": [
+        "43424140",
+        "4F4E4D4C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample loads, fetch, fill and replies at the left rising edge. MSHR, Phase and target slots show post-edge state."
+  }
+}

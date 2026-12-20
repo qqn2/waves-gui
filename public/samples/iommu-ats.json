@@ -1,0 +1,101 @@
+{
+  "head": {
+    "text": "PCIe ATS: fill the ATC, then read the word",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "68256825",
+      "data": [
+        "Read",
+        "ATreq",
+        "ATcpl",
+        "MRd",
+        "CplD",
+        "Read",
+        "MRd",
+        "CplD"
+      ]
+    },
+    {
+      "name": "VA",
+      "wave": "6xxxx8xx",
+      "data": [
+        "2A05C",
+        "2AF10"
+      ]
+    },
+    {
+      "name": "Lookup",
+      "wave": "6xxxx8xx",
+      "data": [
+        "miss",
+        "hit"
+      ]
+    },
+    {
+      "name": "Tag",
+      "wave": "x6825x68",
+      "data": [
+        "06",
+        "06",
+        "07",
+        "07",
+        "08",
+        "08"
+      ]
+    },
+    {
+      "name": "AT",
+      "wave": "x6x8xx2x",
+      "data": [
+        "01",
+        "10",
+        "10"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "x6x8xx2x",
+      "data": [
+        "2A000",
+        "9D05C",
+        "9DF10"
+      ]
+    },
+    {
+      "name": "Grant",
+      "wave": "xx6xxxxx",
+      "data": [
+        "9D000/R"
+      ]
+    },
+    {
+      "name": "ATC",
+      "wave": "6.8.....",
+      "data": [
+        "empty",
+        "9D000"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "01010010"
+    },
+    {
+      "name": "Word",
+      "wave": "xxxx6xx8",
+      "data": [
+        "1357",
+        "CAFE"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample a local job or one decoded packet per position. Cache and outstanding count update after it; packet spacing is not latency."
+  }
+}

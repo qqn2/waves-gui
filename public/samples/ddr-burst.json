@@ -1,0 +1,97 @@
+{
+  "head": {
+    "text": "DDR BL8: eight transfers from one READ",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CK",
+      "wave": "101010101010101010"
+    },
+    {
+      "name": "CMD",
+      "wave": "6x8x2x5x6x8x2x5x6x",
+      "data": [
+        "READ",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP"
+      ]
+    },
+    {
+      "name": "Col",
+      "wave": "6xxxxxxxxxxxxxxxxx",
+      "data": [
+        "8"
+      ]
+    },
+    {
+      "name": "DQS edge",
+      "wave": "xxxxxxxx68256825xx",
+      "data": [
+        "rise",
+        "fall",
+        "rise",
+        "fall",
+        "rise",
+        "fall",
+        "rise",
+        "fall"
+      ]
+    },
+    {
+      "name": "Beat",
+      "wave": "xxxxxxxx68256825xx",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "DQ byte",
+      "wave": "xxxxxxxx68256825xx",
+      "data": [
+        "A8",
+        "A9",
+        "AA",
+        "AB",
+        "AC",
+        "AD",
+        "AE",
+        "AF"
+      ]
+    },
+    {
+      "name": "Due",
+      "wave": "6.......82568256..",
+      "data": [
+        "8",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Hn starts at n/2 CK. Sample CMD at the left of even slots. DQS marks nominal data slots; Due is post-slot."
+  }
+}

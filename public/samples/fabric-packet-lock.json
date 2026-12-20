@@ -1,0 +1,92 @@
+{
+  "head": {
+    "text": "AXI-Stream packet mux: release the lock on accepted TLAST",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "A offer",
+      "wave": "6x82..5...",
+      "data": [
+        "A0",
+        "A1",
+        "A2!",
+        "A3!"
+      ]
+    },
+    {
+      "name": "B offer",
+      "wave": "6.......8x",
+      "data": [
+        "B0",
+        "B1!"
+      ]
+    },
+    {
+      "name": "lock",
+      "wave": "68....25.6",
+      "data": [
+        "free",
+        "A",
+        "free",
+        "B",
+        "free"
+      ]
+    },
+    {
+      "name": "pick",
+      "wave": "6.....8..2",
+      "data": [
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "TVALID",
+      "wave": "1011..1.11"
+    },
+    {
+      "name": "TREADY",
+      "wave": "1110010111"
+    },
+    {
+      "name": "TDATA",
+      "wave": "6x82..5.68",
+      "data": [
+        "A0",
+        "A1",
+        "A2",
+        "B0",
+        "B1",
+        "A3"
+      ]
+    },
+    {
+      "name": "TLAST",
+      "wave": "0x01..0.11"
+    },
+    {
+      "name": "take",
+      "wave": "6x8xx2x568",
+      "data": [
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "A"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample the offers and output at each left rising edge, starting at 0. lock is pre-edge state; pick drives this offer. A transfer changes the source head for the next column."
+  }
+}

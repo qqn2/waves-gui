@@ -1,0 +1,100 @@
+{
+  "head": {
+    "text": "I²C register write: three bytes, three ACKs",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Ctrl",
+      "wave": "68256825",
+      "data": [
+        "START",
+        "A4",
+        "Release",
+        "03",
+        "Release",
+        "7C",
+        "Release",
+        "STOP"
+      ]
+    },
+    {
+      "name": "Field",
+      "wave": "68256825",
+      "data": [
+        "S",
+        "Addr/W",
+        "ACK",
+        "Pointer",
+        "ACK",
+        "Data",
+        "ACK",
+        "P"
+      ]
+    },
+    {
+      "name": "SCL #",
+      "wave": "x682568x",
+      "data": [
+        "8",
+        "9",
+        "17",
+        "18",
+        "26",
+        "27"
+      ]
+    },
+    {
+      "name": "SDA by",
+      "wave": "6.825682",
+      "data": [
+        "C",
+        "T",
+        "C",
+        "T",
+        "C",
+        "T",
+        "C"
+      ]
+    },
+    {
+      "name": "SDA",
+      "wave": "68256825",
+      "data": [
+        "1>0",
+        "A4",
+        "0",
+        "03",
+        "0",
+        "7C",
+        "0",
+        "0>1"
+      ]
+    },
+    {
+      "name": "Selected",
+      "wave": "0.1....0"
+    },
+    {
+      "name": "Ptr",
+      "wave": "xxxx6...",
+      "data": [
+        "03"
+      ]
+    },
+    {
+      "name": "Reg 03",
+      "wave": "6.....8.",
+      "data": [
+        "00",
+        "7C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "A byte groups eight SCL highs, a response one. S/Sr/P are conditions, not data clocks. State follows each event."
+  }
+}

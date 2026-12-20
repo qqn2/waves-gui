@@ -1,0 +1,107 @@
+{
+  "head": {
+    "text": "DMA descriptor ring: publish, wrap and reclaim",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CPU",
+      "wave": "682x56x82xxx",
+      "data": [
+        "C",
+        "Pub",
+        "D",
+        "D",
+        "Pub",
+        "E",
+        "Pub"
+      ]
+    },
+    {
+      "name": "Take",
+      "wave": "000100100111"
+    },
+    {
+      "name": "Staged",
+      "wave": "6xxx8xx2xxxx",
+      "data": [
+        "C@2",
+        "D@3",
+        "E@0"
+      ]
+    },
+    {
+      "name": "Taken",
+      "wave": "xxx6xx8xx256",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "Head",
+      "wave": "6..8..2..568",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "Tail",
+      "wave": "68...2..5...",
+      "data": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "Live",
+      "wave": "68.2.56.8256",
+      "data": [
+        "AB--",
+        "ABC-",
+        "-BC-",
+        "-BCD",
+        "--CD",
+        "E-CD",
+        "E--D",
+        "E---",
+        "----"
+      ]
+    },
+    {
+      "name": "Used",
+      "wave": "68.2.56.8256",
+      "data": [
+        "2",
+        "3",
+        "2",
+        "3",
+        "2",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Full",
+      "wave": "011001001000"
+    }
+  ],
+  "foot": {
+    "text": "One ordered firmware or DMA event per position, not a bus cycle. Pointers and ownership show the state after that event."
+  }
+}

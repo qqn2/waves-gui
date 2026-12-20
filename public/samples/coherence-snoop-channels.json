@@ -1,0 +1,76 @@
+{
+  "head": {
+    "text": "ACE snoops: separate AC, CR and CD handshakes",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "AC",
+      "wave": "6x8.xxxx",
+      "data": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "ACREADY",
+      "wave": "1.01...."
+    },
+    {
+      "name": "CR",
+      "wave": "x6xx8.xx",
+      "data": [
+        "00000",
+        "10101"
+      ]
+    },
+    {
+      "name": "CRREADY",
+      "wave": "1...01.."
+    },
+    {
+      "name": "CD",
+      "wave": "xxxx68..",
+      "data": [
+        "C4",
+        "D5"
+      ]
+    },
+    {
+      "name": "CDREADY",
+      "wave": "1....0.1"
+    },
+    {
+      "name": "CDLAST",
+      "wave": "xxxx01.."
+    },
+    {
+      "name": "Open",
+      "wave": "6xx8...x",
+      "data": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "CD left",
+      "wave": "6..82..5",
+      "data": [
+        "0",
+        "64",
+        "32",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each column samples channel inputs and offers on its left rising edge. Open and CD left show state immediately after that edge."
+  }
+}

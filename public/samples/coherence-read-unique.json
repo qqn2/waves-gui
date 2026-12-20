@@ -1,0 +1,101 @@
+{
+  "head": {
+    "text": "ACE ReadUnique: fetch a line for a one-byte store",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "682568256",
+      "data": [
+        "AR",
+        "AC",
+        "CR",
+        "CD",
+        "CD",
+        "R",
+        "R",
+        "RACK",
+        "Store"
+      ]
+    },
+    {
+      "name": "Snoop",
+      "wave": "68xxxxxxx",
+      "data": [
+        "0111",
+        "0111"
+      ]
+    },
+    {
+      "name": "CRRESP",
+      "wave": "xx6xxxxxx",
+      "data": [
+        "00001"
+      ]
+    },
+    {
+      "name": "RRESP",
+      "wave": "xxxxx68xx",
+      "data": [
+        "0000",
+        "0000"
+      ]
+    },
+    {
+      "name": "Last",
+      "wave": "xxx0101xx"
+    },
+    {
+      "name": "Data",
+      "wave": "xxx6825x6",
+      "data": [
+        "3A",
+        "6B",
+        "3A",
+        "6B",
+        "E1"
+      ]
+    },
+    {
+      "name": "Peer",
+      "wave": "6.8......",
+      "data": [
+        "SC",
+        "I"
+      ]
+    },
+    {
+      "name": "Local",
+      "wave": "6.....8.2",
+      "data": [
+        "I",
+        "UC",
+        "UD"
+      ]
+    },
+    {
+      "name": "Filled B",
+      "wave": "6....82..",
+      "data": [
+        "0",
+        "32",
+        "64"
+      ]
+    },
+    {
+      "name": "Byte 0",
+      "wave": "xxxxxx6.8",
+      "data": [
+        "3A",
+        "E1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One transfer or local action per position; states are post-event. RACK occupies a later cycle than RLAST. Idle cycles are omitted."
+  }
+}

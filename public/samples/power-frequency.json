@@ -1,0 +1,95 @@
+{
+  "head": {
+    "text": "DVFS: when can the next setting change?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ctrl_clk",
+      "wave": "PPPPPPPPPPPPP"
+    },
+    {
+      "name": "target",
+      "wave": "68.....2.....",
+      "data": [
+        "eco",
+        "fast",
+        "eco"
+      ]
+    },
+    {
+      "name": "applied",
+      "wave": "6..8256..8256",
+      "data": [
+        "none",
+        "V",
+        "none",
+        "F",
+        "none",
+        "F",
+        "none",
+        "V",
+        "none"
+      ]
+    },
+    {
+      "name": "v_cmd",
+      "wave": "68.......2...",
+      "data": [
+        "750",
+        "900",
+        "750"
+      ]
+    },
+    {
+      "name": "mV",
+      "wave": "6..8.......2.",
+      "data": [
+        "750",
+        "900",
+        "750"
+      ]
+    },
+    {
+      "name": "f_cmd",
+      "wave": "6..8...2.....",
+      "data": [
+        "400",
+        "800",
+        "400"
+      ]
+    },
+    {
+      "name": "MHz",
+      "wave": "6....8...2...",
+      "data": [
+        "400",
+        "800",
+        "400"
+      ]
+    },
+    {
+      "name": "phase",
+      "wave": "68.2.5.6.8.2.",
+      "data": [
+        "idle",
+        "waitV",
+        "waitF",
+        "idle",
+        "waitF",
+        "waitV",
+        "idle"
+      ]
+    },
+    {
+      "name": "done",
+      "wave": "0....10....10"
+    }
+  ],
+  "foot": {
+    "text": "At each rising edge, sample target and applied. Show confirmed settings, commands, phase and done after that edge."
+  }
+}

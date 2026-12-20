@@ -1,0 +1,95 @@
+{
+  "head": {
+    "text": "TileLink UL: PutFullData and a dataless ACK",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "A v/r",
+      "wave": "68.25.6",
+      "data": [
+        "0/0",
+        "1/0",
+        "1/1",
+        "0/0",
+        "0/1"
+      ]
+    },
+    {
+      "name": "A.op",
+      "wave": "x6..x..",
+      "data": [
+        "PutFull"
+      ]
+    },
+    {
+      "name": "A.addr",
+      "wave": "x6..x..",
+      "data": [
+        "0x204"
+      ]
+    },
+    {
+      "name": "A.src/sz",
+      "wave": "x6..x..",
+      "data": [
+        "6/2"
+      ]
+    },
+    {
+      "name": "A.mask",
+      "wave": "x6..x..",
+      "data": [
+        "1111"
+      ]
+    },
+    {
+      "name": "A.data",
+      "wave": "x6..x..",
+      "data": [
+        "D06A3219"
+      ]
+    },
+    {
+      "name": "D v/r",
+      "wave": "6....82",
+      "data": [
+        "0/1",
+        "1/1",
+        "0/1"
+      ]
+    },
+    {
+      "name": "D.op",
+      "wave": "x....6x",
+      "data": [
+        "Ack"
+      ]
+    },
+    {
+      "name": "D.src/sz",
+      "wave": "x....6x",
+      "data": [
+        "6/2"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "6..8...",
+      "data": [
+        "11223344",
+        "D06A3219"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample valid/ready pairs and fields on the left rising edge. Word shows target storage after that edge."
+  }
+}

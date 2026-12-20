@@ -1,0 +1,113 @@
+{
+  "head": {
+    "text": "Packet overflow: reject up front or roll back at EOP",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPPPPPP"
+    },
+    {
+      "name": "in_data",
+      "wave": "x68256xx82568xx",
+      "data": [
+        "X0",
+        "X1",
+        "X2",
+        "B0",
+        "B1",
+        "U0",
+        "U1",
+        "U2",
+        "U3",
+        "Z0"
+      ]
+    },
+    {
+      "name": "length",
+      "wave": "x6xx8xxx2xxx5xx",
+      "data": [
+        "3",
+        "2",
+        "unk",
+        "1"
+      ]
+    },
+    {
+      "name": "in_eop",
+      "wave": "000101000001100"
+    },
+    {
+      "name": "action",
+      "wave": "x68256xx82568xx",
+      "data": [
+        "reject",
+        "skip",
+        "discard",
+        "stage",
+        "commit",
+        "stage",
+        "stage",
+        "full",
+        "undo",
+        "commit"
+      ]
+    },
+    {
+      "name": "dropping",
+      "wave": "011000000010000"
+    },
+    {
+      "name": "pending",
+      "wave": "6...82..56.8...",
+      "data": [
+        "0",
+        "1",
+        "0",
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "readable",
+      "wave": "6....825..6.825",
+      "data": [
+        "2",
+        "4",
+        "3",
+        "2",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "out_ready",
+      "wave": "000000110010011"
+    },
+    {
+      "name": "out_data",
+      "wave": "6......82..5..6",
+      "data": [
+        "G0",
+        "G1",
+        "B0",
+        "B1",
+        "Z0"
+      ]
+    },
+    {
+      "name": "out_eop",
+      "wave": "000000010001111"
+    }
+  ],
+  "foot": {
+    "text": "Each left rising edge samples the arrival and old output head. Action names that decision; dropping and both counts show its result."
+  }
+}

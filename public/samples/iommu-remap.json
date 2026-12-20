@@ -1,0 +1,107 @@
+{
+  "head": {
+    "text": "IOMMU: drain DMA and wait before page reuse",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Driver",
+      "wave": "x6x8256x8xx",
+      "data": [
+        "stop",
+        "map:B",
+        "inv",
+        "fence",
+        "wait",
+        "reuse"
+      ]
+    },
+    {
+      "name": "Notice",
+      "wave": "xx6xxxx8xx2",
+      "data": [
+        "drain",
+        "past",
+        "done"
+      ]
+    },
+    {
+      "name": "IOVA",
+      "wave": "6xxxxxxxx8x",
+      "data": [
+        "1020",
+        "1020"
+      ]
+    },
+    {
+      "name": "Byte",
+      "wave": "6xxxxxxxx8x",
+      "data": [
+        "31",
+        "72"
+      ]
+    },
+    {
+      "name": "Run",
+      "wave": "10......1.."
+    },
+    {
+      "name": "Open",
+      "wave": "6.8......25",
+      "data": [
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "PTE base",
+      "wave": "6..8.......",
+      "data": [
+        "8000",
+        "B000"
+      ]
+    },
+    {
+      "name": "TLB base",
+      "wave": "6......xx8.",
+      "data": [
+        "8000",
+        "B000"
+      ]
+    },
+    {
+      "name": "Old page",
+      "wave": "6..8...25..",
+      "data": [
+        "mapped",
+        "held",
+        "safe",
+        "reused"
+      ]
+    },
+    {
+      "name": "DMA PA",
+      "wave": "6xxxxxxxx8x",
+      "data": [
+        "8020",
+        "B020"
+      ]
+    },
+    {
+      "name": "Commit",
+      "wave": "xx6xxxxxxx8",
+      "data": [
+        "8020:31",
+        "B020:72"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each column samples one driver, device or platform event and shows its resulting state. Lookup and issue are combined. Width is not delay; x means absent or empty."
+  }
+}

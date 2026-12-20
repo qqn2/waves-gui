@@ -1,0 +1,113 @@
+{
+  "head": {
+    "text": "PCIe SR-IOV: two VFs, one tag number",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Packet",
+      "wave": "682568",
+      "data": [
+        "MRd",
+        "MRd",
+        "CplD",
+        "MRd",
+        "CplD",
+        "CplD"
+      ]
+    },
+    {
+      "name": "Issue",
+      "wave": "68x2xx",
+      "data": [
+        "VF0",
+        "VF1",
+        "VF1"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "68x2xx",
+      "data": [
+        "1080",
+        "2080",
+        "3080"
+      ]
+    },
+    {
+      "name": "Tag",
+      "wave": "682568",
+      "data": [
+        "03",
+        "03",
+        "03",
+        "03",
+        "03",
+        "03"
+      ]
+    },
+    {
+      "name": "Tx RID",
+      "wave": "68x2xx",
+      "data": [
+        "0310",
+        "0318",
+        "0318"
+      ]
+    },
+    {
+      "name": "Rx RID",
+      "wave": "xx6x82",
+      "data": [
+        "0318",
+        "0310",
+        "0318"
+      ]
+    },
+    {
+      "name": "Deliver",
+      "wave": "xx6x82",
+      "data": [
+        "VF1",
+        "VF0",
+        "VF1"
+      ]
+    },
+    {
+      "name": "For addr",
+      "wave": "xx6x82",
+      "data": [
+        "2080",
+        "1080",
+        "3080"
+      ]
+    },
+    {
+      "name": "Data",
+      "wave": "xx6x82",
+      "data": [
+        "20",
+        "10",
+        "30"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "682568",
+      "data": [
+        "1",
+        "2",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One decoded packet per position. A request opens a key; a complete reply removes it before the next position. Lookup results and counts are post-packet annotations. x means not applicable."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "head": {
+    "text": "CDC: capture a held bus on synchronized valid",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "edge",
+      "wave": "682568256825682568",
+      "data": [
+        "S3",
+        "S3.5",
+        "D3.75",
+        "S4",
+        "S4.5",
+        "D4.75",
+        "S5",
+        "S5.5",
+        "D5.75",
+        "S6",
+        "S6.5",
+        "D6.75",
+        "S7",
+        "S7.5",
+        "D7.75",
+        "S8",
+        "S8.5",
+        "D8.75"
+      ]
+    },
+    {
+      "name": "load",
+      "wave": "6x..........8x....",
+      "data": [
+        "TX:A5",
+        "SET:3C"
+      ]
+    },
+    {
+      "name": "data",
+      "wave": "6...........8.....",
+      "data": [
+        "A5",
+        "3C"
+      ]
+    },
+    {
+      "name": "valid",
+      "wave": "1...........0....."
+    },
+    {
+      "name": "v1",
+      "wave": "0.1...........0..."
+    },
+    {
+      "name": "v2",
+      "wave": "0....1...........0"
+    },
+    {
+      "name": "take",
+      "wave": "0.......10........"
+    },
+    {
+      "name": "dst_q",
+      "wave": "6.......8.........",
+      "data": [
+        "00",
+        "A5"
+      ]
+    },
+    {
+      "name": "ack",
+      "wave": "0.......1........."
+    },
+    {
+      "name": "a1",
+      "wave": "0........1........"
+    },
+    {
+      "name": "a2",
+      "wave": "0.........1......."
+    }
+  ],
+  "foot": {
+    "text": "One rise per position. Load is an input; take marks that edge. All registers show post-edge values."
+  }
+}

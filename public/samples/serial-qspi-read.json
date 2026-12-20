@@ -1,0 +1,104 @@
+{
+  "head": {
+    "text": "QSPI 1-1-4: locate the first valid nibble",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CSn",
+      "wave": "0...............1"
+    },
+    {
+      "name": "Rise",
+      "wave": "6825682568256825x",
+      "data": [
+        "8",
+        "16",
+        "24",
+        "32",
+        "33",
+        "34",
+        "35",
+        "36",
+        "37",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "43",
+        "44"
+      ]
+    },
+    {
+      "name": "Phase",
+      "wave": "68..2.......5...6",
+      "data": [
+        "Opcode",
+        "Address",
+        "Dummy",
+        "Data",
+        "End"
+      ]
+    },
+    {
+      "name": "Host IO0",
+      "wave": "6825xxxxxxxxxxxxx",
+      "data": [
+        "6B",
+        "00",
+        "12",
+        "FE"
+      ]
+    },
+    {
+      "name": "Driver",
+      "wave": "6...8.......2...5",
+      "data": [
+        "Host",
+        "None",
+        "Flash",
+        "None"
+      ]
+    },
+    {
+      "name": "Wait",
+      "wave": "xxx682568256xxxxx",
+      "data": [
+        "8",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "IO3:0",
+      "wave": "xxxxxxxxxxxx6825x",
+      "data": [
+        "1010",
+        "0101",
+        "0011",
+        "1100"
+      ]
+    },
+    {
+      "name": "Byte",
+      "wave": "xxxxxxxxxxxxx6x8x",
+      "data": [
+        "A5",
+        "3C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "First four positions group eight SCK rises each; then one rise per position until deselection. Values are post-sample."
+  }
+}

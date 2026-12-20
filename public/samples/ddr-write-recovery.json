@@ -1,0 +1,93 @@
+{
+  "head": {
+    "text": "DDR write recovery: when can PRE close the bank?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CK",
+      "wave": "PPPPPPPPPPPPPP"
+    },
+    {
+      "name": "CMD",
+      "wave": "68256825682568",
+      "data": [
+        "ACT",
+        "NOP",
+        "WRITE",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "PRE",
+        "NOP",
+        "NOP"
+      ]
+    },
+    {
+      "name": "Addr",
+      "wave": "6x8xxxxxxxxxxx",
+      "data": [
+        "R5",
+        "C8"
+      ]
+    },
+    {
+      "name": "DQ pair",
+      "wave": "xxxx6825xxxxxx",
+      "data": [
+        "10/11",
+        "12/13",
+        "14/15",
+        "16/17"
+      ]
+    },
+    {
+      "name": "RAS left",
+      "wave": "6825682.....xx",
+      "data": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "WR left",
+      "wave": "xxxxxxxx6825xx",
+      "data": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "PRE ok",
+      "wave": "00000000000100"
+    },
+    {
+      "name": "Bank",
+      "wave": "6.8........2.5",
+      "data": [
+        "Opening",
+        "Open",
+        "Closing",
+        "Idle"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample CMD at the left CK rise. Counts apply at that edge, Bank is post-command, and DQ pairs span the following CK."
+  }
+}

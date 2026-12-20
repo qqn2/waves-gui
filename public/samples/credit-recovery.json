@@ -1,0 +1,15 @@
+{
+  "head": { "text": "One credit · Hold the next word until the credit returns", "tick": 0 },
+  "config": { "hscale": 3 },
+  "signal": [
+    { "name": "clk",           "wave": "P........" },
+    { "name": "pending",       "wave": "01....0.." },
+    { "name": "payload",       "wave": "x68...x..", "data": ["A0", "A5"] },
+    { "name": "credits",       "wave": "7.2..72.7", "data": ["1", "0", "1", "0", "1"] },
+    { "name": "credit_return", "wave": "0...10.10" },
+    { "name": "send",          "wave": "010..10.." },
+    { "name": "tx_data",       "wave": "x6x..8x..", "data": ["A0", "A5"] },
+    { "name": "next_credits",  "wave": "72..72.7.", "data": ["1", "0", "1", "0", "1"] }
+  ],
+  "foot": { "text": "Use credits before the right edge. A return changes next_credits, not permission to send on that edge." }
+}

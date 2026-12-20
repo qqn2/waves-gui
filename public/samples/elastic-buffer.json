@@ -1,0 +1,68 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P............"
+    },
+    {
+      "name": "reset_n",
+      "wave": "01..........."
+    },
+    {
+      "name": "in_valid",
+      "wave": "01....0.1010."
+    },
+    {
+      "name": "in_ready",
+      "wave": "010.1....01.."
+    },
+    {
+      "name": "in_data",
+      "wave": "x68..7x.9x4x.",
+      "data": [
+        "A1",
+        "B2",
+        "C3",
+        "D4",
+        "E5"
+      ]
+    },
+    {
+      "name": "out_valid",
+      "wave": "0.1....0.1..0"
+    },
+    {
+      "name": "out_ready",
+      "wave": "0...1....01.."
+    },
+    {
+      "name": "out_data",
+      "wave": "x.6..87x.9.4x",
+      "data": [
+        "A1",
+        "B2",
+        "C3",
+        "D4",
+        "E5"
+      ]
+    },
+    {
+      "name": "push",
+      "wave": "010.1.0.1010."
+    },
+    {
+      "name": "pop",
+      "wave": "0...1..0..1.0"
+    }
+  ],
+  "config": {
+    "hscale": 3
+  },
+  "head": {
+    "text": "One slot, two handshakes: drain and refill",
+    "tick": 0
+  },
+  "foot": {
+    "text": "Sample both handshakes at the right-hand rising edge. A pop takes the old word; a simultaneous push installs its replacement."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "head": {
+    "text": "DDR read-to-write turnaround: schedule the driver change",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CK",
+      "wave": "PPPPPPPPPPPPPPPP"
+    },
+    {
+      "name": "Request",
+      "wave": "6x8xxxxxxxxxxxxx",
+      "data": [
+        "RD",
+        "WR"
+      ]
+    },
+    {
+      "name": "CMD",
+      "wave": "6825682568256825",
+      "data": [
+        "READ",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "WRITE",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP"
+      ]
+    },
+    {
+      "name": "WR wait",
+      "wave": "xx6825682xxxxxxx",
+      "data": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "DQ owner",
+      "wave": "6.....8...25...6",
+      "data": [
+        "None",
+        "DRAM",
+        "None",
+        "Ctrl",
+        "None"
+      ]
+    },
+    {
+      "name": "DQ pair",
+      "wave": "xxxxxx6825x6825x",
+      "data": [
+        "20/21",
+        "22/23",
+        "24/25",
+        "26/27",
+        "40/41",
+        "42/43",
+        "44/45",
+        "46/47"
+      ]
+    },
+    {
+      "name": "Guard",
+      "wave": "0000000000100000"
+    }
+  ],
+  "foot": {
+    "text": "Requests are available at the left CK rise. Issue CMD there; DQ owner and both transfers cover [Cn, Cn+1)."
+  }
+}

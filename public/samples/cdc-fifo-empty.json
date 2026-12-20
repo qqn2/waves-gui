@@ -1,0 +1,99 @@
+{
+  "head": {
+    "text": "Dual-clock FIFO: read the last word before empty",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "rclk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "rd_en",
+      "wave": "1..0.1.."
+    },
+    {
+      "name": "empty_in",
+      "wave": "0.....1."
+    },
+    {
+      "name": "rbin_in",
+      "wave": "6825..6.",
+      "data": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "rgray_in",
+      "wave": "6825..6.",
+      "data": [
+        "011",
+        "010",
+        "110",
+        "111",
+        "101"
+      ]
+    },
+    {
+      "name": "wg_sync",
+      "wave": "6.......",
+      "data": [
+        "101"
+      ]
+    },
+    {
+      "name": "pop_slot",
+      "wave": "682x.5x.",
+      "data": [
+        "2",
+        "3",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "rg_next",
+      "wave": "682..5..",
+      "data": [
+        "010",
+        "110",
+        "111",
+        "101"
+      ]
+    },
+    {
+      "name": "rbin_out",
+      "wave": "682..5..",
+      "data": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "name": "empty_out",
+      "wave": "0....1.."
+    },
+    {
+      "name": "rdata",
+      "wave": "682..5..",
+      "data": [
+        "B2",
+        "B3",
+        "C0",
+        "C1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each left rise, old empty gates the read and rg_next feeds the comparison. Outputs and data are post-edge."
+  }
+}

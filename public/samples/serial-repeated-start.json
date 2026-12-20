@@ -1,0 +1,11 @@
+{
+  "head": { "text": "I²C · Read register 0x2A from 7-bit target 0x48 without an intervening STOP", "tick": 0 },
+  "config": { "hscale": 2.7 },
+  "signal": [
+    { "name": "Field",     "wave": "26363283852", "data": ["START", "Addr W", "ACK", "Ptr", "ACK", "Sr", "Addr R", "ACK", "Data", "NACK", "STOP"] },
+    { "name": "SDA owner", "wave": "66868668866", "data": ["Ctrl", "Ctrl", "Tgt", "Ctrl", "Tgt", "Ctrl", "Ctrl", "Tgt", "Tgt", "Ctrl", "Ctrl"] },
+    { "name": "SCL",       "wave": "22222222222", "data": ["high", "8 clk", "9th", "8 clk", "9th", "high", "8 clk", "9th", "8 clk", "9th", "high"] },
+    { "name": "SDA",       "wave": "26363283852", "data": ["1→0", "0x90", "0", "0x2A", "0", "1→0", "0x91", "0", "0xB6", "1", "0→1"] }
+  ],
+  "foot": { "text": "Decoded positions, not equal times. Sr = repeated START. Ctrl = controller, Tgt = target. For NACK both release SDA." }
+}
