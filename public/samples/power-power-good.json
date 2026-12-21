@@ -1,0 +1,44 @@
+{
+  "head": {
+    "text": "Power-good: qualify the rail before startup",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "aon_clk",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "in_range",
+      "wave": "1011.010.."
+    },
+    {
+      "name": "last_two",
+      "wave": "6825.6825.",
+      "data": [
+        "01",
+        "10",
+        "01",
+        "11",
+        "10",
+        "01",
+        "10",
+        "00"
+      ]
+    },
+    {
+      "name": "power_good",
+      "wave": "0..1....0."
+    },
+    {
+      "name": "start_evt",
+      "wave": "0...10...."
+    }
+  ],
+  "foot": {
+    "text": "At each left rising edge sample in_range. Show history and outputs just after that edge. The sequencer samples the pre-edge power_good."
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "head": {
+    "text": "PCIe MPS: pack 320 bytes into three posted writes",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "MPS B",
+      "wave": "6....",
+      "data": [
+        "128"
+      ]
+    },
+    {
+      "name": "Chunk",
+      "wave": "68256",
+      "data": [
+        "A0",
+        "B1",
+        "C2",
+        "D3",
+        "E4"
+      ]
+    },
+    {
+      "name": "Last",
+      "wave": "00001"
+    },
+    {
+      "name": "Flush",
+      "wave": "x6x82",
+      "data": [
+        "MPS",
+        "MPS",
+        "End"
+      ]
+    },
+    {
+      "name": "MWr addr",
+      "wave": "x6x82",
+      "data": [
+        "0x8000",
+        "0x8080",
+        "0x8100"
+      ]
+    },
+    {
+      "name": "Length DW",
+      "wave": "x6x82",
+      "data": [
+        "32",
+        "32",
+        "16"
+      ]
+    },
+    {
+      "name": "Data B",
+      "wave": "x6x82",
+      "data": [
+        "128",
+        "128",
+        "64"
+      ]
+    },
+    {
+      "name": "Payload",
+      "wave": "x6x82",
+      "data": [
+        "A0:B1",
+        "C2:D3",
+        "E4"
+      ]
+    },
+    {
+      "name": "Held B",
+      "wave": "68256",
+      "data": [
+        "64",
+        "0",
+        "64",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "Unsent B",
+      "wave": "68256",
+      "data": [
+        "320",
+        "192",
+        "192",
+        "64",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position accepts one local 64-byte chunk, then shows any whole packet emitted and the remaining state. These are packing decisions, not link cycles."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P............."
+    },
+    {
+      "name": "reset_n",
+      "wave": "01.......01..."
+    },
+    {
+      "name": "level",
+      "wave": "0.1..0101...0."
+    },
+    {
+      "name": "previous",
+      "wave": "0..1..010101.0"
+    },
+    {
+      "name": "rise",
+      "wave": "0..10..101010."
+    }
+  ],
+  "config": {
+    "hscale": 3
+  },
+  "head": {
+    "text": "Turn a sampled rising edge into a one-cycle pulse",
+    "tick": 0
+  },
+  "foot": {
+    "text": "At the right-hand rising edge, compare level with the old previous bit. The registered result appears in the next cycle."
+  }
+}

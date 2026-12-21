@@ -1,0 +1,129 @@
+{
+  "head": {
+    "text": "PCIe: stop a request at the 4 KiB boundary",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "New job",
+      "wave": "6x8x2",
+      "data": [
+        "W",
+        "R",
+        "W"
+      ]
+    },
+    {
+      "name": "Base",
+      "wave": "6x8x2",
+      "data": [
+        "0x1FC0",
+        "0x3FA0",
+        "0x5F40"
+      ]
+    },
+    {
+      "name": "Job B",
+      "wave": "6x8x2",
+      "data": [
+        "192",
+        "192",
+        "192"
+      ]
+    },
+    {
+      "name": "Limit B",
+      "wave": "68256",
+      "data": [
+        "256",
+        "256",
+        "512",
+        "512",
+        "256"
+      ]
+    },
+    {
+      "name": "Room B",
+      "wave": "68256",
+      "data": [
+        "64",
+        "4096",
+        "96",
+        "4096",
+        "192"
+      ]
+    },
+    {
+      "name": "Packet",
+      "wave": "68256",
+      "data": [
+        "MWr",
+        "MWr",
+        "MRd#0",
+        "MRd#1",
+        "MWr"
+      ]
+    },
+    {
+      "name": "Req addr",
+      "wave": "68256",
+      "data": [
+        "0x1FC0",
+        "0x2000",
+        "0x3FA0",
+        "0x4000",
+        "0x5F40"
+      ]
+    },
+    {
+      "name": "Length DW",
+      "wave": "68256",
+      "data": [
+        "16",
+        "32",
+        "24",
+        "24",
+        "48"
+      ]
+    },
+    {
+      "name": "Last byte",
+      "wave": "68256",
+      "data": [
+        "0x1FFF",
+        "0x207F",
+        "0x3FFF",
+        "0x405F",
+        "0x5FFF"
+      ]
+    },
+    {
+      "name": "Data B",
+      "wave": "68256",
+      "data": [
+        "64",
+        "128",
+        "0",
+        "0",
+        "192"
+      ]
+    },
+    {
+      "name": "Left B",
+      "wave": "68256",
+      "data": [
+        "128",
+        "0",
+        "96",
+        "0",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position issues one request. Load any new job before sizing, measure room at the current address, then advance the cursor and report Left B. No link timing is implied."
+  }
+}

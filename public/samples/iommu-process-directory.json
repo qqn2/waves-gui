@@ -1,0 +1,73 @@
+{
+  "head": {
+    "text": "IOMMU: index a PD8 process directory",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "682568",
+      "data": [
+        "Select",
+        "Read",
+        "Bind",
+        "Select",
+        "Read",
+        "Bind"
+      ]
+    },
+    {
+      "name": "Has PID",
+      "wave": "1xx0xx"
+    },
+    {
+      "name": "PID",
+      "wave": "6xxxxx",
+      "data": [
+        "2A"
+      ]
+    },
+    {
+      "name": "PDI0",
+      "wave": "6..8..",
+      "data": [
+        "2A",
+        "00"
+      ]
+    },
+    {
+      "name": "PC PA",
+      "wave": "x6xx8x",
+      "data": [
+        "502A0",
+        "50000"
+      ]
+    },
+    {
+      "name": "PC.V",
+      "wave": "x1xx1x"
+    },
+    {
+      "name": "PSCID",
+      "wave": "xx6xx8",
+      "data": [
+        "45",
+        "83"
+      ]
+    },
+    {
+      "name": "S1 root",
+      "wave": "xx6xx8",
+      "data": [
+        "91",
+        "B8"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is one selection, completed PC read or handoff. Bind uses the previous read; positions are not clock cycles."
+  }
+}

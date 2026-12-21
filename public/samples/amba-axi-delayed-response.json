@@ -1,0 +1,107 @@
+{
+  "head": {
+    "text": "AXI4 write — a delayed error response under backpressure",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    [
+      "Write address (AW)",
+      {
+        "name": "ACLK",
+        "wave": "P..........."
+      },
+      {
+        "name": "AWADDR",
+        "wave": "x.3x........",
+        "data": [
+          "0x2800"
+        ]
+      },
+      {
+        "name": "AWLEN",
+        "wave": "x.=x........",
+        "data": [
+          "1"
+        ]
+      },
+      {
+        "name": "AWSIZE",
+        "wave": "x.=x........",
+        "data": [
+          "2"
+        ]
+      },
+      {
+        "name": "AWBURST",
+        "wave": "x.=x........",
+        "data": [
+          "INCR"
+        ]
+      },
+      {
+        "name": "AWVALID",
+        "wave": "0.10........"
+      },
+      {
+        "name": "AWREADY",
+        "wave": "0.10........"
+      }
+    ],
+    {},
+    [
+      "Write data (W)",
+      {
+        "name": "WDATA",
+        "wave": "x..68.x.....",
+        "data": [
+          "0xA1",
+          "0xB2"
+        ]
+      },
+      {
+        "name": "WSTRB",
+        "wave": "x..=..x.....",
+        "data": [
+          "0xF"
+        ]
+      },
+      {
+        "name": "WLAST",
+        "wave": "0...1.0....."
+      },
+      {
+        "name": "WVALID",
+        "wave": "0..1..0....."
+      },
+      {
+        "name": "WREADY",
+        "wave": "0..1010....."
+      }
+    ],
+    {},
+    [
+      "Write response (B)",
+      {
+        "name": "BRESP",
+        "wave": "x.......=..x",
+        "data": [
+          "SLVERR"
+        ]
+      },
+      {
+        "name": "BVALID",
+        "wave": "0.......1..0"
+      },
+      {
+        "name": "BREADY",
+        "wave": "0....1.0..10"
+      }
+    ]
+  ],
+  "foot": {
+    "text": "AW at 2; W at 3 and 5. No response in cycles 6–7. SLVERR is offered in 8 and accepted at the right edge of 10."
+  }
+}

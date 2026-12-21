@@ -1,0 +1,95 @@
+{
+  "head": {
+    "text": "AXI4 INCR: split a write at the 4 KiB boundary",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPPP"
+    },
+    {
+      "name": "AWADDR",
+      "wave": "6xx8xxxxx",
+      "data": [
+        "0FFC",
+        "1000"
+      ]
+    },
+    {
+      "name": "AWLEN",
+      "wave": "6xx8xxxxx",
+      "data": [
+        "0",
+        "2"
+      ]
+    },
+    {
+      "name": "WVALID",
+      "wave": "010011110"
+    },
+    {
+      "name": "WREADY",
+      "wave": "111110111"
+    },
+    {
+      "name": "Beat addr",
+      "wave": "x6xx82.5x",
+      "data": [
+        "0FFC",
+        "1000",
+        "1004",
+        "1008"
+      ]
+    },
+    {
+      "name": "WDATA",
+      "wave": "x6xx82.5x",
+      "data": [
+        "90",
+        "91",
+        "92",
+        "93"
+      ]
+    },
+    {
+      "name": "WSTRB",
+      "wave": "x6xx82.5x",
+      "data": [
+        "F",
+        "F",
+        "F",
+        "F"
+      ]
+    },
+    {
+      "name": "WLAST",
+      "wave": "x1xx00.1x"
+    },
+    {
+      "name": "BRESP",
+      "wave": "xx6xxxxx8",
+      "data": [
+        "OKAY",
+        "OKAY"
+      ]
+    },
+    {
+      "name": "Left",
+      "wave": "68..2.56.",
+      "data": [
+        "16",
+        "12",
+        "8",
+        "4",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample at left rising edges. AW and B fields mark handshakes; W shows offers. Left updates just after each edge."
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "head": {
+    "text": "Glitch-free clock mux: disable A before enabling B",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "A",
+      "wave": "1100110011001100"
+    },
+    {
+      "name": "B",
+      "wave": "0110011001100110"
+    },
+    {
+      "name": "select B",
+      "wave": "0000011111111111"
+    },
+    {
+      "name": "pass A",
+      "wave": "1111110000000000"
+    },
+    {
+      "name": "pass B",
+      "wave": "0000000111111111"
+    },
+    {
+      "name": "out",
+      "wave": "1100110001100110"
+    },
+    {
+      "name": "width",
+      "wave": "xx6xxx8xxxx2xxx5",
+      "data": [
+        "2",
+        "2",
+        "2",
+        "2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each step is T/4. Read levels after the left boundary. The old source releases on its fall; the new source takes over on its next fall."
+  }
+}

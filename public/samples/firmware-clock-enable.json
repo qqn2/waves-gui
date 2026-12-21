@@ -1,0 +1,70 @@
+{
+  "head": {
+    "text": "Clock enable: when can the first MMIO write commit?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPP"
+    },
+    {
+      "name": "Set EN",
+      "wave": "010000000"
+    },
+    {
+      "name": "Enable",
+      "wave": "01......."
+    },
+    {
+      "name": "Running",
+      "wave": "000001111"
+    },
+    {
+      "name": "Issue",
+      "wave": "xx6xxxx8x",
+      "data": [
+        "36",
+        "A1"
+      ]
+    },
+    {
+      "name": "Pending",
+      "wave": "xx6..xxxx",
+      "data": [
+        "36"
+      ]
+    },
+    {
+      "name": "Stall",
+      "wave": "001110000"
+    },
+    {
+      "name": "Commit",
+      "wave": "000001010"
+    },
+    {
+      "name": "WData",
+      "wave": "xxxxx6x8x",
+      "data": [
+        "36",
+        "A1"
+      ]
+    },
+    {
+      "name": "CFG",
+      "wave": "6....8.2.",
+      "data": [
+        "00",
+        "36",
+        "A1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample Set EN, Running and Issue at each left bridge edge. Commit and WData apply on that edge; Enable, Pending, Stall and CFG are post-edge."
+  }
+}

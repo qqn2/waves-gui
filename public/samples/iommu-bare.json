@@ -1,0 +1,112 @@
+{
+  "head": {
+    "text": "RISC-V IOMMU: Bare bypass versus an identity mapping",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Engine",
+      "wave": "68.2.568",
+      "data": [
+        "Bare",
+        "1LVL",
+        "Bare",
+        "1LVL",
+        "Bare",
+        "1LVL"
+      ]
+    },
+    {
+      "name": "Op",
+      "wave": "68256825",
+      "data": [
+        "W",
+        "R",
+        "W",
+        "R",
+        "R",
+        "W",
+        "R",
+        "R"
+      ]
+    },
+    {
+      "name": "IOVA",
+      "wave": "68256825",
+      "data": [
+        "3020",
+        "3020",
+        "3020",
+        "3020",
+        "A020",
+        "5008",
+        "5008",
+        "3020"
+      ]
+    },
+    {
+      "name": "Wdata",
+      "wave": "6x8xx2xx",
+      "data": [
+        "31",
+        "C7",
+        "6E"
+      ]
+    },
+    {
+      "name": "Path",
+      "wave": "68256825",
+      "data": [
+        "Direct",
+        "Remap",
+        "Remap",
+        "Direct",
+        "Direct",
+        "Identity",
+        "Direct",
+        "Remap"
+      ]
+    },
+    {
+      "name": "LeafPPN",
+      "wave": "x68xx2x5",
+      "data": [
+        "A",
+        "A",
+        "5",
+        "A"
+      ]
+    },
+    {
+      "name": "SPA",
+      "wave": "68256825",
+      "data": [
+        "3020",
+        "A020",
+        "A020",
+        "3020",
+        "A020",
+        "5008",
+        "5008",
+        "A020"
+      ]
+    },
+    {
+      "name": "Rdata",
+      "wave": "x6x82x56",
+      "data": [
+        "A1",
+        "31",
+        "C7",
+        "6E",
+        "C7"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One complete access per position, serialized across both ports. Writes are visible to the next access. This is a RAM model, not PCIe ordering or walk latency."
+  }
+}

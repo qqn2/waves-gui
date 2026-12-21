@@ -1,0 +1,120 @@
+{
+  "head": {
+    "text": "True dual-port SRAM: two operations on one edge",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPP"
+    },
+    {
+      "name": "Op0",
+      "wave": "682568",
+      "data": [
+        "R",
+        "W",
+        "R",
+        "R",
+        "W",
+        "R"
+      ]
+    },
+    {
+      "name": "Addr0",
+      "wave": "682568",
+      "data": [
+        "A",
+        "A",
+        "A",
+        "B",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "D0",
+      "wave": "x6xx8x",
+      "data": [
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Q0",
+      "wave": "6.82.5",
+      "data": [
+        "1",
+        "6",
+        "9",
+        "3"
+      ]
+    },
+    {
+      "name": "Op1",
+      "wave": "682568",
+      "data": [
+        "R",
+        "R",
+        "W",
+        "R",
+        "W",
+        "R"
+      ]
+    },
+    {
+      "name": "Addr1",
+      "wave": "682568",
+      "data": [
+        "B",
+        "B",
+        "B",
+        "A",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "D1",
+      "wave": "xx6x8x",
+      "data": [
+        "9",
+        "3"
+      ]
+    },
+    {
+      "name": "Q1",
+      "wave": "68.2.5",
+      "data": [
+        "4",
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "CellA",
+      "wave": "68..2.",
+      "data": [
+        "1",
+        "6",
+        "3"
+      ]
+    },
+    {
+      "name": "CellB",
+      "wave": "6.8.2.",
+      "data": [
+        "4",
+        "9",
+        "7"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Both ports sample commands at the left rising edge. Cell contents and Q registers show the resulting state."
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "head": {
+    "text": "Mailbox: protect the unread reply and match its token",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "682568256",
+      "data": [
+        "Post",
+        "Post",
+        "Reply",
+        "Post",
+        "Take",
+        "Post",
+        "Reply",
+        "Reply",
+        "Take"
+      ]
+    },
+    {
+      "name": "ID",
+      "wave": "6825x682x",
+      "data": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "Byte",
+      "wave": "6825x682x",
+      "data": [
+        "2A",
+        "FF",
+        "2B",
+        "FF",
+        "FF",
+        "2B",
+        "00"
+      ]
+    },
+    {
+      "name": "Effect",
+      "wave": "682568256",
+      "data": [
+        "Claim",
+        "Busy",
+        "Deliver",
+        "Busy",
+        "Free",
+        "Claim",
+        "Drop",
+        "Deliver",
+        "Free"
+      ]
+    },
+    {
+      "name": "Owner",
+      "wave": "6.8.25.68",
+      "data": [
+        "Peer",
+        "Host",
+        "Free",
+        "Peer",
+        "Host",
+        "Free"
+      ]
+    },
+    {
+      "name": "Tag",
+      "wave": "6...x8..x",
+      "data": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "Slot",
+      "wave": "6.8.x2.5x",
+      "data": [
+        "2A",
+        "2B",
+        "FF",
+        "00"
+      ]
+    },
+    {
+      "name": "Read",
+      "wave": "xxxx6xxx8",
+      "data": [
+        "2B",
+        "00"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is one ordered attempt, not a clock interval. Effect and Read describe that attempt; Owner, Tag and Slot show its result."
+  }
+}

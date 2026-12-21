@@ -1,0 +1,75 @@
+{
+  "head": {
+    "text": "Two elastic registers: advance both on one edge",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPP"
+    },
+    {
+      "name": "in_valid",
+      "wave": "11111000000"
+    },
+    {
+      "name": "in_ready",
+      "wave": "11001000111"
+    },
+    {
+      "name": "in_data",
+      "wave": "682..xxxxxx",
+      "data": [
+        "H0",
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "name": "rear",
+      "wave": "x68..2...xx",
+      "data": [
+        "H0",
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "name": "move",
+      "wave": "01001000100"
+    },
+    {
+      "name": "out_valid",
+      "wave": "00111111110"
+    },
+    {
+      "name": "out_ready",
+      "wave": "00001000111"
+    },
+    {
+      "name": "out_data",
+      "wave": "xx6..8...2x",
+      "data": [
+        "H0",
+        "A1",
+        "A2"
+      ]
+    },
+    {
+      "name": "used",
+      "wave": "68......25.",
+      "data": [
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Read both registers and all handshakes before the left rising edge. All moves occur together; used is post-edge."
+  }
+}

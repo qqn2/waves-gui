@@ -1,0 +1,88 @@
+{
+  "head": {
+    "text": "AXI4 unaligned INCR: merge a nine-byte write",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPP"
+    },
+    {
+      "name": "AWADDR",
+      "wave": "6xxxx",
+      "data": [
+        "1001"
+      ]
+    },
+    {
+      "name": "AWLEN",
+      "wave": "6xxxx",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "AWSIZE",
+      "wave": "6xxxx",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "WVALID",
+      "wave": "01111"
+    },
+    {
+      "name": "WREADY",
+      "wave": "11101"
+    },
+    {
+      "name": "Beat addr",
+      "wave": "x682.",
+      "data": [
+        "1001",
+        "1004",
+        "1008"
+      ]
+    },
+    {
+      "name": "WSTRB",
+      "wave": "x682.",
+      "data": [
+        "1110",
+        "1111",
+        "0011"
+      ]
+    },
+    {
+      "name": "WDATA",
+      "wave": "x682.",
+      "data": [
+        "A3A2A100",
+        "A7A6A5A4",
+        "0000A9A8"
+      ]
+    },
+    {
+      "name": "WLAST",
+      "wave": "x001."
+    },
+    {
+      "name": "Word+",
+      "wave": "x6825",
+      "data": [
+        "A3A2A1CC",
+        "A7A6A5A4",
+        "CCCCCCCC",
+        "CCCCA9A8"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample AW and W at left rising edges. Word+ shows the addressed target word immediately after each edge, even during a stall."
+  }
+}

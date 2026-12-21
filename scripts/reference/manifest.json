@@ -1,0 +1,279 @@
+{
+  "translation": [
+    "iommu/device-context",
+    "iommu/page-walk",
+    "iommu/permissions",
+    "iommu/iotlb-hit",
+    "iommu/remap"
+  ],
+  "virtual": [
+    "iommu/two-stage",
+    "iommu/pasid",
+    "iommu/ats",
+    "iommu/device-invalidation",
+    "iommu/pri"
+  ],
+  "transactions": [
+    "pcie/tag-window",
+    "pcie/byte-enables",
+    "pcie/payload-limit",
+    "pcie/read-limit",
+    "pcie/page-boundary"
+  ],
+  "link": [
+    "pcie/config-read",
+    "pcie/unsupported-request",
+    "pcie/credits",
+    "pcie/replay",
+    "pcie/msix"
+  ],
+  "cdc": [
+    "cdc/level",
+    "cdc/toggle",
+    "cdc/handshake",
+    "cdc/gray-counter",
+    "cdc/fifo-pointers"
+  ],
+  "memory": [
+    "ddr/burst",
+    "ddr/write-recovery",
+    "ddr/turnaround",
+    "ddr/refresh",
+    "sram/read-first"
+  ],
+  "fabric": [
+    "fabric/axi-ids",
+    "fabric/axi-interleave",
+    "fabric/round-robin",
+    "fabric/packet-lock"
+  ],
+  "serial": [
+    "serial/spi-frame",
+    "serial/flash-id",
+    "serial/uart",
+    "serial/can-arbitration"
+  ],
+  "dma": [
+    "dma/copy",
+    "dma/completion",
+    "dma/ring",
+    "dma/noncoherent",
+    "cache/mshr"
+  ],
+  "system": [
+    "power/power-good",
+    "power/wake-request",
+    "logic/clock-gate",
+    "logic/skid-buffer"
+  ],
+  "ioqueue": [
+    "iommu/device-directory",
+    "iommu/process-directory",
+    "iommu/superpage",
+    "iommu/page-split",
+    "iommu/fault-queue"
+  ],
+  "vmops": [
+    "iommu/command-ring",
+    "iommu/selective-invalidation",
+    "iommu/fence",
+    "iommu/interrupt-remap",
+    "iommu/nested-permissions"
+  ],
+  "endpoint": [
+    "pcie/bar-size",
+    "pcie/bar-window",
+    "pcie/peer-write",
+    "pcie/virtual-function",
+    "pcie/function-reset"
+  ],
+  "ltssm": [
+    "pcie/retrain",
+    "pcie/hot-reset",
+    "pcie/l0s",
+    "pcie/l1",
+    "pcie/correctable"
+  ],
+  "dram": [
+    "ddr/column-spacing",
+    "ddr/auto-precharge",
+    "ddr/dqs-write",
+    "ddr/self-refresh",
+    "ddr/queue"
+  ],
+  "array": [
+    "sram/byte-enable",
+    "sram/dual-port",
+    "sram/register-bypass",
+    "sram/cam",
+    "sram/scrub"
+  ],
+  "dataflow": [
+    "streams/position-bytes",
+    "streams/routing",
+    "streams/id",
+    "streams/width",
+    "streams/rate"
+  ],
+  "queues": [
+    "logic/show-ahead",
+    "logic/elastic-two",
+    "logic/packet-fifo",
+    "logic/overflow",
+    "logic/cut-through"
+  ],
+  "sync": [
+    "cdc/bundled-data",
+    "cdc/fifo-full",
+    "cdc/fifo-empty",
+    "cdc/watermark",
+    "cdc/related-clock"
+  ],
+  "decoders": [
+    "fabric/axi-fixed",
+    "fabric/axi-wrap",
+    "fabric/axi-narrow",
+    "fabric/axi-unaligned",
+    "fabric/axi-boundary"
+  ],
+  "switch": [
+    "fabric/axi-writes",
+    "fabric/axi-exclusive",
+    "fabric/axi-upsize",
+    "fabric/axi-downsize",
+    "fabric/axi-crossbar"
+  ],
+  "mesi": [
+    "coherence/shared",
+    "coherence/upgrade",
+    "coherence/intervention",
+    "coherence/false-sharing",
+    "coherence/directory"
+  ],
+  "noc": [
+    "noc/flits",
+    "noc/virtual-channels",
+    "noc/vc-credits",
+    "noc/head-of-line",
+    "noc/wormhole"
+  ],
+  "cachecpu": [
+    "cache/write-allocate",
+    "cache/write-through",
+    "cache/refill",
+    "cache/nonblocking",
+    "cache/forward"
+  ],
+  "spiflash": [
+    "serial/flash-program",
+    "serial/qspi-read",
+    "serial/i2c-write",
+    "serial/i2c-recovery",
+    "serial/i2c-ten-bit"
+  ],
+  "interrupt": [
+    "firmware/level",
+    "firmware/pending",
+    "firmware/priority",
+    "firmware/coalescing",
+    "firmware/polling"
+  ],
+  "virtmem": [
+    "iommu/ats-range",
+    "iommu/pri-window",
+    "iommu/demand-page",
+    "iommu/bare",
+    "iommu/context-cache"
+  ],
+  "transactions2": [
+    "pcie/completion-boundary",
+    "pcie/tag-namespaces",
+    "pcie/msi",
+    "pcie/switch-routing",
+    "pcie/power-budget"
+  ],
+  "coherent": [
+    "coherence/snoop-filter",
+    "coherence/read-unique",
+    "coherence/snoop-channels",
+    "coherence/chi-read",
+    "coherence/chi-retry"
+  ],
+  "chiplets": [
+    "chiplets/cxl-cache",
+    "chiplets/cxl-mem",
+    "chiplets/hdm",
+    "chiplets/ucie-flit",
+    "chiplets/ucie-retry"
+  ],
+  "boardbus": [
+    "boardbus/wishbone-read",
+    "boardbus/wishbone-pipeline",
+    "boardbus/wishbone-retry",
+    "boardbus/tilelink-get",
+    "boardbus/tilelink-put"
+  ],
+  "network": [
+    "networking/mac-frame",
+    "networking/pause",
+    "networking/mii",
+    "networking/rgmii",
+    "networking/xgmii"
+  ],
+  "media": [
+    "media/line",
+    "media/exposure",
+    "media/short-packet",
+    "media/long-packet",
+    "media/virtual-channel"
+  ],
+  "usb": [
+    "usb/reset",
+    "usb/control",
+    "usb/bulk-out",
+    "usb/interrupt",
+    "usb/isochronous"
+  ],
+  "can": [
+    "serial/uart-parity",
+    "serial/oversample",
+    "serial/flow-control",
+    "serial/can-stuff",
+    "serial/can-fd"
+  ],
+  "peripherals": [
+    "peripherals/timer",
+    "peripherals/watchdog",
+    "peripherals/pwm",
+    "peripherals/capture",
+    "peripherals/encoder"
+  ],
+  "control": [
+    "power/frequency",
+    "power/dependency",
+    "power/thermal",
+    "power/brownout",
+    "power/always-on"
+  ],
+  "logic2": [
+    "logic/pipeline",
+    "logic/fsm",
+    "logic/moore-mealy",
+    "logic/reorder",
+    "logic/clock-mux"
+  ],
+  "firmware2": [
+    "firmware/start",
+    "firmware/set-clear",
+    "firmware/mailbox",
+    "firmware/timeout",
+    "firmware/clock-enable"
+  ],
+  "dma2": [
+    "dma/peripheral",
+    "dma/scatter-gather",
+    "dma/burst",
+    "dma/pause",
+    "dma/coherent"
+  ]
+}

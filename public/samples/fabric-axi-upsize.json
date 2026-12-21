@@ -1,0 +1,90 @@
+{
+  "head": {
+    "text": "AXI4 upsizer: pack four 32-bit writes into one 128-bit beat",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "sAW",
+      "wave": "6xxxxxxx",
+      "data": [
+        "100/3/2"
+      ]
+    },
+    {
+      "name": "mAW",
+      "wave": "x6xxxxxx",
+      "data": [
+        "100/0/4"
+      ]
+    },
+    {
+      "name": "sWDATA",
+      "wave": "x68x25xx",
+      "data": [
+        "11",
+        "22",
+        "33",
+        "44"
+      ]
+    },
+    {
+      "name": "sWSTRB",
+      "wave": "x68x25xx",
+      "data": [
+        "F",
+        "5",
+        "A",
+        "3"
+      ]
+    },
+    {
+      "name": "sWLAST",
+      "wave": "x00x01xx"
+    },
+    {
+      "name": "Mask",
+      "wave": "682.56.8",
+      "data": [
+        "0000",
+        "000F",
+        "005F",
+        "0A5F",
+        "3A5F",
+        "0000"
+      ]
+    },
+    {
+      "name": "mWDATA",
+      "wave": "xxxxxx6.",
+      "data": [
+        "44332211"
+      ]
+    },
+    {
+      "name": "mWSTRB",
+      "wave": "xxxxxx6.",
+      "data": [
+        "3A5F"
+      ]
+    },
+    {
+      "name": "mWLAST",
+      "wave": "xxxxxx1."
+    },
+    {
+      "name": "mWREADY",
+      "wave": "11111101"
+    }
+  ],
+  "foot": {
+    "text": "Sample at left edges. sW shows accepted words; Mask is post-edge. The filled register drives mW next cycle."
+  }
+}

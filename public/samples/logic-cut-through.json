@@ -1,0 +1,78 @@
+{
+  "head": {
+    "text": "Cut-through FIFO: start after two beats",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "in_valid",
+      "wave": "0101010000"
+    },
+    {
+      "name": "in_data",
+      "wave": "x6x8x2xxxx",
+      "data": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "name": "in_eop",
+      "wave": "0000010000"
+    },
+    {
+      "name": "used",
+      "wave": "6.8.2568.2",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "open",
+      "wave": "0000111110"
+    },
+    {
+      "name": "head",
+      "wave": "xxxx68.2.x",
+      "data": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "name": "request",
+      "wave": "0010101010"
+    },
+    {
+      "name": "sent",
+      "wave": "xxxx6x8x2x",
+      "data": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "name": "sent_eop",
+      "wave": "0000000010"
+    }
+  ],
+  "foot": {
+    "text": "Read used, open and head before the left rising edge. Sent and sent_eop log transfers at that edge; state changes appear next column."
+  }
+}

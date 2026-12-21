@@ -1,0 +1,77 @@
+{
+  "head": {
+    "text": "SPI: pause the clock inside a DAC write",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CS_n",
+      "wave": "10......1."
+    },
+    {
+      "name": "SCK rises",
+      "wave": "6.825682.5",
+      "data": [
+        "0",
+        "4",
+        "4",
+        "0",
+        "4",
+        "4",
+        "0",
+        "4"
+      ]
+    },
+    {
+      "name": "SDI bits",
+      "wave": "xx68x25xx6",
+      "data": [
+        "0001",
+        "0010",
+        "0011",
+        "0100",
+        "1110"
+      ]
+    },
+    {
+      "name": "taken",
+      "wave": "6.82.56.8.",
+      "data": [
+        "0",
+        "4",
+        "8",
+        "12",
+        "16",
+        "0"
+      ]
+    },
+    {
+      "name": "prefix",
+      "wave": "xx68.25.xx",
+      "data": [
+        "1",
+        "12",
+        "123",
+        "1234"
+      ]
+    },
+    {
+      "name": "load",
+      "wave": "0.......10"
+    },
+    {
+      "name": "DAC in",
+      "wave": "6.......8.",
+      "data": [
+        "000",
+        "234"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One position is a four-clock burst or a control interval, not a fixed duration. Sample SDI on SCK rises; read state afterward."
+  }
+}

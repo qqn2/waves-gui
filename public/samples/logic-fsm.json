@@ -1,0 +1,59 @@
+{
+  "head": {
+    "text": "One-hot FSM: which edge accepts the next job?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPP"
+    },
+    {
+      "name": "start",
+      "wave": "010001100"
+    },
+    {
+      "name": "finish",
+      "wave": "000100010"
+    },
+    {
+      "name": "ack",
+      "wave": "000001001"
+    },
+    {
+      "name": "accepted",
+      "wave": "010000100"
+    },
+    {
+      "name": "q[2:0]",
+      "wave": "68.2.5682",
+      "data": [
+        "001",
+        "010",
+        "100",
+        "001",
+        "010",
+        "100",
+        "001"
+      ]
+    },
+    {
+      "name": "idle",
+      "wave": "100001001"
+    },
+    {
+      "name": "busy",
+      "wave": "011000100"
+    },
+    {
+      "name": "done",
+      "wave": "000110010"
+    }
+  ],
+  "foot": {
+    "text": "Each left rising edge samples start, finish and ack against the old state. Accepted marks that edge; q and its bits show the result."
+  }
+}

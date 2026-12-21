@@ -1,0 +1,99 @@
+{
+  "head": {
+    "text": "Related clocks: time a direct valid and data path",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ns",
+      "wave": "682568256825682568",
+      "data": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17",
+        "18",
+        "19",
+        "20",
+        "21",
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "27"
+      ]
+    },
+    {
+      "name": "src_clk",
+      "wave": "0.1.0.1.0.1.0.1.0."
+    },
+    {
+      "name": "dst_clk",
+      "wave": "01.0.1.0.1.0.1.0.1"
+    },
+    {
+      "name": "launch",
+      "wave": "x.6x......8x..2x..",
+      "data": [
+        "A5",
+        "3C",
+        "F0"
+      ]
+    },
+    {
+      "name": "src_v",
+      "wave": "0.1...0...1......."
+    },
+    {
+      "name": "src_q",
+      "wave": "6.8...2...5...6...",
+      "data": [
+        "00",
+        "A5",
+        "00",
+        "3C",
+        "F0"
+      ]
+    },
+    {
+      "name": "pin_v",
+      "wave": "0...1...0...1....."
+    },
+    {
+      "name": "pin_data",
+      "wave": "6...8...2...5...6.",
+      "data": [
+        "00",
+        "A5",
+        "00",
+        "3C",
+        "F0"
+      ]
+    },
+    {
+      "name": "take",
+      "wave": "0....10......10..1"
+    },
+    {
+      "name": "dst_q",
+      "wave": "6....8.......2...5",
+      "data": [
+        "00",
+        "A5",
+        "3C",
+        "F0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One ns per step. Rises sample prior pins or the launch input; pins show 2 ns delay and registers show new state."
+  }
+}

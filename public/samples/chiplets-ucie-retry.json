@@ -1,0 +1,111 @@
+{
+  "head": {
+    "text": "UCIe 1.1: replay a retained flit without a second delivery",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "682568256825",
+      "data": [
+        "New",
+        "New",
+        "Pass",
+        "ACK",
+        "Reject",
+        "NAK",
+        "Replay",
+        "Pass",
+        "New",
+        "ACK",
+        "Pass",
+        "ACK"
+      ]
+    },
+    {
+      "name": "Offer",
+      "wave": "68xxxxxx2xxx",
+      "data": [
+        "red",
+        "blue",
+        "gold"
+      ]
+    },
+    {
+      "name": "Tx ID",
+      "wave": "68xxxx2x5xxx",
+      "data": [
+        "A",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "Tx data",
+      "wave": "68xxxx2x5xxx",
+      "data": [
+        "red",
+        "blue",
+        "blue",
+        "gold"
+      ]
+    },
+    {
+      "name": "Rx ID",
+      "wave": "xx6x8xx2xx5x",
+      "data": [
+        "A",
+        "B",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "Feedback",
+      "wave": "xxx6x8xxx2x5",
+      "data": [
+        "AckA",
+        "FromB",
+        "AckB",
+        "AckC"
+      ]
+    },
+    {
+      "name": "Retained",
+      "wave": "68.2....56.x",
+      "data": [
+        "A",
+        "AB",
+        "B",
+        "BC",
+        "C"
+      ]
+    },
+    {
+      "name": "Expect",
+      "wave": "6.8....2..5.",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "Deliver",
+      "wave": "xx6xxxx8xx2x",
+      "data": [
+        "red",
+        "blue",
+        "gold"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is an ordered adapter event, not a link cycle or standalone control packet. State follows that event; propagation gaps are omitted."
+  }
+}

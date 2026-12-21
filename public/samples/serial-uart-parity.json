@@ -1,0 +1,81 @@
+{
+  "head": {
+    "text": "UART 8E1: two high samples after 0x07",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "field",
+      "wave": "68256825682",
+      "data": [
+        "start",
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "even",
+        "stop"
+      ]
+    },
+    {
+      "name": "mid/T",
+      "wave": "68256825682",
+      "data": [
+        "0.5",
+        "1.5",
+        "2.5",
+        "3.5",
+        "4.5",
+        "5.5",
+        "6.5",
+        "7.5",
+        "8.5",
+        "9.5",
+        "10.5"
+      ]
+    },
+    {
+      "name": "RX",
+      "wave": "01..0....1."
+    },
+    {
+      "name": "byte",
+      "wave": "6825.......",
+      "data": [
+        "00",
+        "01",
+        "03",
+        "07"
+      ]
+    },
+    {
+      "name": "ones",
+      "wave": "6825.....6.",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "name": "P ok",
+      "wave": "xxxxxxxxx1."
+    },
+    {
+      "name": "accept",
+      "wave": "0.........1"
+    }
+  ],
+  "foot": {
+    "text": "One step per bit period. Sample RX at mid/T; the data, count and decisions include that center sample."
+  }
+}

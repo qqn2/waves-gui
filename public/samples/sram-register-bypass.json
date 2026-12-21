@@ -1,0 +1,124 @@
+{
+  "head": {
+    "text": "Register file: bypass a write to either operand",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPP"
+    },
+    {
+      "name": "WE",
+      "wave": "010110"
+    },
+    {
+      "name": "WA",
+      "wave": "682568",
+      "data": [
+        "R4",
+        "R3",
+        "R3",
+        "R4",
+        "R3",
+        "R3"
+      ]
+    },
+    {
+      "name": "WD",
+      "wave": "682568",
+      "data": [
+        "7",
+        "8",
+        "1",
+        "9",
+        "6",
+        "4"
+      ]
+    },
+    {
+      "name": "RA",
+      "wave": "682568",
+      "data": [
+        "R3",
+        "R3",
+        "R3",
+        "R3",
+        "R3",
+        "R4"
+      ]
+    },
+    {
+      "name": "RB",
+      "wave": "682568",
+      "data": [
+        "R4",
+        "R4",
+        "R4",
+        "R4",
+        "R3",
+        "R3"
+      ]
+    },
+    {
+      "name": "RawA",
+      "wave": "6.8..2",
+      "data": [
+        "2",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "name": "RawB",
+      "wave": "6...82",
+      "data": [
+        "5",
+        "8",
+        "6"
+      ]
+    },
+    {
+      "name": "Fwd",
+      "wave": "682568",
+      "data": [
+        "00",
+        "01",
+        "00",
+        "10",
+        "11",
+        "00"
+      ]
+    },
+    {
+      "name": "SrcA",
+      "wave": "682568",
+      "data": [
+        "2",
+        "8",
+        "8",
+        "8",
+        "6",
+        "9"
+      ]
+    },
+    {
+      "name": "SrcB",
+      "wave": "682568",
+      "data": [
+        "5",
+        "5",
+        "5",
+        "9",
+        "6",
+        "6"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Addresses, write inputs, Raw and Fwd are pre-edge samples. At each left rising edge the operands capture and the write commits together."
+  }
+}

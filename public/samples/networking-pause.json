@@ -1,0 +1,71 @@
+{
+  "head": {
+    "text": "Ethernet PAUSE: let the current frame finish",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Time bt",
+      "wave": "68256825",
+      "data": [
+        "0",
+        "160",
+        "256",
+        "512",
+        "768",
+        "1024",
+        "1600",
+        "1696"
+      ]
+    },
+    {
+      "name": "RX Q",
+      "wave": "6xxxxxxx",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "Left bt",
+      "wave": "682568..",
+      "data": [
+        "1024",
+        "864",
+        "768",
+        "512",
+        "256",
+        "0"
+      ]
+    },
+    {
+      "name": "Blocked",
+      "wave": "11111000"
+    },
+    {
+      "name": "TX",
+      "wave": "682..568",
+      "data": [
+        "A",
+        "Gap",
+        "Idle",
+        "B",
+        "Gap",
+        "Idle"
+      ]
+    },
+    {
+      "name": "Queued B",
+      "wave": "11111000"
+    },
+    {
+      "name": "Start B",
+      "wave": "00000100"
+    }
+  ],
+  "foot": {
+    "text": "Uneven snapshots in bit times. Advance the timer and TX first, apply any PAUSE update, then show the grant and resulting state."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "head": { "text": "PCIe · Two reads complete in reverse order", "tick": 0 },
+  "config": { "hscale": 4 },
+  "signal": [
+    { "name": "Direction",    "wave": "2222", "data": ["TX", "TX", "RX", "RX"] },
+    { "name": "TLP",          "wave": "6886", "data": ["MRd", "MRd", "CplD", "CplD"] },
+    { "name": "Requester ID", "wave": "2222", "data": ["0x0300", "0x0300", "0x0300", "0x0300"] },
+    { "name": "Tag",          "wave": "6886", "data": ["0x06", "0x12", "0x12", "0x06"] },
+    { "name": "Address",      "wave": "68x.", "data": ["0x2040", "0x2140"] },
+    { "name": "Lower Addr",   "wave": "x.86", "data": ["0x40", "0x40"] },
+    { "name": "Data",         "wave": "x.86", "data": ["0xB7", "0x4D"] },
+    { "name": "Status",       "wave": "x.86", "data": ["SC", "SC"] },
+    { "name": "Open reads",   "wave": "2222", "data": ["1", "2", "1", "0"] }
+  ],
+  "foot": { "text": "Packet order, not elapsed time. Both reads have Lower Addr 0x40. Match by Requester ID and Tag." }
+}

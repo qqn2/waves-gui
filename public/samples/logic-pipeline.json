@@ -1,0 +1,90 @@
+{
+  "head": {
+    "text": "Two-stage pipeline: a new word every cycle",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "launch",
+      "wave": "10111000"
+    },
+    {
+      "name": "in tag",
+      "wave": "6x825xxx",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "x",
+      "wave": "6x825xxx",
+      "data": [
+        "5",
+        "9",
+        "126",
+        "253"
+      ]
+    },
+    {
+      "name": "S1 valid",
+      "wave": "01011100"
+    },
+    {
+      "name": "S1 tag",
+      "wave": "x6x825xx",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "sum",
+      "wave": "x6x825xx",
+      "data": [
+        "8",
+        "12",
+        "129",
+        "0"
+      ]
+    },
+    {
+      "name": "out valid",
+      "wave": "00101110"
+    },
+    {
+      "name": "out tag",
+      "wave": "xx6x825x",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "y",
+      "wave": "xx6x825x",
+      "data": [
+        "16",
+        "24",
+        "2",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Edge n launches x. The first register updates at n+1 and the output at n+2. All lanes show post-edge values."
+  }
+}

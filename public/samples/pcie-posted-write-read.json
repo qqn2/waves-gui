@@ -1,0 +1,16 @@
+{
+  "head": { "text": "PCIe · A posted write and a non-posted read", "tick": 0 },
+  "config": { "hscale": 4 },
+  "signal": [
+    { "name": "Direction",    "wave": "222", "data": ["TX", "TX", "RX"] },
+    { "name": "TLP",          "wave": "688", "data": ["MWr", "MRd", "CplD"] },
+    { "name": "Requester ID", "wave": "222", "data": ["0x0300", "0x0300", "0x0300"] },
+    { "name": "Tag",          "wave": "288", "data": ["0x00", "0x0B", "0x0B"] },
+    { "name": "Address",      "wave": "68x", "data": ["0x1000", "0x1010"] },
+    { "name": "Lower Addr",   "wave": "x.8", "data": ["0x10"] },
+    { "name": "Data",         "wave": "6x8", "data": ["0x35", "0xA502"] },
+    { "name": "Status",       "wave": "x.8", "data": ["SC"] },
+    { "name": "Open reads",   "wave": "222", "data": ["0", "1", "0"] }
+  ],
+  "foot": { "text": "One decoded TLP per column, not clock cycles. Open reads counts pending reads after each packet." }
+}

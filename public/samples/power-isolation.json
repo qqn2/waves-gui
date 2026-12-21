@@ -1,0 +1,13 @@
+{
+  "head": { "text": "Power isolation: protect an always-on interrupt input", "tick": 0 },
+  "config": { "hscale": 2 },
+  "signal": [
+    { "name": "pwr_en",    "wave": "1..0..1....." },
+    { "name": "pwr_good",  "wave": "1...0..1...." },
+    { "name": "src_ready", "wave": "1..0.....1.." },
+    { "name": "isolate",   "wave": "0.1.......0." },
+    { "name": "raw_irq",   "wave": "1..x....1..0" },
+    { "name": "aon_irq",   "wave": "1.0.......10" }
+  ],
+  "foot": { "text": "Digital steps. Clamp low before shutdown. Release only after power and source readiness are confirmed." }
+}

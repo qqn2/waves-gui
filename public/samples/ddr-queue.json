@@ -1,0 +1,115 @@
+{
+  "head": {
+    "text": "DDR read queue: let a ready bank pass a waiting one",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CK",
+      "wave": "PPPPPPPPPPPPPPPPP"
+    },
+    {
+      "name": "Arrive",
+      "wave": "6x82xxxxxxxxxxxxx",
+      "data": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "Target",
+      "wave": "6x82xxxxxxxxxxxxx",
+      "data": [
+        "B0:8",
+        "B1:8",
+        "B1:16"
+      ]
+    },
+    {
+      "name": "Local",
+      "wave": "xx68.2.5...xxxxxx",
+      "data": [
+        "B",
+        "C",
+        "AC",
+        "C"
+      ]
+    },
+    {
+      "name": "CCD left",
+      "wave": "6..825682568256..",
+      "data": [
+        "0",
+        "3",
+        "2",
+        "1",
+        "0",
+        "3",
+        "2",
+        "1",
+        "0",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "CMD",
+      "wave": "6825..68..25.....",
+      "data": [
+        "ACT0",
+        "NOP",
+        "RD1",
+        "NOP",
+        "RD0",
+        "NOP",
+        "RD1",
+        "NOP"
+      ]
+    },
+    {
+      "name": "Issued",
+      "wave": "xx6xxx8xxx2xxxxxx",
+      "data": [
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "Waiting",
+      "wave": "6..8..2...xxxxxxx",
+      "data": [
+        "A",
+        "AC",
+        "C"
+      ]
+    },
+    {
+      "name": "Tag out",
+      "wave": "xxxxxxxx6xxx8xxx2",
+      "data": [
+        "B",
+        "A",
+        "C"
+      ]
+    },
+    {
+      "name": "First DQ",
+      "wave": "xxxxxxxx6xxx8xxx2",
+      "data": [
+        "88",
+        "08",
+        "90"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At the left CK rise admit arrivals, test Local and CCD left, then issue one command. Waiting is post-issue. Returns mark burst starts."
+  }
+}

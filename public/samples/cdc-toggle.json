@@ -1,0 +1,46 @@
+{
+  "head": {
+    "text": "CDC: recover both edges of a toggle",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "src_clk",
+      "wave": "010101010101010101"
+    },
+    {
+      "name": "send",
+      "wave": "10.....1.0........"
+    },
+    {
+      "name": "src_tog",
+      "wave": "01.......0........"
+    },
+    {
+      "name": "dst_clk",
+      "wave": "0.10.10.10.10.10.1"
+    },
+    {
+      "name": "sync1",
+      "wave": "0.1........0......"
+    },
+    {
+      "name": "sync2",
+      "wave": "0....1........0..."
+    },
+    {
+      "name": "prev",
+      "wave": "0.......1........0"
+    },
+    {
+      "name": "event",
+      "wave": "0....1..0.....1..0"
+    }
+  ],
+  "foot": {
+    "text": "Rises sample old levels. Steps show updated flops and XOR; send changes after source rises."
+  }
+}

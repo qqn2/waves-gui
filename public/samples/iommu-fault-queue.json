@@ -1,0 +1,140 @@
+{
+  "head": {
+    "text": "IOMMU: publish and drain a wrapped fault queue",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "68256825682",
+      "data": [
+        "Log",
+        "Post",
+        "Log",
+        "Post",
+        "Log",
+        "Post",
+        "Fetch",
+        "Fetch",
+        "Ack",
+        "Fetch",
+        "Ack"
+      ]
+    },
+    {
+      "name": "DMA",
+      "wave": "6x8x2xxxxxx",
+      "data": [
+        "W21",
+        "R37",
+        "W21"
+      ]
+    },
+    {
+      "name": "IOVA",
+      "wave": "6x8x2xxxxxx",
+      "data": [
+        "2040",
+        "5008",
+        "7070"
+      ]
+    },
+    {
+      "name": "FQ PA",
+      "wave": "6x8x2x56x8x",
+      "data": [
+        "80060",
+        "80000",
+        "80020",
+        "80060",
+        "80000",
+        "80020"
+      ]
+    },
+    {
+      "name": "DID",
+      "wave": "6x8x2x56x8x",
+      "data": [
+        "21",
+        "37",
+        "21",
+        "21",
+        "37",
+        "21"
+      ]
+    },
+    {
+      "name": "TTYP",
+      "wave": "6x8x2x56x8x",
+      "data": [
+        "3",
+        "2",
+        "3",
+        "3",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "CAUSE",
+      "wave": "6x8x2x56x8x",
+      "data": [
+        "15",
+        "13",
+        "15",
+        "15",
+        "13",
+        "15"
+      ]
+    },
+    {
+      "name": "iotval",
+      "wave": "6x8x2x56x8x",
+      "data": [
+        "2040",
+        "5008",
+        "7070",
+        "2040",
+        "5008",
+        "7070"
+      ]
+    },
+    {
+      "name": "fqh",
+      "wave": "6.......8.2",
+      "data": [
+        "3",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "fqt",
+      "wave": "68.2.5.....",
+      "data": [
+        "3",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "Used",
+      "wave": "68.2.5..6.8",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position completes one named producer or software action. Register values and occupancy are post-action; Log and Post express ordering, not a required delay."
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "head": {
+    "text": "AXI4 write — one address held across three stalls",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    [
+      "Write address (AW)",
+      {
+        "name": "ACLK",
+        "wave": "P......."
+      },
+      {
+        "name": "AWADDR",
+        "wave": "x.3...x.",
+        "data": [
+          "0x3040"
+        ]
+      },
+      {
+        "name": "AWLEN",
+        "wave": "x.=...x.",
+        "data": [
+          "0"
+        ]
+      },
+      {
+        "name": "AWSIZE",
+        "wave": "x.=...x.",
+        "data": [
+          "2"
+        ]
+      },
+      {
+        "name": "AWBURST",
+        "wave": "x.=...x.",
+        "data": [
+          "INCR"
+        ]
+      },
+      {
+        "name": "AWVALID",
+        "wave": "0.1...0."
+      },
+      {
+        "name": "AWREADY",
+        "wave": "0....10."
+      }
+    ],
+    {},
+    [
+      "Write data (W)",
+      {
+        "name": "WDATA",
+        "wave": "x...6.x.",
+        "data": [
+          "0x5A"
+        ]
+      },
+      {
+        "name": "WSTRB",
+        "wave": "x...=.x.",
+        "data": [
+          "0xF"
+        ]
+      },
+      {
+        "name": "WLAST",
+        "wave": "0...1.0."
+      },
+      {
+        "name": "WVALID",
+        "wave": "0...1.0."
+      },
+      {
+        "name": "WREADY",
+        "wave": "0....10."
+      }
+    ],
+    {},
+    [
+      "Write response (B)",
+      {
+        "name": "BRESP",
+        "wave": "x.....=x",
+        "data": [
+          "OKAY"
+        ]
+      },
+      {
+        "name": "BVALID",
+        "wave": "0.....10"
+      },
+      {
+        "name": "BREADY",
+        "wave": "0.....10"
+      }
+    ]
+  ],
+  "foot": {
+    "text": "AWADDR stays at 0x3040 from cycle 2 through cycle 5. The right edge of 5 accepts both AW and W; 6 accepts OKAY."
+  }
+}

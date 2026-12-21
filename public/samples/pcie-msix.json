@@ -1,0 +1,93 @@
+{
+  "head": {
+    "text": "PCIe MSI-X: unmask a pending vector",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Host off",
+      "wave": "6825xxx6xx",
+      "data": [
+        "2C",
+        "20",
+        "24",
+        "28",
+        "2C"
+      ]
+    },
+    {
+      "name": "Host DW",
+      "wave": "6825xxx6xx",
+      "data": [
+        "00000001",
+        "FEE02000",
+        "00000000",
+        "00000052",
+        "00000000"
+      ]
+    },
+    {
+      "name": "Event",
+      "wave": "xxxx68xxxx",
+      "data": [
+        "2",
+        "2"
+      ]
+    },
+    {
+      "name": "TX slot",
+      "wave": "0000001011"
+    },
+    {
+      "name": "Addr 2",
+      "wave": "68........",
+      "data": [
+        "FEE01000",
+        "FEE02000"
+      ]
+    },
+    {
+      "name": "Data 2",
+      "wave": "6..8......",
+      "data": [
+        "00000041",
+        "00000052"
+      ]
+    },
+    {
+      "name": "Mask 2",
+      "wave": "1......0.."
+    },
+    {
+      "name": "PBA[2]",
+      "wave": "0...1...0."
+    },
+    {
+      "name": "TX TLP",
+      "wave": "xxxxxxxx6x",
+      "data": [
+        "MWr"
+      ]
+    },
+    {
+      "name": "TX addr",
+      "wave": "xxxxxxxx6x",
+      "data": [
+        "FEE02000"
+      ]
+    },
+    {
+      "name": "TX data",
+      "wave": "xxxxxxxx6x",
+      "data": [
+        "00000052"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position applies host or source events, then tests the displayed TX opportunity. Table and PBA show resulting state. x means no such event or field."
+  }
+}

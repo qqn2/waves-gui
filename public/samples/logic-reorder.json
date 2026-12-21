@@ -1,0 +1,118 @@
+{
+  "head": {
+    "text": "Reorder buffer: finish out of order, retire in order",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "dispatch",
+      "wave": "682xxxx5xx",
+      "data": [
+        "U0",
+        "U1",
+        "U2",
+        "U3"
+      ]
+    },
+    {
+      "name": "alloc",
+      "wave": "682xxxx5xx",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "wb slot",
+      "wave": "xxx682xx5x",
+      "data": [
+        "2",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "wb data",
+      "wave": "xxx682xx5x",
+      "data": [
+        "73",
+        "21",
+        "86",
+        "40"
+      ]
+    },
+    {
+      "name": "done",
+      "wave": "6..8256825",
+      "data": [
+        "000",
+        "100",
+        "110",
+        "111",
+        "110",
+        "100",
+        "001",
+        "000"
+      ]
+    },
+    {
+      "name": "head",
+      "wave": "6.....825x",
+      "data": [
+        "U0",
+        "U1",
+        "U2",
+        "U3"
+      ]
+    },
+    {
+      "name": "live",
+      "wave": "682...5.68",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "ret valid",
+      "wave": "0000001111"
+    },
+    {
+      "name": "retire",
+      "wave": "xxxxxx6825",
+      "data": [
+        "U0",
+        "U1",
+        "U2",
+        "U3"
+      ]
+    },
+    {
+      "name": "result",
+      "wave": "xxxxxx6825",
+      "data": [
+        "86",
+        "21",
+        "73",
+        "40"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each rising edge, retire from the old head and sample dispatch and writeback. Head, live and done show the updated buffer."
+  }
+}

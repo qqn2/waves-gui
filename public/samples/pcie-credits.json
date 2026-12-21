@@ -1,0 +1,131 @@
+{
+  "head": {
+    "text": "PCIe flow control: which credit blocks the TLP?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Try",
+      "wave": "68x256x8xx2x5",
+      "data": [
+        "MWr",
+        "MWr",
+        "MWr",
+        "MRd",
+        "MRd",
+        "MWr",
+        "MWr",
+        "MRd"
+      ]
+    },
+    {
+      "name": "Bytes",
+      "wave": "68x256x8xx2x5",
+      "data": [
+        "20",
+        "64",
+        "64",
+        "4",
+        "8",
+        "96",
+        "96",
+        "8"
+      ]
+    },
+    {
+      "name": "UpdateFC",
+      "wave": "xx6xxx8x25x6x",
+      "data": [
+        "P13:66",
+        "P14:67",
+        "P14:67",
+        "P15:69",
+        "NP9:8"
+      ]
+    },
+    {
+      "name": "Need",
+      "wave": "68x256x8xx2x5",
+      "data": [
+        "1/2/0",
+        "1/4/0",
+        "1/4/0",
+        "0/0/1",
+        "0/0/1",
+        "1/6/0",
+        "1/6/0",
+        "0/0/1"
+      ]
+    },
+    {
+      "name": "Decision",
+      "wave": "68x256x8xx2x5",
+      "data": [
+        "send",
+        "waitPH",
+        "send",
+        "send",
+        "waitNPH",
+        "waitPD",
+        "send",
+        "send"
+      ]
+    },
+    {
+      "name": "Limits",
+      "wave": "6.8...2..5.6.",
+      "data": [
+        "12/64/8",
+        "13/66/8",
+        "14/67/8",
+        "15/69/8",
+        "15/69/9"
+      ]
+    },
+    {
+      "name": "Spent",
+      "wave": "6..82.....5.6",
+      "data": [
+        "12/58/7",
+        "13/62/7",
+        "13/62/8",
+        "14/68/8",
+        "14/68/9"
+      ]
+    },
+    {
+      "name": "PH",
+      "wave": "6.82..5..68..",
+      "data": [
+        "0",
+        "1",
+        "0",
+        "1",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "name": "PD",
+      "wave": "6.82..5..68..",
+      "data": [
+        "6",
+        "8",
+        "4",
+        "5",
+        "7",
+        "1"
+      ]
+    },
+    {
+      "name": "NPH",
+      "wave": "1...0......10"
+    }
+  ],
+  "foot": {
+    "text": "One candidate test or received update per position. Tests use pre-event balances; limits, spent and availability are post-event. x marks the inactive operation."
+  }
+}

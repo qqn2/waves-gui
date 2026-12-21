@@ -1,0 +1,89 @@
+{
+  "head": {
+    "text": "PCIe BAR hit: from bus address to SRAM word",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Test",
+      "wave": "68256825",
+      "data": [
+        "MRd",
+        "MRd",
+        "MWr",
+        "MWr",
+        "MRd",
+        "MRd",
+        "MRd",
+        "MRd"
+      ]
+    },
+    {
+      "name": "MSE",
+      "wave": "01......"
+    },
+    {
+      "name": "Address",
+      "wave": "68256825",
+      "data": [
+        "90004024",
+        "90003FFC",
+        "90004024",
+        "90007FFC",
+        "90008000",
+        "90004024",
+        "90007FFC",
+        "90004000"
+      ]
+    },
+    {
+      "name": "Write",
+      "wave": "xx68xxxx",
+      "data": [
+        "5A",
+        "C3"
+      ]
+    },
+    {
+      "name": "Hit",
+      "wave": "00110111"
+    },
+    {
+      "name": "Offset",
+      "wave": "xx68x256",
+      "data": [
+        "0024",
+        "3FFC",
+        "0024",
+        "3FFC",
+        "0000"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "xx68x256",
+      "data": [
+        "009",
+        "FFF",
+        "009",
+        "FFF",
+        "000"
+      ]
+    },
+    {
+      "name": "Read",
+      "wave": "xxxxx682",
+      "data": [
+        "5A",
+        "C3",
+        "00"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One independent address test per position. Sample MSE and the candidate together; show the local result in that column. A write hit updates RAM before the next test. x means no applicable value."
+  }
+}

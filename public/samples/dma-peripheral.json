@@ -1,0 +1,79 @@
+{
+  "head": {
+    "text": "Peripheral DMA: two words from one FIFO port",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "RX in",
+      "wave": "6x8xxxx",
+      "data": [
+        "0x31",
+        "0xA7"
+      ]
+    },
+    {
+      "name": "Head",
+      "wave": "x6x8.xx",
+      "data": [
+        "0x31",
+        "0xA7"
+      ]
+    },
+    {
+      "name": "Pop",
+      "wave": "0100100"
+    },
+    {
+      "name": "Port",
+      "wave": "x6xx8xx",
+      "data": [
+        "0x40",
+        "0x40"
+      ]
+    },
+    {
+      "name": "W valid",
+      "wave": "0011111"
+    },
+    {
+      "name": "W ready",
+      "wave": "1100101"
+    },
+    {
+      "name": "Dst",
+      "wave": "xx6..8.",
+      "data": [
+        "0x80",
+        "0x84"
+      ]
+    },
+    {
+      "name": "W data",
+      "wave": "xx6..8.",
+      "data": [
+        "0x31",
+        "0xA7"
+      ]
+    },
+    {
+      "name": "Stored",
+      "wave": "6...8.2",
+      "data": [
+        "0",
+        "1",
+        "2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample the FIFO head and write offer at each left rising edge. Stored includes that edge; new words appear next column."
+  }
+}

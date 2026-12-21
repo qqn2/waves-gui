@@ -1,0 +1,98 @@
+{
+  "head": {
+    "text": "Sv39 IOMMU: compose a 2 MiB leaf address",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "682568",
+      "data": [
+        "Leaf",
+        "Issue",
+        "Leaf",
+        "Issue",
+        "Leaf",
+        "Issue"
+      ]
+    },
+    {
+      "name": "IOVA",
+      "wave": "6x8x2x",
+      "data": [
+        "40123C",
+        "49B23C",
+        "5FFFFC"
+      ]
+    },
+    {
+      "name": "L1 PA",
+      "wave": "6x8x2x",
+      "data": [
+        "18010",
+        "18010",
+        "18010"
+      ]
+    },
+    {
+      "name": "PTE",
+      "wave": "6x8x2x",
+      "data": [
+        "20800053",
+        "20800053",
+        "20800053"
+      ]
+    },
+    {
+      "name": "VPN0",
+      "wave": "6.8.2.",
+      "data": [
+        "001",
+        "09B",
+        "1FF"
+      ]
+    },
+    {
+      "name": "Low 12",
+      "wave": "6.8.2.",
+      "data": [
+        "23C",
+        "23C",
+        "FFC"
+      ]
+    },
+    {
+      "name": "Low 21",
+      "wave": "x6x8x2",
+      "data": [
+        "00123C",
+        "09B23C",
+        "1FFFFC"
+      ]
+    },
+    {
+      "name": "PA page",
+      "wave": "x6x8x2",
+      "data": [
+        "82001",
+        "8209B",
+        "821FF"
+      ]
+    },
+    {
+      "name": "Read PA",
+      "wave": "x6x8x2",
+      "data": [
+        "8200123C",
+        "8209B23C",
+        "821FFFFC"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Leaf pairs one accepted IOVA with its completed L1 lookup. Issue shows the resulting payload request, not its completion. No cycle latency is modeled."
+  }
+}

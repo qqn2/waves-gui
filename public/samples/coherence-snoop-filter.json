@@ -1,0 +1,99 @@
+{
+  "head": {
+    "text": "Snoop filter: a candidate is not a cache hit",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "6825682",
+      "data": [
+        "Fill",
+        "Fill",
+        "Lookup",
+        "Probe",
+        "Return",
+        "Probe",
+        "Return"
+      ]
+    },
+    {
+      "name": "Line",
+      "wave": "682xxxx",
+      "data": [
+        "Y",
+        "X",
+        "X"
+      ]
+    },
+    {
+      "name": "Fill at",
+      "wave": "68xxxxx",
+      "data": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "name": "Bucket",
+      "wave": "68.....",
+      "data": [
+        "0010",
+        "1010"
+      ]
+    },
+    {
+      "name": "Holds X",
+      "wave": "68.....",
+      "data": [
+        "0000",
+        "1000"
+      ]
+    },
+    {
+      "name": "Peer",
+      "wave": "xxx6825",
+      "data": [
+        "C1",
+        "C1",
+        "C3",
+        "C3"
+      ]
+    },
+    {
+      "name": "Reply",
+      "wave": "xxxx6x8",
+      "data": [
+        "Miss",
+        "Hit"
+      ]
+    },
+    {
+      "name": "Pending",
+      "wave": "xx6.8.2",
+      "data": [
+        "1010",
+        "1000",
+        "0000"
+      ]
+    },
+    {
+      "name": "Found",
+      "wave": "xx6...8",
+      "data": [
+        "0000",
+        "1000"
+      ]
+    },
+    {
+      "name": "Done",
+      "wave": "0.....1"
+    }
+  ],
+  "foot": {
+    "text": "One abstract event per position. Masks show the result after that event; spacing is not latency."
+  }
+}

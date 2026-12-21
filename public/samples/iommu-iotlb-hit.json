@@ -1,0 +1,115 @@
+{
+  "head": {
+    "text": "IOTLB: a warm translation with a new offset",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "682568256825",
+      "data": [
+        "probe",
+        "walk",
+        "fill",
+        "issue",
+        "probe",
+        "issue",
+        "probe",
+        "issue",
+        "probe",
+        "walk",
+        "fill",
+        "issue"
+      ]
+    },
+    {
+      "name": "IOVA",
+      "wave": "6xxx8x2x5xxx",
+      "data": [
+        "2034",
+        "2034",
+        "20B8",
+        "3034"
+      ]
+    },
+    {
+      "name": "Key",
+      "wave": "6xxx8x2x5xxx",
+      "data": [
+        "S3:2",
+        "S3:2",
+        "S3:2",
+        "S3:3"
+      ]
+    },
+    {
+      "name": "Offset",
+      "wave": "6...8.2.5...",
+      "data": [
+        "034",
+        "034",
+        "0B8",
+        "034"
+      ]
+    },
+    {
+      "name": "Lookup",
+      "wave": "6xxx8x2x5xxx",
+      "data": [
+        "miss",
+        "hit",
+        "hit",
+        "miss"
+      ]
+    },
+    {
+      "name": "Leaf",
+      "wave": "x6xxxxxxx8xx",
+      "data": [
+        "9:R",
+        "D:R"
+      ]
+    },
+    {
+      "name": "Tag",
+      "wave": "xx6.......8.",
+      "data": [
+        "S3:2",
+        "S3:3"
+      ]
+    },
+    {
+      "name": "Entry",
+      "wave": "xx6.......8.",
+      "data": [
+        "9:R",
+        "D:R"
+      ]
+    },
+    {
+      "name": "Walks",
+      "wave": "68.......2..",
+      "data": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "DMA PA",
+      "wave": "xxx6x8x2xxx5",
+      "data": [
+        "9034",
+        "9034",
+        "90B8",
+        "D034"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Probe samples the IOVA and compares the old tag. State is shown after each event. A walk spans an unspecified time; x means absent or empty."
+  }
+}

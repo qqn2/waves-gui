@@ -1,0 +1,92 @@
+{
+  "head": {
+    "text": "AXI4 FIXED: drain a FIFO through one address",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPPP"
+    },
+    {
+      "name": "ARADDR",
+      "wave": "6xxxxxxxx",
+      "data": [
+        "60000000"
+      ]
+    },
+    {
+      "name": "ARID",
+      "wave": "6xxxxxxxx",
+      "data": [
+        "6"
+      ]
+    },
+    {
+      "name": "ARLEN",
+      "wave": "6xxxxxxxx",
+      "data": [
+        "3"
+      ]
+    },
+    {
+      "name": "RVALID",
+      "wave": "000011111"
+    },
+    {
+      "name": "RREADY",
+      "wave": "111101111"
+    },
+    {
+      "name": "Beat addr",
+      "wave": "xxxx6.825",
+      "data": [
+        "60000000",
+        "60000000",
+        "60000000",
+        "60000000"
+      ]
+    },
+    {
+      "name": "RID",
+      "wave": "xxxx6.825",
+      "data": [
+        "6",
+        "6",
+        "6",
+        "6"
+      ]
+    },
+    {
+      "name": "RDATA",
+      "wave": "xxxx6.825",
+      "data": [
+        "35",
+        "38",
+        "3B",
+        "3E"
+      ]
+    },
+    {
+      "name": "RLAST",
+      "wave": "xxxx0.001"
+    },
+    {
+      "name": "Queued",
+      "wave": "6....8256",
+      "data": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample at each left rising edge. AR fields show an accepted request; R is pre-edge and Queued is post-edge."
+  }
+}

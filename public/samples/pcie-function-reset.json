@@ -1,0 +1,127 @@
+{
+  "head": {
+    "text": "PCIe FLR: drain function 0 while function 1 keeps serving",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "ms",
+      "wave": "682568256",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "43",
+        "103",
+        "104",
+        "105",
+        "106"
+      ]
+    },
+    {
+      "name": "F0 event",
+      "wave": "682568256",
+      "data": [
+        "MRd",
+        "Stop",
+        "CplD",
+        "FLR",
+        "Wait",
+        "Probe",
+        "Restore",
+        "MRd",
+        "CplD"
+      ]
+    },
+    {
+      "name": "F0 tag",
+      "wave": "6x8xxxx25",
+      "data": [
+        "06",
+        "06",
+        "09",
+        "09"
+      ]
+    },
+    {
+      "name": "F0 BME",
+      "wave": "10....1.."
+    },
+    {
+      "name": "F0 open",
+      "wave": "6.8....25",
+      "data": [
+        "1",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "F0 state",
+      "wave": "6825.68..",
+      "data": [
+        "Run",
+        "Drain",
+        "Quiet",
+        "Hold",
+        "Ready",
+        "Run"
+      ]
+    },
+    {
+      "name": "F0 done",
+      "wave": "6.82....5",
+      "data": [
+        "0",
+        "1",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "F1 event",
+      "wave": "682568256",
+      "data": [
+        "MRd",
+        "MRd",
+        "MRd",
+        "MRd",
+        "MRd",
+        "MRd",
+        "MRd",
+        "MRd",
+        "MRd"
+      ]
+    },
+    {
+      "name": "F1 data",
+      "wave": "682568256",
+      "data": [
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "49"
+      ]
+    },
+    {
+      "name": "Link",
+      "wave": "6........",
+      "data": [
+        "L0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position groups a timed F0 event with one independent F1 read. State follows the event; the F1 result includes its increment. Packet beats and the ordering between functions within a column are omitted. x means no tag."
+  }
+}

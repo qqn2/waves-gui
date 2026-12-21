@@ -1,0 +1,59 @@
+{
+  "head": {
+    "text": "Watchdog: service the counter before the reset deadline",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPPPPPP"
+    },
+    {
+      "name": "Service",
+      "wave": "000000100000000"
+    },
+    {
+      "name": "Ack",
+      "wave": "000000010000000"
+    },
+    {
+      "name": "Age",
+      "wave": "682568256825682",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "name": "Bark",
+      "wave": "000001000000100"
+    },
+    {
+      "name": "Pending",
+      "wave": "000001100000111"
+    },
+    {
+      "name": "ResetReq",
+      "wave": "000000000000001"
+    }
+  ],
+  "foot": {
+    "text": "The left edge of column 0 is tick 1. Writes are sampled on rising edges; status and requests are post-edge."
+  }
+}

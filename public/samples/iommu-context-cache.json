@@ -1,0 +1,101 @@
+{
+  "head": {
+    "text": "IODIR.INVAL_DDT: refresh a cached device QoS tag",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "682568256",
+      "data": [
+        "Read",
+        "Read",
+        "Read",
+        "Store",
+        "DirInv",
+        "Fence",
+        "Read",
+        "Read",
+        "Read"
+      ]
+    },
+    {
+      "name": "DID",
+      "wave": "68256x825",
+      "data": [
+        "12",
+        "19",
+        "12",
+        "12",
+        "12",
+        "19",
+        "12",
+        "12"
+      ]
+    },
+    {
+      "name": "NewID",
+      "wave": "xxx6xxxxx",
+      "data": [
+        "9"
+      ]
+    },
+    {
+      "name": "Mem12",
+      "wave": "6..8.....",
+      "data": [
+        "2",
+        "9"
+      ]
+    },
+    {
+      "name": "DC12",
+      "wave": "6...xxx8.",
+      "data": [
+        "2",
+        "9"
+      ]
+    },
+    {
+      "name": "DC19",
+      "wave": "x6.......",
+      "data": [
+        "5"
+      ]
+    },
+    {
+      "name": "Ready12",
+      "wave": "111001111"
+    },
+    {
+      "name": "Lookup",
+      "wave": "682xxx568",
+      "data": [
+        "Miss",
+        "Miss",
+        "Hit",
+        "Hit",
+        "Miss",
+        "Hit"
+      ]
+    },
+    {
+      "name": "RCID",
+      "wave": "682xxx568",
+      "data": [
+        "2",
+        "5",
+        "2",
+        "5",
+        "9",
+        "9"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position completes one device lookup or maintenance action. Lookup describes entry state on arrival; memory, cached tags and readiness show the result."
+  }
+}

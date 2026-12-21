@@ -1,0 +1,92 @@
+{
+  "head": {
+    "text": "PCIe peer write: follow a posted MWr through a switch",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "6825682",
+      "data": [
+        "Send",
+        "Try",
+        "Send",
+        "Try",
+        "Store",
+        "Try",
+        "Store"
+      ]
+    },
+    {
+      "name": "ACS RR",
+      "wave": "0......"
+    },
+    {
+      "name": "Address",
+      "wave": "6x8xxxx",
+      "data": [
+        "B0200040",
+        "B0200FFC"
+      ]
+    },
+    {
+      "name": "Data",
+      "wave": "6x8xxxx",
+      "data": [
+        "5A",
+        "E1"
+      ]
+    },
+    {
+      "name": "Switch",
+      "wave": "6x8..xx",
+      "data": [
+        "B0200040",
+        "B0200FFC"
+      ]
+    },
+    {
+      "name": "Route",
+      "wave": "x6x8x2x",
+      "data": [
+        "B",
+        "Hold",
+        "B"
+      ]
+    },
+    {
+      "name": "Root TX",
+      "wave": "0......"
+    },
+    {
+      "name": "B slot",
+      "wave": "x6..x8x",
+      "data": [
+        "B0200040",
+        "B0200FFC"
+      ]
+    },
+    {
+      "name": "Offset",
+      "wave": "xxxx6x8",
+      "data": [
+        "040",
+        "FFC"
+      ]
+    },
+    {
+      "name": "Stored",
+      "wave": "xxxx6x8",
+      "data": [
+        "5A",
+        "E1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One scheduled action per position, not a link cycle. Route and stores describe that action; slots show the resulting contents. Both start empty. x means empty or not applicable."
+  }
+}

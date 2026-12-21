@@ -1,0 +1,97 @@
+{
+  "head": {
+    "text": "ECC scrub: correct the read, then repair the cell",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPPP"
+    },
+    {
+      "name": "Flip",
+      "wave": "68..........",
+      "data": [
+        "5",
+        "0"
+      ]
+    },
+    {
+      "name": "Start",
+      "wave": "010000001000"
+    },
+    {
+      "name": "Phase",
+      "wave": "6.8256825682",
+      "data": [
+        "Idle",
+        "Read",
+        "Check",
+        "Write",
+        "Reread",
+        "Verify",
+        "Done",
+        "Idle",
+        "Read",
+        "Check",
+        "Done"
+      ]
+    },
+    {
+      "name": "Lock",
+      "wave": "001111100110"
+    },
+    {
+      "name": "Stored",
+      "wave": "6...8.......",
+      "data": [
+        "1000101",
+        "1010101"
+      ]
+    },
+    {
+      "name": "Q",
+      "wave": "xx6xx8xxx2xx",
+      "data": [
+        "1000101",
+        "1010101",
+        "1010101"
+      ]
+    },
+    {
+      "name": "S",
+      "wave": "xxx6xx8xxx2x",
+      "data": [
+        "101",
+        "000",
+        "000"
+      ]
+    },
+    {
+      "name": "Data",
+      "wave": "xxx6xx8xxx2x",
+      "data": [
+        "1011",
+        "1011",
+        "1011"
+      ]
+    },
+    {
+      "name": "WE",
+      "wave": "000010000000"
+    },
+    {
+      "name": "WCode",
+      "wave": "xxxx6xxxxxxx",
+      "data": [
+        "1010101"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Phase, Lock and controls apply at the left rising edge. Stored and results are post-edge; Check and Verify decode the preceding read."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "head": {
+    "text": "CDC: when does a two-flop level arrive?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "dst_clk",
+      "wave": "01.0.1.0.1.0.1.0.1"
+    },
+    {
+      "name": "async_en",
+      "wave": "0.1.........0....."
+    },
+    {
+      "name": "sync1",
+      "wave": "0....1.......0...."
+    },
+    {
+      "name": "sync2",
+      "wave": "0........1.......0"
+    }
+  ],
+  "foot": {
+    "text": "Each step shows settled levels. A left-edge clock rise samples the values just before it."
+  }
+}

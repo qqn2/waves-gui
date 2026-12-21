@@ -1,0 +1,98 @@
+{
+  "head": {
+    "text": "PCIe ASPM L0s: idle one direction, keep receiving",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Idle OK",
+      "wave": "010......"
+    },
+    {
+      "name": "Min EI",
+      "wave": "0.10....."
+    },
+    {
+      "name": "Offer",
+      "wave": "xxxx6xxxx",
+      "data": [
+        "5C"
+      ]
+    },
+    {
+      "name": "FTS span",
+      "wave": "xxxxx68xx",
+      "data": [
+        "3",
+        "5"
+      ]
+    },
+    {
+      "name": "A to B",
+      "wave": "682..5682",
+      "data": [
+        "Idle",
+        "EIOS",
+        "EI",
+        "FTS",
+        "FTS",
+        "SKP",
+        "MWr"
+      ]
+    },
+    {
+      "name": "A TX",
+      "wave": "682.5..6.",
+      "data": [
+        "L0",
+        "Entry",
+        "L0s",
+        "FTS",
+        "L0"
+      ]
+    },
+    {
+      "name": "FTS left",
+      "wave": "xxxx682xx",
+      "data": [
+        "8",
+        "5",
+        "0"
+      ]
+    },
+    {
+      "name": "B to A",
+      "wave": "6.8256...",
+      "data": [
+        "Idle",
+        "U-P",
+        "U-NP",
+        "U-Cpl",
+        "Idle"
+      ]
+    },
+    {
+      "name": "FC seen",
+      "wave": "6.825....",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "MWr data",
+      "wave": "xxxxxxxx6",
+      "data": [
+        "5C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample local events at each window’s start; Min EI marks its end. Bursts are grouped. State and counters include the window just shown."
+  }
+}

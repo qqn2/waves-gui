@@ -1,0 +1,49 @@
+{
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "P........."
+    },
+    {
+      "name": "TVALID",
+      "wave": "01..01.010"
+    },
+    {
+      "name": "TREADY",
+      "wave": "1.01......"
+    },
+    {
+      "name": "pixel",
+      "wave": "x34.x56x7x",
+      "data": [
+        "A0",
+        "A1",
+        "B0",
+        "B1",
+        "C0"
+      ]
+    },
+    {
+      "name": "SOF",
+      "wave": "010.....10"
+    },
+    {
+      "name": "TLAST",
+      "wave": "0.1.0.10.."
+    },
+    {
+      "name": "accept",
+      "wave": "010101.010"
+    }
+  ],
+  "config": {
+    "hscale": 3
+  },
+  "head": {
+    "text": "AXI video: line end versus frame start",
+    "tick": 0
+  },
+  "foot": {
+    "text": "One pixel per handshake. TUSER[0] starts a frame, TLAST ends a line. Two active pixels per line and two lines per frame."
+  }
+}

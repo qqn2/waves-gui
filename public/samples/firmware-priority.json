@@ -1,0 +1,79 @@
+{
+  "head": {
+    "text": "PLIC priority: claim A without losing B",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "A event",
+      "wave": "0100000000"
+    },
+    {
+      "name": "B event",
+      "wave": "0100000000"
+    },
+    {
+      "name": "CPU op",
+      "wave": "6.82568256",
+      "data": [
+        "idle",
+        "claim",
+        "set2",
+        "work",
+        "done",
+        "set0",
+        "claim",
+        "work",
+        "done"
+      ]
+    },
+    {
+      "name": "Threshold",
+      "wave": "6..8..2...",
+      "data": [
+        "0",
+        "2",
+        "0"
+      ]
+    },
+    {
+      "name": "IP A",
+      "wave": "0100000000"
+    },
+    {
+      "name": "IP B",
+      "wave": "0111111000"
+    },
+    {
+      "name": "IRQ",
+      "wave": "0110001000"
+    },
+    {
+      "name": "CC ID",
+      "wave": "xx6xx8x2x5",
+      "data": [
+        "5",
+        "5",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "name": "Serving",
+      "wave": "6.8..2.5.6",
+      "data": [
+        "none",
+        "5",
+        "none",
+        "2",
+        "none"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position accepts gateway events, then executes one CPU action. IP, threshold and IRQ show settled results; CC ID belongs to that action."
+  }
+}

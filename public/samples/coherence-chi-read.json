@@ -1,0 +1,110 @@
+{
+  "head": {
+    "text": "CHI ReadNoSnp: one completion, four DAT packets",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Channel",
+      "wave": "68256",
+      "data": [
+        "REQ",
+        "DAT",
+        "DAT",
+        "DAT",
+        "DAT"
+      ]
+    },
+    {
+      "name": "Opcode",
+      "wave": "68256",
+      "data": [
+        "RdNoSnp",
+        "CompData",
+        "CompData",
+        "CompData",
+        "CompData"
+      ]
+    },
+    {
+      "name": "Route",
+      "wave": "68256",
+      "data": [
+        "R2>H7",
+        "H7>R2",
+        "H7>R2",
+        "H7>R2",
+        "H7>R2"
+      ]
+    },
+    {
+      "name": "TxnID",
+      "wave": "68256",
+      "data": [
+        "2A",
+        "2A",
+        "2A",
+        "2A",
+        "2A"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "6xxxx",
+      "data": [
+        "4040"
+      ]
+    },
+    {
+      "name": "Resp",
+      "wave": "x6825",
+      "data": [
+        "010",
+        "010",
+        "010",
+        "010"
+      ]
+    },
+    {
+      "name": "DataID",
+      "wave": "x6825",
+      "data": [
+        "00",
+        "01",
+        "10",
+        "11"
+      ]
+    },
+    {
+      "name": "Bytes",
+      "wave": "x6825",
+      "data": [
+        "40-4F",
+        "50-5F",
+        "60-6F",
+        "70-7F"
+      ]
+    },
+    {
+      "name": "Missing",
+      "wave": "68256",
+      "data": [
+        "1111",
+        "1110",
+        "1100",
+        "1000",
+        "0000"
+      ]
+    },
+    {
+      "name": "Done",
+      "wave": "0...1"
+    }
+  ],
+  "foot": {
+    "text": "One decoded packet per position at R2. Missing and Done update after each packet. Link credits and elapsed cycles are not shown."
+  }
+}

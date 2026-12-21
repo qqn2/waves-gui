@@ -32,6 +32,7 @@ import { useToolHandler } from './tools';
 import { getWaveformTopInsetPx } from './renderer/renderHeadFoot';
 import { useStore } from './shared/store';
 import { applyThemeSettings, themeSettingsFromView } from './shared/theme';
+import { findSampleById } from './shell/samples';
 import { useSoloDeskPersistence } from './shell/soloDesk';
 import { CodePanelLayoutProvider } from './shell/codePanelLayout';
 import { flushPendingCodeToDiagram } from './codePanel/flushRegistry';
@@ -169,6 +170,14 @@ function CanvasWithMarker({
   );
 }
 
+// Links may preview bundled lessons but must never open an arbitrary URL or edit a document.
+function linkedLesson() {
+  const hash = window.location.hash;
+  if (!hash.startsWith('#sample=')) return null;
+  const id = new URLSearchParams(hash.slice(1)).get('sample');
+  return id && findSampleById(id) ? id : null;
+}
+
 function App() {
   useSoloDeskPersistence();
 
@@ -193,9 +202,17 @@ function App() {
   const diagram = useStore((s) => s.diagram);
   const view = useStore((s) => s.view);
   const [exportOpen, setExportOpen] = useState(false);
-  const [samplesOpen, setSamplesOpen] = useState(false);
-  const openSamples = useCallback(() => setSamplesOpen(true), []);
-  const closeSamples = useCallback(() => setSamplesOpen(false), []);
+  const [sampleId, setSampleId] = useState<string | null>(linkedLesson);
+  const openSamples = useCallback(() => setSampleId('amba/apb/write'), []);
+  const closeSamples = useCallback(() => {
+    if (linkedLesson()) window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+    setSampleId(null);
+  }, []);
+  useEffect(() => {
+    const onHashChange = () => setSampleId(linkedLesson());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
   const inspectorVisible = useStore((s) => s.view.showInspector);
   const toggleInspector = useStore((s) => s.toggleInspector);
   const [hoverHit, setHoverHit] = useState<HitTestResult | null>(null);
@@ -252,9 +269,9 @@ function App() {
           </div>
         </div>
         <StatusBar pointerHit={hoverHit} />
-        {samplesOpen ? (
+        {sampleId ? (
           <Suspense fallback={null}>
-            <SampleBrowser onClose={closeSamples} />
+            <SampleBrowser key={sampleId} initialId={sampleId} onClose={closeSamples} />
           </Suspense>
         ) : null}
         {exportOpen ? (

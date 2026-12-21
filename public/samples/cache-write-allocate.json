@@ -1,0 +1,87 @@
+{
+  "head": {
+    "text": "Write-allocate: merge a byte into a missing line",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "CLK",
+      "wave": "PPPPP"
+    },
+    {
+      "name": "OP",
+      "wave": "6xx82",
+      "data": [
+        "ST",
+        "LD",
+        "LD"
+      ]
+    },
+    {
+      "name": "ADDR",
+      "wave": "6xx82",
+      "data": [
+        "0042",
+        "0042",
+        "0040"
+      ]
+    },
+    {
+      "name": "BE",
+      "wave": "6xxxx",
+      "data": [
+        "01"
+      ]
+    },
+    {
+      "name": "WDATA",
+      "wave": "6xxxx",
+      "data": [
+        "00AB"
+      ]
+    },
+    {
+      "name": "FETCH",
+      "wave": "6xxxx",
+      "data": [
+        "0040"
+      ]
+    },
+    {
+      "name": "FILL",
+      "wave": "xx6xx",
+      "data": [
+        "1234CDEF"
+      ]
+    },
+    {
+      "name": "WAIT",
+      "wave": "1.0.."
+    },
+    {
+      "name": "LINE",
+      "wave": "xx6..",
+      "data": [
+        "12ABCDEF"
+      ]
+    },
+    {
+      "name": "DIRTY",
+      "wave": "0.1.."
+    },
+    {
+      "name": "RDATA",
+      "wave": "xxx68",
+      "data": [
+        "12AB",
+        "CDEF"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample CPU and fill events on each left rising edge. FETCH and RDATA are edge events; WAIT, LINE and DIRTY show the resulting state."
+  }
+}

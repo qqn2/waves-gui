@@ -1,0 +1,1331 @@
+[
+  {
+    "id": "iommu",
+    "label": "IOMMU",
+    "description": "Follow a DMA address to memory. Separate context lookup, page translation, permissions and invalidation.",
+    "lessons": [
+      [
+        "device-context",
+        "IOMMU: two devices read the same IOVA",
+        "Follow two local DMA engines from descriptor address 0x1020 to different DRAM bytes. Decide which request identity selects each page.",
+        "DMA IOVA physical address PA device_id device directory context domain PSCID page offset isolation DRAM"
+      ],
+      [
+        "page-walk",
+        "IOMMU: walk three Sv39 page tables",
+        "Compute every page-table entry address for a cold DMA read at 0x424A5034, then separate the three metadata reads from the payload read.",
+        "RISC-V Sv39 radix VPN PPN page table walk PTE non-leaf leaf DMA IOVA physical address"
+      ],
+      [
+        "permissions",
+        "IOMMU: report a read-only DMA write fault",
+        "Attribute a denied byte store to its device, IOVA and access type, then follow an independent read of the unchanged byte.",
+        "DMA IOMMU read-only permissions nonstalling fault queue FQ DID TTYP CAUSE iotval page fault write abort"
+      ],
+      [
+        "iotlb-hit",
+        "IOTLB: a warm translation with a new offset",
+        "Count page walks and physical reads separately as four DMA requests repeat an address, change its offset and cross a page boundary.",
+        "IOMMU IOTLB IOATC translation cache hit miss warm cold page walk refill PSCID VPN PPN DMA offset locality"
+      ],
+      [
+        "remap",
+        "IOMMU: drain DMA and wait before page reuse",
+        "Move a live IOVA from frame 8 to frame 0xB. Distinguish a stopped engine, a drained write, a published PTE and a completed invalidation.",
+        "DMA IOMMU IOTLB remap quiesce drain publish invalidate IOTINVAL.VMA IOFENCE.C completion cqh reuse ordering no ATS"
+      ],
+      [
+        "two-stage",
+        "Two-stage IOMMU: translate the page-table read too",
+        "Follow a guest virtual read through two different guest physical addresses: one locates a PTE and one locates the word.",
+        "nested DMA guest virtual address GVA GPA SPA hypervisor VS-stage G-stage Sv39 Sv39x4 leaf PTE permissions"
+      ],
+      [
+        "pasid",
+        "PASID: two processes share one PCIe function",
+        "Translate the same VA for two processes, then route their returning words even when a freed tag changes owners.",
+        "SVA shared virtual addressing process address space ID PASID prefix PCIe RID tag completion DMA context"
+      ],
+      [
+        "ats",
+        "PCIe ATS: fill the ATC, then read the word",
+        "Distinguish a translation completion from read data and use one cached grant for two offsets on the same page.",
+        "PCIe address translation services ATC DevATC device TLB translated DMA translation agent request AT field R W"
+      ],
+      [
+        "device-invalidation",
+        "Device-TLB invalidation: when can the frame be reused?",
+        "Retire one mapping from the IOMMU and the device, then identify the first software-visible point at which reuse is safe.",
+        "ATS.INVAL IOTINVAL.VMA IOFENCE.C IOTLB IOATC ATC DevATC PCIe invalidation completion PASID PSCID drain unmap"
+      ],
+      [
+        "pri",
+        "PCIe PRI: service a page, retry ATS, then fetch data",
+        "Keep one read parked across a Page Request Group response and identify the separate events that grant access and return its word.",
+        "PRI page request interface PRG response PASID last request ATS page fault retry translation DMA read demand paging"
+      ],
+      [
+        "device-directory",
+        "IOMMU: follow a device-directory pointer",
+        "Find two adjacent device IDs on different directory pages. Decide where the 8-byte links end and the 32-byte contexts begin.",
+        "RISC-V DDT ddtp 2LVL DDI DC base format device ID MSI_FLAT directory stride PPN"
+      ],
+      [
+        "process-directory",
+        "IOMMU: index a PD8 process directory",
+        "Use a device context to locate a 16-byte process context, first with an explicit process ID and then with the default enabled.",
+        "RISC-V PDT PDTV DPE PD8 pdtp PDI process_id PID PSCID default process context iosatp"
+      ],
+      [
+        "superpage",
+        "Sv39 IOMMU: compose a 2 MiB leaf address",
+        "See why a level-one leaf copies nine VPN bits into the physical page number instead of fetching a level-zero PTE.",
+        "RISC-V IOMMU Sv39 megapage superpage PPN VPN0 2 MiB leaf 21 bit offset alignment DMA"
+      ],
+      [
+        "page-split",
+        "DMA: split one buffer across nonadjacent frames",
+        "Turn a 96-byte descriptor into three page-local reads. Track which bytes are still unissued, in flight or already copied.",
+        "RISC-V IOMMU DMA descriptor page boundary 4 KiB request split burst beat frame noncontiguous scatter gather"
+      ],
+      [
+        "fault-queue",
+        "IOMMU: publish and drain a wrapped fault queue",
+        "Follow three unmapped DMA requests into a four-slot fault queue. Decide when software may read a record and when hardware may reuse a slot.",
+        "RISC-V IOMMU fault event queue FQ ring fqb fqh fqt DTF iotval DID TTYP CAUSE page fault producer consumer wrap"
+      ],
+      [
+        "command-ring",
+        "RISC-V IOMMU: wrap a four-slot command queue",
+        "Track a batch across slot 3, distinguish stored commands from published ones and decide when software can reuse space.",
+        "CQ cqb cqh cqt producer consumer head tail wraparound ring buffer doorbell full"
+      ],
+      [
+        "selective-invalidation",
+        "IOTINVAL.VMA: select a guest, process and page",
+        "Use the three valid bits to predict which first-stage cache entries a command targets, including a global leaf.",
+        "RISC-V IOMMU IOATC IOTINVAL.VMA GSCID PSCID GV AV PSCV global leaf invalidation VPN"
+      ],
+      [
+        "fence",
+        "IOFENCE.C: when does the completion word change?",
+        "Separate fetching two invalidations from committing them, then correlate fence completion with cqh and a 32-bit memory flag.",
+        "RISC-V IOMMU command queue IOFENCE.C completion store ordering AV PR PW cqh polling invalidation"
+      ],
+      [
+        "interrupt-remap",
+        "RISC-V IOMMU: route an MSI through a Flat table",
+        "Pack two nonadjacent guest page bits into an interrupt-file index and distinguish a normal DMA write from an MSI.",
+        "AIA IMSIC MSI_FLAT msiptp basic translate interrupt remapping msi_addr_mask extract guest physical page"
+      ],
+      [
+        "nested-permissions",
+        "RISC-V IOMMU: intersect first-stage and G-stage rights",
+        "Distinguish write faults 15 and 23, then use two IOVA aliases to see which write actually reached memory.",
+        "nested translation Sv39 Sv39x4 IOVA GPA SPA DMA read write guest page fault cause 15 23 permission alias"
+      ],
+      [
+        "ats-range",
+        "ATS: fit two changed pages into one aligned invalidation",
+        "Choose the smallest single range, count the device cache entries it actually removes and distinguish a refill from a changed mapping.",
+        "PCIe ATS.INVAL DevATC ATC address translation cache aligned range over-invalidation IOVA VPN T2GPA"
+      ],
+      [
+        "pri-window",
+        "PCIe PRI: budget group slots and page requests separately",
+        "Predict when the head group can start and how many reservations a matching group response releases.",
+        "PRI PRG Page Request Interface Last Request in PRG credit allocation window ATS.PRGR backpressure page request queue"
+      ],
+      [
+        "demand-page",
+        "Demand paging: one page-in, two device mappings",
+        "Merge two authorized misses by backing page, then decide when each requester can retry its own translation.",
+        "IOMMU PRI shared file page residency demand paging arbitration coalesce ATS PRG read fault page-in"
+      ],
+      [
+        "bare",
+        "RISC-V IOMMU: Bare bypass versus an identity mapping",
+        "Trace two DMA paths into shared RAM and use the physical word, not the input address, to predict readback.",
+        "ddtp.iommu_mode Bare 1LVL Sv39 translated address bypass identity alias DMA IOVA SPA Untranslated"
+      ],
+      [
+        "context-cache",
+        "IODIR.INVAL_DDT: refresh a cached device QoS tag",
+        "Follow a Resource Control ID from the device directory into a cached context and distinguish invalidation from refill.",
+        "RISC-V IOMMU DDT device directory cache DC IODIR.INVAL_DDT DV DID QOSID RCID ta IOTINVAL IOFENCE.C"
+      ]
+    ]
+  },
+  {
+    "id": "pcie",
+    "label": "PCIe",
+    "description": "Follow requests through completion, flow control, replay and device management.",
+    "lessons": [
+      [
+        "tag-window",
+        "PCIe: a third read waits for a free tag",
+        "Trace a two-entry requester through a stall, a partial return and the first opportunity to reuse Tag 0.",
+        "nonposted MRd backpressure outstanding split CplD scoreboard allocation retirement credits"
+      ],
+      [
+        "byte-enables",
+        "PCIe: which four bytes change in a two-DW write?",
+        "Apply First BE 1100 and Last BE 0011 to eight payload positions and reconstruct the target bytes at 0x1000–0x1007.",
+        "memory write MWr byte enables mask strobe lanes doubleword first last partial unaligned"
+      ],
+      [
+        "payload-limit",
+        "PCIe MPS: pack 320 bytes into three posted writes",
+        "Follow five 64-byte chunks into two full Memory Writes and one short tail under a 128-byte Maximum Payload Size.",
+        "MPS maximum payload size segmentation packetizer MWr posted DMA length MRRS"
+      ],
+      [
+        "read-limit",
+        "PCIe MRRS: two reads, four data completions",
+        "Plan a 512-byte fetch with a 256-byte read limit, then determine how much of the buffer is ready when 128-byte replies interleave.",
+        "MRRS maximum read request size MPS RCB Memory Read split CplD byte count DMA contiguous prefix"
+      ],
+      [
+        "page-boundary",
+        "PCIe: stop a request at the 4 KiB boundary",
+        "Split a write and a read that fit their size limits, then check why a third transfer ending exactly at 0x5FFF fits in one packet.",
+        "4K 4KB 4096 page crossing request segmentation MPS MRRS DW DMA address inclusive end"
+      ],
+      [
+        "config-read",
+        "PCIe configuration: two functions at offset zero",
+        "Decode Vendor and Device IDs by function, then distinguish a status-only write reply from a read returning zero.",
+        "PCIe configuration space Type 0 BDF CfgRd0 CfgWr0 register offset enumeration Cpl CplD tag"
+      ],
+      [
+        "unsupported-request",
+        "PCIe Unsupported Request: retire a read without data",
+        "Follow a BAR miss to a UR Completion, keep a different read open and reuse the failed tag for a successful read.",
+        "PCIe non-posted memory read Unsupported Request UR 001 Completer Abort CA 100 BAR miss status tag Cpl CplD"
+      ],
+      [
+        "credits",
+        "PCIe flow control: which credit blocks the TLP?",
+        "Admit writes and reads against separate PH, PD and NPH balances, including an UpdateFC that grants nothing new.",
+        "PCIe flow control posted header data non-posted PH PD NPH credit exhaustion UpdateFC DLLP cumulative VC0"
+      ],
+      [
+        "replay",
+        "PCIe replay: lose one ACK across sequence wrap",
+        "Trace two posted writes through a lost cumulative ACK, replay timeout and duplicate suppression without a second delivery.",
+        "PCIe non-FLIT Data Link Layer ACK DLLP replay timer retry buffer duplicate suppression sequence number wrap LCRC"
+      ],
+      [
+        "msix",
+        "PCIe MSI-X: unmask a pending vector",
+        "Program table entry 2 under its mask, combine two notifications in one pending bit and predict the deferred Memory Write.",
+        "PCIe MSI-X MSIX interrupt vector table mask pending bit array PBA message data posted MWr"
+      ],
+      [
+        "bar-size",
+        "PCIe BAR sizing: restore the base before enabling decode",
+        "Follow an enumerator through a temporary BAR write and infer the aperture without leaving a new mapping behind.",
+        "PCIe enumeration base address register configuration memory space enable MSE sizing mask alignment"
+      ],
+      [
+        "bar-window",
+        "PCIe BAR hit: from bus address to SRAM word",
+        "Check both edges of a memory window and decide when a byte offset can safely index device RAM.",
+        "PCIe BAR aperture MMIO byte address comparator memory decode MSE SRAM offset word index"
+      ],
+      [
+        "peer-write",
+        "PCIe peer write: follow a posted MWr through a switch",
+        "Decide whether a switch can forward directly to peer B, then distinguish port transfer from the later memory update.",
+        "PCIe P2P peer to peer DMA switch downstream port ACS request redirect posted memory write routing"
+      ],
+      [
+        "virtual-function",
+        "PCIe SR-IOV: two VFs, one tag number",
+        "Calculate each Virtual Function’s Requester ID and route interleaved completions even when both VFs use Tag 03.",
+        "PCIe SR-IOV PF VF requester routing ID RID first VF offset stride BDF completion CplD tag"
+      ],
+      [
+        "function-reset",
+        "PCIe FLR: drain function 0 while function 1 keeps serving",
+        "Separate a requester’s last pending read, the host’s reset wait and the later decision to resume DMA.",
+        "PCIe FLR function level reset quiesce transactions pending BME bus master enable recovery L0 isolation"
+      ],
+      [
+        "retrain",
+        "PCIe retraining: hold a write through Recovery",
+        "Count TS2 ordered sets and logical Idle symbols to decide when a queued Memory Write can use the link again.",
+        "PCIe LTSSM Retrain Link RL Recovery RcvrCfg TS2 L0 directed retrain posted MWr PERST"
+      ],
+      [
+        "hot-reset",
+        "PCIe Hot Reset: two marked TS1s at the endpoint",
+        "Separate endpoint reset recognition from the Root Port’s longer signaling obligation, with board power and PERST# unchanged.",
+        "PCIe LTSSM hot reset in-band Link Control Reset TS1 training sequence PERST electrical idle EIOS"
+      ],
+      [
+        "l0s",
+        "PCIe ASPM L0s: idle one direction, keep receiving",
+        "Follow an endpoint transmitter into electrical idle while its receiver still collects flow-control updates, then budget the wake sequence.",
+        "PCIe LTSSM ASPM L0s unidirectional electrical idle EIOS N_FTS SKP UpdateFC flow control"
+      ],
+      [
+        "l1",
+        "PCIe ASPM L1: drain, negotiate, then idle both ways",
+        "Distinguish the Ack for the last TLP from PM_Request_Ack and identify which transmitter enters electrical idle first.",
+        "PCIe ASPM L1 entry PM_Active_State_Request_L1 PM_Request_Ack DLLP EIOS PM D0 LTSSM"
+      ],
+      [
+        "correctable",
+        "PCIe AER: a Bad TLP, one replay, one delivery",
+        "Follow a corrupted link CRC from Nak through ERR_COR to successful replay, and see why the Bad TLP bit stays set.",
+        "PCIe AER Advanced Error Reporting Bad TLP correctable LCRC Nak Ack DLLP replay ERR_COR sequence wrap W1C"
+      ],
+      [
+        "completion-boundary",
+        "PCIe RCB: split a read starting at byte 0x1035",
+        "Turn a 28-DW read into three completions. Separate payload padding from requested bytes when updating Byte Count and Lower Address.",
+        "PCIe read completion boundary RCB CplD byte enables first last alignment lower address padding"
+      ],
+      [
+        "tag-namespaces",
+        "PCIe: interleaved split completions on Tag 05",
+        "Two endpoints each have 64 bytes left on Tag 05. Use the Requester ID to place each fragment and update only its read’s remaining byte count.",
+        "PCIe requester ID RID BDF tag namespace transaction ID split completion CplD scoreboard byte count interleaving reuse"
+      ],
+      [
+        "msi",
+        "PCIe MSI: turn a device event into a posted write",
+        "Follow a single-vector MSI from configuration through a busy transmitter. Determine the write address, the payload and when the local queue clears.",
+        "PCIe MSI message signaled interrupt capability message address data MME posted memory write INTx MSI-X"
+      ],
+      [
+        "switch-routing",
+        "PCIe switch: route the read by address and the reply by ID",
+        "Choose a downstream port using two memory windows, then route replies with identical Lower Address values back to the root.",
+        "PCIe switch transparent bridge base limit secondary subordinate bus number requester ID address routing ID routing MRd CplD"
+      ],
+      [
+        "power-budget",
+        "PCIe ASPM: which links fit the L1 exit budget?",
+        "Walk from one endpoint through two switches to the root. Apply the Linux L1 latency filter to each link and find where the switch allowance changes the decision.",
+        "PCIe ASPM active state power management Linux L1 exit latency acceptable budget link capabilities device capabilities switch path"
+      ]
+    ]
+  },
+  {
+    "id": "cdc",
+    "label": "Clocks & CDC",
+    "description": "Follow events and state across clock domains. Count sampling edges, not elapsed columns.",
+    "lessons": [
+      [
+        "level",
+        "CDC: when does a two-flop level arrive?",
+        "Time both edges of an enable. The same two flops take different amounts of elapsed time to pass the high and the low.",
+        "clock domain crossing single bit synchronizer phase latency metastability 2ff"
+      ],
+      [
+        "toggle",
+        "CDC: recover both edges of a toggle",
+        "Turn two source events into opposite bit transitions, then recover a full destination cycle from each transition with XOR.",
+        "clock domain crossing toggle pulse synchronizer parity edge detector XOR rising falling"
+      ],
+      [
+        "handshake",
+        "CDC: finish a four-phase request and acknowledge",
+        "Trace one destination action and decide when a waiting source can reuse the request line after the acknowledgement returns low.",
+        "clock domain crossing req ack four phase return to zero RZ backpressure ready"
+      ],
+      [
+        "gray-counter",
+        "CDC: why a Gray counter can skip a count",
+        "Follow a three-bit counter through wrap and distinguish one-bit source transitions from the larger jumps a slower observer can see.",
+        "clock domain crossing Gray code binary reflected counter wrap XOR bus skew synchronizer"
+      ],
+      [
+        "fifo-pointers",
+        "CDC: when can an asynchronous FIFO read?",
+        "Trace three bytes through a dual-clock FIFO and explain why the reader waits one more edge even with a byte already stored.",
+        "clock domain crossing async FIFO synchronized Gray write pointer conservative pessimistic registered empty flag read latency"
+      ],
+      [
+        "bundled-data",
+        "CDC: capture a held bus on synchronized valid",
+        "Decide when the receiver can load A5 and when the sender can replace it with 3C. Only the handshake bits pass through synchronizers.",
+        "bundled data clock domain crossing multibit bus MCP valid enable acknowledgement feedback hold"
+      ],
+      [
+        "fifo-full",
+        "Dual-clock FIFO: does the eighth write fit?",
+        "Derive full from the candidate Gray pointer. Follow the ninth byte through a blocked write, a delayed read credit and reuse of slot 0.",
+        "CDC asynchronous FIFO full flag wgray next Gray code wrap bit MSB inversion write pointer backpressure"
+      ],
+      [
+        "fifo-empty",
+        "Dual-clock FIFO: read the last word before empty",
+        "Distinguish equal RAM addresses from equal pointers. Read across a wrap, pause for two rises and decide whether the final byte is delivered.",
+        "CDC asynchronous FIFO read pointer registered empty flag Gray code wrap bit next address pop data"
+      ],
+      [
+        "watermark",
+        "Dual-clock FIFO: why the two watermarks disagree",
+        "Calculate local used-word counts from delayed pointers. See almost-full with five words stored and almost-empty with two.",
+        "CDC asynchronous FIFO watermarks almost full almost empty threshold conservative occupancy Gray synchronization lag"
+      ],
+      [
+        "related-clock",
+        "Related clocks: time a direct valid and data path",
+        "Check both sides of a 3 ns phase offset. Decide whether the receiver can sample A5 directly, then accept two consecutive words without a handshake.",
+        "CDC generated clock phase shifted related clocks static timing analysis STA setup hold slack uncertainty direct transfer"
+      ]
+    ]
+  },
+  {
+    "id": "ddr",
+    "label": "DDR memory",
+    "description": "Distinguish bank timing, commands and the data-bus windows they reserve.",
+    "lessons": [
+      [
+        "burst",
+        "DDR BL8: eight transfers from one READ",
+        "Count DQS edges to find the last byte of a burst and the first free half-cycle on DQ.",
+        "DDR SDRAM BL8 burst length double data rate DQ DQS read latency strobe beat"
+      ],
+      [
+        "write-recovery",
+        "DDR write recovery: when can PRE close the bank?",
+        "Find the first precharge edge by comparing the row’s minimum active time with recovery after the last write data.",
+        "DDR SDRAM write burst BL8 tWR tRAS tRP tRCD WL precharge recovery"
+      ],
+      [
+        "turnaround",
+        "DDR read-to-write turnaround: schedule the driver change",
+        "Work backward from the first safe write-data slot to issue WRITE while the DRAM is still returning read data.",
+        "DDR read to write turnaround bus ownership DQ direction guard RL WL latency BL8"
+      ],
+      [
+        "refresh",
+        "DDR all-bank refresh: drain the rank and restart",
+        "Wait for the last bank to finish precharge, then find the first ACT edge after an all-bank REF.",
+        "DDR DRAM refresh all bank rank REF tRFC tREFI tRP precharge scheduler ACT"
+      ],
+      [
+        "column-spacing",
+        "DDR3 tCCD: issue the next READ before data returns",
+        "Find the next column-command slot, then map both READs onto one continuous stream of data.",
+        "DDR SDRAM CAS tCCD read to read column spacing latency pipeline BL8 CL"
+      ],
+      [
+        "auto-precharge",
+        "DDR3 READ with auto-precharge: when is the bank free?",
+        "Use the row and read deadlines to locate the internal precharge, then decide when another row can open.",
+        "DDR RDA A10 AP auto precharge READ tRTP tRAS tRP tRC ACT row active bank"
+      ],
+      [
+        "dqs-write",
+        "DDR write capture: center DQS in each data eye",
+        "Follow both edges of the controller’s strobe at the DRAM pins and measure setup and hold slack separately.",
+        "DDR PHY source synchronous write DQS DQ center aligned strobe data eye setup hold tDS tDH UI"
+      ],
+      [
+        "self-refresh",
+        "DDR3 self-refresh: wake the rank and read a retained word",
+        "Decode entry and exit from CKE, then distinguish the first legal ACT from the first READ that needs a locked DLL.",
+        "DDR SDRAM CKE SRE SRX self refresh REF tXS tXSDLL DLL retention tRFC exit"
+      ],
+      [
+        "queue",
+        "DDR read queue: let a ready bank pass a waiting one",
+        "Choose among independent reads using bank readiness, shared command spacing and age. Follow the tags back to their first words.",
+        "DDR DRAM controller FR-FCFS first ready first come first served bank scheduling queue row hit bypass reordering tags tCCD"
+      ]
+    ]
+  },
+  {
+    "id": "sram",
+    "label": "SRAM & arrays",
+    "description": "Predict what an array returns from its port and collision rules.",
+    "lessons": [
+      [
+        "read-first",
+        "SRAM read-first: old word out, new word stored",
+        "Separate the previous output, the old cell and the incoming word to predict Q on a same-port write.",
+        "SRAM synchronous single port BRAM block RAM read first read before write old data collision write first no change"
+      ],
+      [
+        "byte-enable",
+        "SRAM byte enables: which addresses change?",
+        "Map each mask bit to a byte address, then read back two words after three partial writes.",
+        "sram byte enable byte address mask strobe little endian partial write byte lanes"
+      ],
+      [
+        "dual-port",
+        "True dual-port SRAM: two operations on one edge",
+        "Track concurrent reads and writes to different addresses and distinguish each port’s output register from the shared cells.",
+        "true dual port SRAM TDP independent ports common clock parallel access output register"
+      ],
+      [
+        "register-bypass",
+        "Register file: bypass a write to either operand",
+        "Decide independently for each read port whether to capture old array data or the value being written now.",
+        "register file RAW read after write forwarding bypass mux two read ports writeback hazard"
+      ],
+      [
+        "cam",
+        "CAM: qualify all hits before choosing an index",
+        "Follow a duplicate key through a validity change, a two-hit lookup and a miss. Separate the hit mask from the winning index.",
+        "CAM content addressable memory associative search key valid match vector priority encoder multi hit miss"
+      ],
+      [
+        "scrub",
+        "ECC scrub: correct the read, then repair the cell",
+        "Decode a Hamming syndrome, trace the separate writeback and verify that a second scrub needs no write.",
+        "SRAM ECC memory scrub Hamming 7 4 syndrome single error correction parity writeback verify"
+      ]
+    ]
+  },
+  {
+    "id": "fabric",
+    "label": "Interconnect",
+    "description": "Track AXI transactions and grants by identity, accepted beat and ownership.",
+    "lessons": [
+      [
+        "axi-ids",
+        "AXI4 reads: match RID, then take the oldest read of that ID",
+        "Watch ID 7 finish ahead of ID 2, then see why two reads sharing ID 2 must return in order.",
+        "ARID RID outstanding reads out of order completion reorder buffer same ID AXI4-Lite RLAST backpressure"
+      ],
+      [
+        "axi-interleave",
+        "AXI4 read interleaving: count accepted beats per RID",
+        "Follow two two-beat bursts through one R channel. A stalled final beat keeps its RID, data and RLAST together.",
+        "AXI4 read data interleaving INCR burst ARLEN RVALID RREADY RID RLAST backpressure beat counter"
+      ],
+      [
+        "round-robin",
+        "Round-robin arbitration: move priority on service",
+        "Distinguish a one-hot grant from an accepted word, including a stall where a preferred competitor arrives late.",
+        "ready valid arbiter grant one hot mutual exclusion fairness round robin priority lock acknowledge mux backpressure"
+      ],
+      [
+        "packet-lock",
+        "AXI-Stream packet mux: release the lock on accepted TLAST",
+        "Keep one untagged packet intact through a source bubble and a stalled ending, then hand the next packet to the waiting source.",
+        "AXI4-Stream AXIS packet arbitration transaction lock grant hold TLAST TVALID TREADY TID noninterleaving mux"
+      ],
+      [
+        "axi-fixed",
+        "AXI4 FIXED: drain a FIFO through one address",
+        "Count reads of one FIFO port without counting a stalled sample twice.",
+        "AXI4 ARBURST FIXED FIFO port ARID RID RLAST backpressure"
+      ],
+      [
+        "axi-wrap",
+        "AXI4 WRAP: read the requested word first",
+        "Find the wrap window and route each returning word to the right half of a 64-bit bus.",
+        "AXI4 WRAP cache line critical word first ARADDR ARLEN ARSIZE boundary byte lanes"
+      ],
+      [
+        "axi-narrow",
+        "AXI4 narrow writes: steer halfwords on a 64-bit bus",
+        "Predict WSTRB and the position of each two-byte payload as a write moves across eight lanes.",
+        "AXI4 narrow INCR halfword AWSIZE WSTRB byte enable little endian WDATA"
+      ],
+      [
+        "axi-unaligned",
+        "AXI4 unaligned INCR: merge a nine-byte write",
+        "Pack nine bytes from 0x1001, then use WSTRB to determine exactly which old memory bytes survive.",
+        "AXI4 unaligned INCR WSTRB partial write alignment first beat byte lanes WLAST"
+      ],
+      [
+        "axi-boundary",
+        "AXI4 INCR: split a write at the 4 KiB boundary",
+        "Turn one local 16-byte job into legal AXI bursts and track each write response separately.",
+        "AXI4 4KB 4096 page boundary burst splitting INCR AWLEN WLAST BRESP DMA"
+      ],
+      [
+        "axi-writes",
+        "AXI4 writes: one W stream, separate BID queues",
+        "Assign every data beat to its address, then decide which of three outstanding writes each B handshake retires.",
+        "AWID AWLEN WID WLAST WREADY BVALID BID same ID ordering outstanding writes backpressure"
+      ],
+      [
+        "axi-exclusive",
+        "AXI4 exclusives: a reservation, not a bus lock",
+        "Follow an exclusive increment through an intervening normal write and determine whether the monitored word changes.",
+        "ARLOCK AWLOCK AxLOCK EXOKAY OKAY exclusive access monitor reservation read modify write atomic"
+      ],
+      [
+        "axi-upsize",
+        "AXI4 upsizer: pack four 32-bit writes into one 128-bit beat",
+        "Translate AWLEN and AWSIZE, then place each four-bit byte enable in the correct quarter of a wide WSTRB.",
+        "AXI data width converter 32 to 128 INCR Modifiable AWCACHE packing WSTRB partial writes byte enables"
+      ],
+      [
+        "axi-downsize",
+        "AXI4 downsizer: rebuild a 128-bit read from 32-bit replies",
+        "Expand one read burst, merge four responses per wide beat and locate the only upstream RLAST.",
+        "128 to 32 read splitting downsizing ARSIZE ARLEN RRESP SLVERR DECERR RLAST merge backpressure"
+      ],
+      [
+        "axi-crossbar",
+        "AXI4 read crossbar: oldest request wins at each target",
+        "Arbitrate two independent address outputs, hold a stalled winner and route simultaneous replies to the right inputs.",
+        "AXI crossbar contention arbitration fairness age oldest first ARVALID ARREADY RID routing target concurrency"
+      ]
+    ]
+  },
+  {
+    "id": "serial",
+    "label": "Serial buses",
+    "description": "Decode bit order, bus ownership and framing from sampled signals.",
+    "lessons": [
+      [
+        "spi-frame",
+        "SPI: pause the clock inside a DAC write",
+        "Follow two bytes into an MCP4921 and decide which edge loads its input register.",
+        "chip select framing CS SCK SDI MCP4921 DAC LDAC interbyte pause latch"
+      ],
+      [
+        "flash-id",
+        "SPI flash: read a JEDEC ID with 0x9F",
+        "Find the first valid reply bit and assemble the three identification bytes of an SST26VF064B.",
+        "Microchip SST26VF064B NOR flash SPI JEDEC ID RDID 9F MOSI MISO manufacturer type device filler"
+      ],
+      [
+        "uart",
+        "UART 8N1: sample 0x53 from the start edge",
+        "Use a local 16× timer to recover eight LSB-first bits and decide when to accept the byte.",
+        "UART asynchronous serial 8N1 RX baud start stop center sampling LSB first oversampling 16x"
+      ],
+      [
+        "can-arbitration",
+        "CAN arbitration: 0x120 versus 0x128",
+        "Find the first losing bus sample and separate a physical stuff bit from the winning 11-bit identifier.",
+        "Classical CAN arbitration base identifier dominant recessive bit stuffing loss RTR SOF CAN TX RX"
+      ],
+      [
+        "flash-program",
+        "SPI NOR: program the last two bytes of a page",
+        "Separate write enable, program launch, busy polling and readback on a W25Q128JV-DTR.",
+        "SPI NOR flash WREN WEL WIP BUSY SR1 page program 02h 05h verify readback wrap"
+      ],
+      [
+        "qspi-read",
+        "QSPI 1-1-4: locate the first valid nibble",
+        "Count eight dummy clocks after the serial address and reassemble two quad-output bytes.",
+        "QSPI quad SPI 6Bh fast read quad output dummy turnaround SDR QE IO3 IO0 W25Q128JV"
+      ],
+      [
+        "i2c-write",
+        "I²C register write: three bytes, three ACKs",
+        "Write 7C to register 03 at seven-bit address 52 and track when the target accepts each field.",
+        "I2C I²C write address 0x52 pointer register ACK ninth clock STOP SDA SCL open drain"
+      ],
+      [
+        "i2c-recovery",
+        "I²C bus clear: release SDA and form STOP",
+        "Follow a stranded read through eight zero bits, a released ninth clock and a deliberate STOP.",
+        "I2C I²C recovery stuck SDA bus clear nine clocks open drain SCL NACK STOP tBUF"
+      ],
+      [
+        "i2c-ten-bit",
+        "I²C ten-bit read: narrow two address matches to one",
+        "Decode F4 AB, preserve the selected target across Sr and hand SDA to that target after F5.",
+        "I2C I²C 10-bit ten bit address 0x2AB 11110 repeated START Sr ACK NACK target selection"
+      ],
+      [
+        "uart-parity",
+        "UART 8E1: two high samples after 0x07",
+        "Count the payload ones, check even parity and locate the stop sample that releases the byte.",
+        "UART USART 8E1 parity even odd parity bit population count LSB first framing RX stop"
+      ],
+      [
+        "oversample",
+        "UART 16×: three samples, one data bit",
+        "Use a local tick counter to open each voting window and tell a sampled zero from no decision.",
+        "UART USART oversampling 16x majority vote center sample 7 8 9 ONEBIT RX baud tick"
+      ],
+      [
+        "flow-control",
+        "UART RTS/CTS: finish 0xA6, hold 0x39",
+        "Find the first start slot that peer backpressure can block without shortening the current frame.",
+        "UART USART hardware flow control RTS_n CTS_n active low backpressure TX FIFO 8N1 handshake"
+      ],
+      [
+        "can-stuff",
+        "Classical CAN: a stuff bit starts the next run",
+        "Recover 0x07 and 0xA5 from eighteen wire bits by tracking the run separately from the payload cursor.",
+        "Classical CAN CAN CC dynamic bit stuffing destuff stuff bit run length MSB first data field DLC"
+      ],
+      [
+        "can-fd",
+        "CAN FD: switch rates inside BRS and the CRC delimiter",
+        "Split two boundary bits at their sample points and calculate when a receiver drives a full-width ACK.",
+        "ISO CAN FD BRS bit rate switching nominal arbitration data phase ESI CRC delimiter ACK sample point timing"
+      ]
+    ]
+  },
+  {
+    "id": "dma",
+    "label": "DMA",
+    "description": "Follow buffers, descriptors and ownership from submission to visible completion.",
+    "lessons": [
+      [
+        "copy",
+        "DMA copy: three words and a stalled write",
+        "Follow each returned word from 0x100 to its destination at 0x200. Count stores, not cycles with a write on offer.",
+        "memory to memory mem2mem direct memory access transfer count increment backpressure ready"
+      ],
+      [
+        "completion",
+        "DMA completion IRQ: wait for the last write response",
+        "Separate the final data handshake from the response that lets a DMA engine report success.",
+        "AXI BVALID BREADY BRESP WLAST outstanding sticky interrupt write one to clear W1C"
+      ],
+      [
+        "ring",
+        "DMA descriptor ring: publish, wrap and reclaim",
+        "Decide when firmware may publish a descriptor and when it may reuse a slot in a four-entry ring.",
+        "producer consumer head tail one empty slot circular buffer ownership queue release acquire"
+      ],
+      [
+        "noncoherent",
+        "Noncoherent DMA: clean before launch, invalidate on return",
+        "Copy one byte between write-back lines without losing a dirty neighbor or reusing a stale destination.",
+        "Cortex-M7 CMSIS D-cache cache maintenance DSB writeback ownership non-coherent clean invalidate barrier"
+      ],
+      [
+        "peripheral",
+        "Peripheral DMA: two words from one FIFO port",
+        "Follow a receive word through a stalled RAM write and decide when the DMA can pop the next word from the same address.",
+        "RX FIFO fixed source increment destination peripheral to memory pacing backpressure"
+      ],
+      [
+        "scatter-gather",
+        "Scatter/gather DMA: follow the link, skip the gap",
+        "Gather noncontiguous source spans into adjacent RAM words. Decide when to follow a descriptor link instead of incrementing the source.",
+        "linked list scatter gather SG traversal descriptor address span contiguous destination"
+      ],
+      [
+        "burst",
+        "AXI4 DMA: split at 4 KiB and mask the tail",
+        "Plan a 34-byte write using the page boundary, a four-beat cap and the bytes still owed. Track WLAST through a stall.",
+        "AXI4 INCR burst generator AWLEN 4KB boundary WSTRB WLAST partial final beat byte enables"
+      ],
+      [
+        "pause",
+        "DMA pause: stop issuing, drain replies, resume",
+        "Separate a pause request from a drained channel and a finished job. Use the issue cursor to restart without repeating a write.",
+        "pause resume in flight outstanding response retire drain credits busy quiesce"
+      ],
+      [
+        "coherent",
+        "Coherent DMA read: find the dirty CPU word",
+        "Trace a read through a directory when RAM still holds 1 and a CPU has stored 2. Decide whether the DMA must wait for writeback.",
+        "coherence snoop cache modified owner dirty line intervention directory MESI writeback"
+      ]
+    ]
+  },
+  {
+    "id": "cache",
+    "label": "Caches",
+    "description": "Track a line, outstanding misses, freshness and writeback ownership.",
+    "lessons": [
+      [
+        "mshr",
+        "MSHR merging: one line fetch, two load results",
+        "Match two misses by line base, then use each saved word offset and load ID to route the fill.",
+        "cache miss status holding register nonblocking secondary miss coalescing waiter target refill line offset"
+      ],
+      [
+        "write-allocate",
+        "Write-allocate: merge a byte into a missing line",
+        "Follow a store to 0042 through a line fetch at 0040, then read both words to check which bytes survived.",
+        "D-cache write miss masked store byte enable write-back little endian read for allocation"
+      ],
+      [
+        "write-through",
+        "Write-through: drain a store while accepting the next",
+        "Distinguish a local store hit from a downstream transfer when a one-entry write buffer stalls and refills.",
+        "D-cache write through backpressure byte strobes posted stores enqueue dequeue ready valid"
+      ],
+      [
+        "refill",
+        "Blocking refill: count accepted beats, not offers",
+        "Place four 16-bit returns into an eight-byte line and find the first edge that can answer a waiting load.",
+        "D-cache fill buffer ready valid handshake stalled beat received mask critical word early restart"
+      ],
+      [
+        "nonblocking",
+        "Nonblocking cache: match reverse-order fills by ID",
+        "Track two different line misses and reuse the younger request’s freed slot while the older load still waits.",
+        "MSHR miss status holding register out of order returns non-blocking cache miss under miss wakeup tags"
+      ],
+      [
+        "forward",
+        "Store-to-load forwarding: choose a writer per byte",
+        "Build a load from two older stores, then watch each byte switch to L1 as the queue drains.",
+        "store queue RAW dependency bypass byte mask newest older store load value axiom partial overlap"
+      ]
+    ]
+  },
+  {
+    "id": "power",
+    "label": "Low power",
+    "description": "Check prerequisites for power, clocks, reset and state restoration.",
+    "lessons": [
+      [
+        "power-good",
+        "Power-good: qualify the rail before startup",
+        "Find the first pair of consecutive good samples and the edge when the startup sequencer can act on it.",
+        "PGOOD supply supervisor in_range qualification consecutive samples digital filter power up startup"
+      ],
+      [
+        "wake-request",
+        "Wake request: catch a pulse with the target clock stopped",
+        "Follow a one-cycle request from an always-on pending bit through clock restart, reset and a ready-based acknowledgment.",
+        "wakeup wake request always on AON clock restart gated clock sticky pending reset acknowledgment ack"
+      ],
+      [
+        "frequency",
+        "DVFS: when can the next setting change?",
+        "Use regulator and clock acknowledgments to move between two operating points without asking a low rail to support a fast clock.",
+        "DVFS dynamic voltage frequency scaling OPP regulator clock rate upshift downshift acknowledgment"
+      ],
+      [
+        "dependency",
+        "Power domains: who still needs the parent rail?",
+        "Start child B through parent A, then work out when both the child and an independent client have released A.",
+        "power domain dependency parent child genpd power sequencing votes shutdown supply off acknowledgment"
+      ],
+      [
+        "thermal",
+        "Thermal throttling: count work, not clock edges",
+        "Follow a temperature trip through its hysteresis band and count how many operations an alternating enable admits.",
+        "thermal throttling hysteresis trip temperature clock enable work rate divide by two recovery"
+      ],
+      [
+        "brownout",
+        "Brownout reset: a cleared trip is not a restart",
+        "Separate the undervoltage flag from reset release when a recovering supply falls back into the hysteresis band.",
+        "brownout BOD BOR undervoltage supervisor hysteresis falling trip threshold reset release qualification"
+      ],
+      [
+        "always-on",
+        "Always-on handoff: drain, clamp, then switch off",
+        "Find the last reply the local block must provide before isolation hides it, and follow the shutdown using only always-on state.",
+        "AON always on power controller low power entry drain quiesce isolation clamp clock gate switch off wake handoff"
+      ]
+    ]
+  },
+  {
+    "id": "logic",
+    "label": "Logic & buffers",
+    "description": "Trace control state, pipelines and buffer occupancy across active edges.",
+    "lessons": [
+      [
+        "clock-gate",
+        "Glitch-free clock gating: change the enable during low",
+        "Use a transparent-low latch to predict which complete clock pulses pass when functional and test enables change.",
+        "ICG integrated clock gating enable latch low phase scan test enable clock pulse width glitch free"
+      ],
+      [
+        "skid-buffer",
+        "Skid buffer: catch the beat accepted as ready falls",
+        "Track A5 and its packet boundary through a late stop, then find the first edge that can accept B0.",
+        "ready valid skid buffer fall through bypass registered backpressure stream packet TLAST capture stall drain"
+      ],
+      [
+        "show-ahead",
+        "FIFO reads: show-ahead vs. registered response",
+        "Compare the word visible before a pop with the word returned one cycle after a read, even when storage is empty.",
+        "first word fall through FWFT peek pop read enable synchronous FIFO empty registered read response latency"
+      ],
+      [
+        "elastic-two",
+        "Two elastic registers: advance both on one edge",
+        "Track three words across a full two-stage pipeline when the receiver restarts. Count which words the pipeline actually owns.",
+        "two entry elastic buffer ready valid pipeline register chain backpressure simultaneous refill"
+      ],
+      [
+        "packet-fifo",
+        "Packet FIFO: commit on the accepted EOP",
+        "Separate occupied space from readable data. Follow the end-of-packet marker through a stall and a simultaneous packet handoff.",
+        "store and forward packet FIFO frame commit pointer EOP TLAST sideband ready valid"
+      ],
+      [
+        "overflow",
+        "Packet overflow: reject up front or roll back at EOP",
+        "Compare a known length with free space, then protect older packets when an unannounced frame exhausts the same FIFO.",
+        "packet drop overflow admission length rollback committed pointer speculative writes discard EOP frame FIFO"
+      ],
+      [
+        "cut-through",
+        "Cut-through FIFO: start after two beats",
+        "Find the first legal departure before the input packet ends. Separate the start threshold from the decision to send each later beat.",
+        "cut through forwarding threshold watermark packet FIFO latency store and forward underrun EOP"
+      ],
+      [
+        "pipeline",
+        "Two-stage pipeline: a new word every cycle",
+        "Follow a gap and three consecutive words through two arithmetic stages. Use the valid bit to distinguish a zero result from an empty slot.",
+        "latency throughput initiation interval bubble tag alignment unsigned wraparound"
+      ],
+      [
+        "fsm",
+        "One-hot FSM: which edge accepts the next job?",
+        "Decode a three-bit controller and decide whether a start request coincident with an acknowledgement begins a new job.",
+        "one hot finite state machine RTL state encoding transition idle busy done request acknowledgement"
+      ],
+      [
+        "moore-mealy",
+        "Mealy and Moore outputs on the same detector",
+        "Change the input between rising edges and see which output can respond without a change of state.",
+        "finite state machine Mealy Moore combinational decode input sensitivity rising level pulse"
+      ],
+      [
+        "reorder",
+        "Reorder buffer: finish out of order, retire in order",
+        "Track completed results by slot and decide when the oldest instruction can retire, even after the allocation pointer wraps.",
+        "ROB dispatch commit writeback retirement head tail circular buffer instruction order"
+      ],
+      [
+        "clock-mux",
+        "Glitch-free clock mux: disable A before enabling B",
+        "Find the first output edge from the new clock and measure the low interval inserted to preserve complete high pulses.",
+        "clock selection switching break before make BUFGCTRL glitchless phase falling edge pulse width"
+      ]
+    ]
+  },
+  {
+    "id": "streams",
+    "label": "Streams & video",
+    "description": "Count accepted bytes and follow stream identity, routing and frame boundaries.",
+    "lessons": [
+      [
+        "position-bytes",
+        "AXI-Stream: keep the position, not the byte value",
+        "Use TKEEP and TSTRB together to recover byte offsets when a packet contains both holes that must stay and padding that can go.",
+        "AXI4-Stream position byte null data byte qualifier TSTRB TKEEP sparse offset packing TLAST"
+      ],
+      [
+        "routing",
+        "AXI-Stream: route TREADY back from the selected port",
+        "Follow a stalled TLAST through a two-way TDEST demultiplexer and decide which receiver, if any, accepts each byte.",
+        "AXI4-Stream TDEST demux routing backpressure selected TREADY destination TLAST"
+      ],
+      [
+        "id",
+        "AXI-Stream: reassemble interleaved TIDs",
+        "Track four packets on two interleaved streams that share a destination. Watch which packet each accepted TLAST closes.",
+        "AXI4-Stream TID TDEST stream identity interleaving packet context TLAST ordering reassembly"
+      ],
+      [
+        "width",
+        "AXI-Stream: split a 32-bit word and place TLAST",
+        "Downsize a packed seven-byte packet to 16 bits, retain the odd byte through a stall and locate the next packet’s first transfer.",
+        "AXI4-Stream 32 to 16 downsizer width conversion packed TKEEP partial beat tail TLAST fragment"
+      ],
+      [
+        "rate",
+        "AXI-Stream: spend one token per transferred beat",
+        "Distinguish an output stall from an empty token budget and decide whether the receiver has seen the packet end.",
+        "AXI4-Stream token bucket rate limiter throughput backpressure credit debit TVALID TREADY TLAST"
+      ]
+    ]
+  },
+  {
+    "id": "coherence",
+    "label": "Coherence",
+    "description": "Follow data ownership between caches, a directory and a requester.",
+    "lessons": [
+      [
+        "shared",
+        "MESI: a second reader ends exclusivity",
+        "Decide whether a read miss earns Exclusive or Shared when another cache holds the clean line.",
+        "cache coherence clean snoop GetS downgrade exclusive shared hit peer read miss"
+      ],
+      [
+        "upgrade",
+        "MESI: wait for the invalidation acknowledgment",
+        "Find the first event at which a buffered store can change a Shared word without fetching the line again.",
+        "cache coherence upgrade invalidate ack shared modified write permission buffered store serialization"
+      ],
+      [
+        "intervention",
+        "MESI: read a dirty peer’s latest word",
+        "Follow the owner’s forwarded data through a stalled response and identify when home becomes current again.",
+        "cache coherence modified dirty intervention snoop forward GetS writeback downgrade backing cache freshness"
+      ],
+      [
+        "false-sharing",
+        "MESI: count handoffs between independent words",
+        "Compare six alternating stores with the words four bytes apart and then one cache line apart.",
+        "cache coherence false sharing ping pong line alignment padding GetM ownership transfer invalidate write allocate"
+      ],
+      [
+        "directory",
+        "MESI directory: select targets and retire two replies",
+        "Derive an invalidation mask from the sharers, then track acknowledgments that return out of delivery order.",
+        "cache coherence directory sharer vector bitmask upgrade targeted invalidation acknowledgment snoop filter serialization"
+      ],
+      [
+        "snoop-filter",
+        "Snoop filter: a candidate is not a cache hit",
+        "Use a coarse directory to skip two peers, then distinguish a harmless extra probe from a missed holder.",
+        "snoop filter conservative positive alias tag directory sharer mask cache coherence"
+      ],
+      [
+        "read-unique",
+        "ACE ReadUnique: fetch a line for a one-byte store",
+        "Track a clean peer’s invalidation, both halves of a line fill and the later store that makes the requester dirty.",
+        "AMBA ACE ReadUnique ARSNOOP ACSNOOP RACK RLAST unique clean invalidation partial store"
+      ],
+      [
+        "snoop-channels",
+        "ACE snoops: separate AC, CR and CD handshakes",
+        "Compare a miss with a dirty hit and count data transfers even when the snoop response is stalled.",
+        "AMBA ACE CRRESP DataTransfer PassDirty WasUnique ACVALID CRREADY CDLAST backpressure"
+      ],
+      [
+        "chi-read",
+        "CHI ReadNoSnp: one completion, four DAT packets",
+        "Match a Home response by TxnID and use DataID to decide when the entire 64-byte read has arrived.",
+        "AMBA CHI CompData ReadNoSnp DAT REQ RSP DataID Order ExpCompAck ReadReceipt Home"
+      ],
+      [
+        "chi-retry",
+        "CHI retry: match RetryAck with a protocol credit",
+        "Follow two ReadOnce requests through opposite response orders and spend the correct credit exactly once per retry.",
+        "AMBA CHI RetryAck PCrdGrant PCrdType AllowRetry P-Credit L-Credit protocol credit ReadOnce reissue"
+      ]
+    ]
+  },
+  {
+    "id": "noc",
+    "label": "On-chip networks",
+    "description": "Track flits, virtual channels and resource reservations across hops.",
+    "lessons": [
+      [
+        "flits",
+        "NoC flits: which port gets the tail?",
+        "Follow a packet through one router. Use the accepted head to route the body and distinguish an offered tail from a transferred one.",
+        "network on chip flit head header body payload tail route compute switch port stall"
+      ],
+      [
+        "virtual-channels",
+        "NoC virtual channels: who owns the next link slot?",
+        "Separate a packet’s virtual-channel reservation from the per-flit grant on the shared R0 to R1 link.",
+        "network on chip VC assignment virtual channel allocation arbitration shared link switch grant interleave release"
+      ],
+      [
+        "vc-credits",
+        "NoC VC credits: a free slot before the return arrives",
+        "Decide which virtual channel can send by tracking each slot at R1, its credit at R0 and the return in flight.",
+        "network on chip virtual channel credit conservation per VC buffer backpressure round trip arbitration"
+      ],
+      [
+        "head-of-line",
+        "NoC head-of-line blocking: north is open, so why wait?",
+        "Compare a single input FIFO with two virtual output queues under identical traffic. Measure how long a blocked eastbound packet hides a northbound one.",
+        "network on chip head of line HOL blocking input queued switch FIFO VOQ virtual output queue scheduler"
+      ],
+      [
+        "wormhole",
+        "NoC wormhole routing: follow the tail across three hops",
+        "Locate a packet spread across two routers during a sink stall, then determine when each output can serve another packet.",
+        "network on chip wormhole routing cut through flit forwarding multihop backpressure reservation path tail release"
+      ]
+    ]
+  },
+  {
+    "id": "firmware",
+    "label": "Firmware & IRQ",
+    "description": "Connect software-visible status to interrupts, ordering and device state.",
+    "lessons": [
+      [
+        "level",
+        "PLIC: a high level can request service twice",
+        "Replay one device line through level and rising-edge gateways. Decide when completion can generate another request without a new edge.",
+        "RISC-V PLIC level sensitive rising edge reassert retrigger gateway IP claim complete"
+      ],
+      [
+        "pending",
+        "Interrupt pending: keep a disabled cause for later",
+        "Follow events 0 and 2 from raw status to CPU eligibility, then acknowledge only the enabled cause from each snapshot.",
+        "interrupt pending IRQ INTR_STATE INTR_ENABLE raw status CPU mask event latch acknowledge W1C"
+      ],
+      [
+        "priority",
+        "PLIC priority: claim A without losing B",
+        "Choose the winning interrupt ID, then trace how a threshold change hides a second pending request without discarding it.",
+        "RISC-V PLIC interrupt priority arbitration threshold notification IP pending claim completion tie break"
+      ],
+      [
+        "coalescing",
+        "RX coalescing: four frames or ten microseconds",
+        "Find the first interrupt for a burst and for a lone frame. Measure delay from the oldest completion, not from the last arrival.",
+        "RX IRQ interrupt moderation coalescing ethtool batch latency timer threshold completion"
+      ],
+      [
+        "polling",
+        "DMA completion: first poll versus handler entry",
+        "Measure two software response times from the same DMA finish. Separate the poll interval, CPU masking and interrupt entry cost.",
+        "DMA DONE firmware polling versus interrupt IRQ ISR latency handler entry mask observation status"
+      ],
+      [
+        "start",
+        "START writes: launch once and snapshot the address",
+        "Decide which writes launch work and which address the engine keeps when firmware stages its next job.",
+        "firmware MMIO command CSR START side effect commit wait states error retry address shadow register"
+      ],
+      [
+        "set-clear",
+        "W1C status: which update wins on the same bit?",
+        "Compare two sticky status registers under the same writes, then predict what a read captures when another event arrives.",
+        "hardware software concurrency CSR write one to clear W1C RW1C simultaneous collision priority sticky status readback"
+      ],
+      [
+        "mailbox",
+        "Mailbox: protect the unread reply and match its token",
+        "Follow a single shared slot through two commands, including a busy retry and a duplicate reply after reuse.",
+        "firmware IPC single slot mailbox shared memory ownership request response token sequence number busy duplicate"
+      ],
+      [
+        "timeout",
+        "Timeout recovery: reuse a slot without accepting its old result",
+        "Count a three-edge deadline, reset the local request state and decide which returning byte may update firmware’s result.",
+        "firmware watchdog timeout local reset recovery generation tag stale late completion slot reuse deadline counter"
+      ],
+      [
+        "clock-enable",
+        "Clock enable: when can the first MMIO write commit?",
+        "Trace a configuration byte from CPU issue through a stalled bridge to the first edge with a usable peripheral clock.",
+        "firmware MMIO clock enable ready acknowledgement register access peripheral startup bridge stall pending write"
+      ]
+    ]
+  },
+  {
+    "id": "chiplets",
+    "label": "CXL & UCIe",
+    "description": "Read scoped coherent, memory and adapter transactions across components.",
+    "lessons": [
+      [
+        "cxl-cache",
+        "CXL.cache: clear a clean sharer before a store",
+        "Follow SnpInv from a host upgrade to the matching device response. Distinguish invalidating a copy from learning that it is gone.",
+        "CXL.cache coherence host snoop SnpInv RspIHitSE H2D D2H UQID shared ownership invalidation"
+      ],
+      [
+        "cxl-mem",
+        "CXL.mem: match a Type 3 read and reuse its tag",
+        "Route a returning MemData line to its request even when the newer read finishes first and its tag is used again.",
+        "CXL.mem Type 3 expansion HDM-H M2S MemRd S2M DRS MemData tag scoreboard out of order"
+      ],
+      [
+        "hdm",
+        "CXL HDM: remove the stripe bit to find the local address",
+        "Route 256-byte stripes to two targets, then read back distinct lines that share the same numeric device address.",
+        "CXL 3.1 HDM decoder host managed device memory HPA DPA interleave granularity ways target list address map"
+      ],
+      [
+        "ucie-flit",
+        "UCIe 1.1: assemble a 256-byte flit across stalls",
+        "Count accepted 64-byte slices of an already formatted flit. Locate the boundary even when a slice waits or the source pauses.",
+        "UCIe 1.1 streaming standard 256B start header format 4 D2D adapter flit staging ready valid beats"
+      ],
+      [
+        "ucie-retry",
+        "UCIe 1.1: replay a retained flit without a second delivery",
+        "Trace a retry from a CRC rejection to one successful handoff. Separate the receiver’s next expected flit from the sender’s retained copies.",
+        "UCIe 1.1 Streaming D2D adapter CRC replay retry buffer ACK NAK sequence flit delivery"
+      ]
+    ]
+  },
+  {
+    "id": "boardbus",
+    "label": "Other buses",
+    "description": "Compare request acceptance with acknowledgement and response across on-chip buses.",
+    "lessons": [
+      [
+        "wishbone-read",
+        "Wishbone Classic: when to latch a read",
+        "Distinguish two wait edges from two extra reads, then find the one word the master captures.",
+        "Wishbone B4 standard Classic single read wait states CYC STB ACK DAT_R"
+      ],
+      [
+        "wishbone-pipeline",
+        "Wishbone B4: two reads in flight",
+        "Use STALL to count new requests and ACK to retire earlier ones, even after the last strobe.",
+        "Wishbone B4 pipelined read STB STALL ACK outstanding FIFO in order"
+      ],
+      [
+        "wishbone-retry",
+        "Wishbone Classic: reissue after RTY",
+        "Follow one logical read across two bus cycles and decide which termination supplies data.",
+        "Wishbone B4 Classic standard retry RTY ACK terminate backoff reissue"
+      ],
+      [
+        "tilelink-get",
+        "TileLink UL: a Get and its data reply",
+        "Track source 3 from the A handshake to the D handshake and decide when the host can consume the word.",
+        "TileLink TL-UL Get AccessAckData source size mask ready valid backpressure"
+      ],
+      [
+        "tilelink-put",
+        "TileLink UL: PutFullData and a dataless ACK",
+        "Locate the single full-word update, then match the write response without looking for return data.",
+        "TileLink TL-UL PutFullData AccessAck full mask source size write data backpressure"
+      ]
+    ]
+  },
+  {
+    "id": "networking",
+    "label": "Networking",
+    "description": "Translate MAC and PHY events into frame boundaries, lane positions and time on the wire.",
+    "lessons": [
+      [
+        "mac-frame",
+        "Ethernet II: where padding ends and the FCS begins",
+        "Build two untagged frames from 20 and 47 client bytes. Count from the destination address, then compare that length with the whole transmit burst.",
+        "Ethernet MAC minimum maximum size 64 1518 octets pad preamble SFD DA SA EtherType CRC32 FCS GMII"
+      ],
+      [
+        "pause",
+        "Ethernet PAUSE: let the current frame finish",
+        "Find when a queued frame can start after a two-quantum PAUSE arrives during another transmission.",
+        "802.3x MAC control flow control pause_time quanta 512 bit times XOFF XON full duplex timer interframe gap"
+      ],
+      [
+        "mii",
+        "100 Mb/s MII: assemble the destination address",
+        "Pair low and high nibbles on successive rising edges, recognize the delimiter and collect six destination bytes in wire order.",
+        "MII 100BASE-TX PHY TX_CLK 25 MHz TX_EN TXD nibble order 0xA5 Ethernet SFD"
+      ],
+      [
+        "rgmii",
+        "Gigabit RGMII: decode both halves of TX_CTL",
+        "Recover a GMII byte, enable and error from each rising/falling pair. Follow the final data bytes through the FCS and into idle.",
+        "RGMII DDR 125 MHz TXC TXD TX_CTL XOR GMII TX_EN TX_ER nibble PHY Ethernet"
+      ],
+      [
+        "xgmii",
+        "XGMII: distinguish Start from a payload byte of 0xFB",
+        "Read four lanes in order, use each lane’s control bit and count frame bytes through a Terminate in lane 2.",
+        "10 Gigabit Ethernet XGMII 32 bit TXC TXD lanes Start /S/ Terminate /T/ Idle /I/ FB FD 07 preamble"
+      ]
+    ]
+  },
+  {
+    "id": "media",
+    "label": "Display & camera",
+    "description": "Connect exposure, blanking and packet boundaries to individual samples.",
+    "lessons": [
+      [
+        "line",
+        "Display timing: fit HSYNC between the porches",
+        "Count eight pixel clocks per line even though only four carry visible pixels. Find the next row without using HSYNC as a pixel enable.",
+        "raster horizontal blanking display enable DE HSYNC pixel clock front back porch line counter"
+      ],
+      [
+        "exposure",
+        "Global shutter: separate exposure from frame valid",
+        "Locate the five integration ticks, then follow the same three readout words through two receiver taps with different delays.",
+        "camera image sensor global shutter trigger exposure integration readout latency frame valid FV pipeline"
+      ],
+      [
+        "short-packet",
+        "CSI-2 short packets: frame and line numbers, not lengths",
+        "Decode a Frame Start followed by Line Start. Decide when each number takes effect and which byte starts the next packet.",
+        "MIPI CSI-2 camera short packet FS LS Data ID DI DT short data ECC synchronization frame number line number"
+      ],
+      [
+        "long-packet",
+        "CSI-2 long packet: four RAW10 pixels in five payload bytes",
+        "Use the word count to find the footer, reconstruct four 10-bit pixels and distinguish payload completion from packet acceptance.",
+        "MIPI CSI-2 RAW10 Bayer packing long packet WC byte count Data ID ECC CRC footer unpack"
+      ],
+      [
+        "virtual-channel",
+        "CSI-2 virtual channels: close one frame while another runs",
+        "Route interleaved RAW8 lines by virtual channel. Keep the second frame’s write offset when the first frame ends.",
+        "MIPI CSI-2 virtual channel VC demultiplexer frame start end FS FE Data ID interleaving RAW8 DMA line address"
+      ]
+    ]
+  },
+  {
+    "id": "usb",
+    "label": "USB",
+    "description": "Track host scheduling and handshakes in decoded USB transfers.",
+    "lessons": [
+      [
+        "reset",
+        "USB reset: time the SE0 before clearing the address",
+        "Distinguish a packet ending from a bus reset, then find when the host can rely on address zero.",
+        "USB 2.0 full speed SE0 J EOP port reset default address recovery TDRST TRSTRCY"
+      ],
+      [
+        "control",
+        "USB control read: reverse direction for status",
+        "Decode GET_DESCRIPTOR on endpoint zero and distinguish eight returned bytes from a completed control transfer.",
+        "USB 2.0 full speed EP0 SETUP GET_DESCRIPTOR wLength control read IN OUT DATA1 ACK ZLP"
+      ],
+      [
+        "bulk-out",
+        "USB bulk OUT: retry a lost ACK without a second write",
+        "Track the host and endpoint toggles separately to decide whether a retried DATA0 should enter the receive FIFO.",
+        "USB 2.0 full speed bulk OUT duplicate suppression retry ACK timeout DATA0 DATA1 sequence bit FIFO"
+      ],
+      [
+        "interrupt",
+        "USB interrupt IN: a report waits for the next poll",
+        "Find the first IN token that can collect a late report and see why an empty poll does not consume DATA0.",
+        "USB 2.0 full speed interrupt IN polling bInterval latency NAK ACK queued report DATA0 DATA1"
+      ],
+      [
+        "isochronous",
+        "USB isochronous OUT: skip a damaged sample",
+        "Follow one setpoint per frame through a CRC failure and determine which value reaches the output without a retry.",
+        "USB 2.0 full speed isochronous OUT DATA0 streaming CRC16 no handshake no retry bInterval"
+      ]
+    ]
+  },
+  {
+    "id": "peripherals",
+    "label": "Peripherals",
+    "description": "Trace timer, capture and actuator events back to programmed values.",
+    "lessons": [
+      [
+        "timer",
+        "Periodic timer: divide by two, expire every third tick",
+        "Translate prescaler and reload values into the spacing of one-clock expiry pulses.",
+        "downcounter PSC ARR underflow auto-reload clock enable divisor period strobe"
+      ],
+      [
+        "watchdog",
+        "Watchdog: service the counter before the reset deadline",
+        "Distinguish a service write that restarts the watchdog from an acknowledgement that only clears its warning.",
+        "watchdog timer WDT bark bite interrupt pending pet kick service timeout reset request W1C"
+      ],
+      [
+        "pwm",
+        "Edge-aligned PWM: change duty at rollover",
+        "Measure the high interval from a strict comparison and predict when a buffered duty write reaches the pin.",
+        "pulse width modulation PWM mode 1 compare preload shadow register active high duty cycle CCR ARR"
+      ],
+      [
+        "capture",
+        "Input capture: read a timestamp after counter wrap",
+        "Recover a rising-edge interval across rollover even when software reads each capture at a different latency.",
+        "timer input capture timestamp CCR rollover modulo subtraction period measurement interrupt latency"
+      ],
+      [
+        "encoder",
+        "Quadrature encoder: count both edges and reverse direction",
+        "Decode signed motion from successive A/B samples and identify when two changed bits hide the direction.",
+        "quadrature encoder QEI eQEP Gray code x4 phase error direction position channel swap"
+      ]
+    ]
+  }
+]

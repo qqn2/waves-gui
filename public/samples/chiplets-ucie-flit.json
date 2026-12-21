@@ -1,0 +1,92 @@
+{
+  "head": {
+    "text": "UCIe 1.1: assemble a 256-byte flit across stalls",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPP"
+    },
+    {
+      "name": "Valid",
+      "wave": "11101111111"
+    },
+    {
+      "name": "Ready",
+      "wave": "10111011111"
+    },
+    {
+      "name": "Slice",
+      "wave": "68.x25.6825",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ]
+    },
+    {
+      "name": "Take",
+      "wave": "10101011111"
+    },
+    {
+      "name": "Offset",
+      "wave": "6x8x2x56825",
+      "data": [
+        "0",
+        "64",
+        "128",
+        "192",
+        "0",
+        "64",
+        "128",
+        "192"
+      ]
+    },
+    {
+      "name": "Partial",
+      "wave": "6.8.2.x568x",
+      "data": [
+        "A",
+        "AB",
+        "ABC",
+        "E",
+        "EF",
+        "EFG"
+      ]
+    },
+    {
+      "name": "Buffered",
+      "wave": "6.8.2.56825",
+      "data": [
+        "64",
+        "128",
+        "192",
+        "0",
+        "64",
+        "128",
+        "192",
+        "0"
+      ]
+    },
+    {
+      "name": "Complete",
+      "wave": "xxxxxx6xxx8",
+      "data": [
+        "ABCD",
+        "EFGH"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample the local port at each left rising edge. Offset uses the old count; Partial, Buffered and Complete show the result of that edge."
+  }
+}

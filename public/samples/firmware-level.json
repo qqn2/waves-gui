@@ -1,0 +1,63 @@
+{
+  "head": {
+    "text": "PLIC: a high level can request service twice",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Cause",
+      "wave": "011110000110"
+    },
+    {
+      "name": "Level op",
+      "wave": "6.8256825.68",
+      "data": [
+        "idle",
+        "claim",
+        "work",
+        "done",
+        "idle",
+        "claim",
+        "done",
+        "idle",
+        "claim",
+        "done"
+      ]
+    },
+    {
+      "name": "Level IP",
+      "wave": "010011000100"
+    },
+    {
+      "name": "Level svc",
+      "wave": "001100100010"
+    },
+    {
+      "name": "Edge op",
+      "wave": "6.8256....82",
+      "data": [
+        "idle",
+        "claim",
+        "work",
+        "done",
+        "idle",
+        "claim",
+        "done"
+      ]
+    },
+    {
+      "name": "Edge IP",
+      "wave": "010000000100"
+    },
+    {
+      "name": "Edge svc",
+      "wave": "001100000010"
+    }
+  ],
+  "foot": {
+    "text": "Each position applies the host operation to the prior state, then samples Cause and shows settled gateway state. Transport delays are omitted."
+  }
+}

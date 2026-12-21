@@ -1,0 +1,116 @@
+{
+  "head": {
+    "text": "PCIe: which four bytes change in a two-DW write?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Base",
+      "wave": "6.......",
+      "data": [
+        "0x1000"
+      ]
+    },
+    {
+      "name": "Length DW",
+      "wave": "6.......",
+      "data": [
+        "2"
+      ]
+    },
+    {
+      "name": "First BE",
+      "wave": "6.......",
+      "data": [
+        "1100"
+      ]
+    },
+    {
+      "name": "Last BE",
+      "wave": "6.......",
+      "data": [
+        "0011"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "68256825",
+      "data": [
+        "0x1000",
+        "0x1001",
+        "0x1002",
+        "0x1003",
+        "0x1004",
+        "0x1005",
+        "0x1006",
+        "0x1007"
+      ]
+    },
+    {
+      "name": "Select",
+      "wave": "68256825",
+      "data": [
+        "F0",
+        "F1",
+        "F2",
+        "F3",
+        "L0",
+        "L1",
+        "L2",
+        "L3"
+      ]
+    },
+    {
+      "name": "Payload",
+      "wave": "68256825",
+      "data": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7"
+      ]
+    },
+    {
+      "name": "Old",
+      "wave": "68256825",
+      "data": [
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16",
+        "17"
+      ]
+    },
+    {
+      "name": "Enable",
+      "wave": "00111100"
+    },
+    {
+      "name": "After",
+      "wave": "68256825",
+      "data": [
+        "10",
+        "11",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "16",
+        "17"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position indexes one byte of the same packet, not a beat or a separate write. Read Old and After at the indicated address before and after target application."
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "head": {
+    "text": "Write-through: drain a store while accepting the next",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CLK",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "STORE",
+      "wave": "6xx8xxx",
+      "data": [
+        "0082",
+        "0082"
+      ]
+    },
+    {
+      "name": "BE",
+      "wave": "6xx8xxx",
+      "data": [
+        "10",
+        "01"
+      ]
+    },
+    {
+      "name": "WDATA",
+      "wave": "6xx8xxx",
+      "data": [
+        "B700",
+        "005E"
+      ]
+    },
+    {
+      "name": "L1",
+      "wave": "6..8...",
+      "data": [
+        "B734",
+        "B75E"
+      ]
+    },
+    {
+      "name": "OUT_ADDR",
+      "wave": "x6..8.x",
+      "data": [
+        "0082",
+        "0082"
+      ]
+    },
+    {
+      "name": "OUT_BE",
+      "wave": "x6..8.x",
+      "data": [
+        "10",
+        "01"
+      ]
+    },
+    {
+      "name": "OUT_DATA",
+      "wave": "x6..8.x",
+      "data": [
+        "B700",
+        "005E"
+      ]
+    },
+    {
+      "name": "READY",
+      "wave": "0..101."
+    },
+    {
+      "name": "FULL",
+      "wave": "1....0."
+    },
+    {
+      "name": "LOWER",
+      "wave": "6..8.2.",
+      "data": [
+        "1234",
+        "B734",
+        "B75E"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each left rising edge, sample the old output and READY, then admit a store if space permits. L1, FULL and LOWER are post-edge state."
+  }
+}

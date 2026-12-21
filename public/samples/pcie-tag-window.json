@@ -1,0 +1,114 @@
+{
+  "head": {
+    "text": "PCIe: a third read waits for a free tag",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Offer",
+      "wave": "682...xx",
+      "data": [
+        "0x2000",
+        "0x2400",
+        "0x2800"
+      ]
+    },
+    {
+      "name": "Want B",
+      "wave": "682...xx",
+      "data": [
+        "256",
+        "64",
+        "32"
+      ]
+    },
+    {
+      "name": "RX tag",
+      "wave": "xxx68x25",
+      "data": [
+        "0",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "RX DW",
+      "wave": "xxx68x25",
+      "data": [
+        "32",
+        "32",
+        "16",
+        "8"
+      ]
+    },
+    {
+      "name": "Byte Count",
+      "wave": "xxx68x25",
+      "data": [
+        "256",
+        "128",
+        "64",
+        "32"
+      ]
+    },
+    {
+      "name": "Stall",
+      "wave": "00111000"
+    },
+    {
+      "name": "MRd tag",
+      "wave": "68xxx2xx",
+      "data": [
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "MRd DW",
+      "wave": "68xxx2xx",
+      "data": [
+        "64",
+        "16",
+        "8"
+      ]
+    },
+    {
+      "name": "Fill at",
+      "wave": "xxx68x25",
+      "data": [
+        "0x2000",
+        "0x2080",
+        "0x2400",
+        "0x2800"
+      ]
+    },
+    {
+      "name": "T0 due",
+      "wave": "6..825.6",
+      "data": [
+        "256",
+        "128",
+        "0",
+        "32",
+        "0"
+      ]
+    },
+    {
+      "name": "T1 due",
+      "wave": "68....2.",
+      "data": [
+        "0",
+        "64",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One local scheduling opportunity per position, not a link cycle. Decide issue from entry state, then record any accepted CplD and new MRd. Due counts show the result."
+  }
+}

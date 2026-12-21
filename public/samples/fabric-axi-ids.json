@@ -1,0 +1,86 @@
+{
+  "head": {
+    "text": "AXI4 reads: match RID, then take the oldest read of that ID",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "ARVALID",
+      "wave": "111..000"
+    },
+    {
+      "name": "ARREADY",
+      "wave": "11001001"
+    },
+    {
+      "name": "ARID",
+      "wave": "682..xxx",
+      "data": [
+        "2",
+        "7",
+        "2"
+      ]
+    },
+    {
+      "name": "ARADDR",
+      "wave": "682..xxx",
+      "data": [
+        "0x10",
+        "0x20",
+        "0x30"
+      ]
+    },
+    {
+      "name": "RVALID",
+      "wave": "001.0011"
+    },
+    {
+      "name": "RREADY",
+      "wave": "11011111"
+    },
+    {
+      "name": "RID",
+      "wave": "xx6.xx82",
+      "data": [
+        "7",
+        "2",
+        "2"
+      ]
+    },
+    {
+      "name": "RDATA",
+      "wave": "xx6.xx82",
+      "data": [
+        "0x21",
+        "0x11",
+        "0x31"
+      ]
+    },
+    {
+      "name": "RLAST",
+      "wave": "xx1.xx11"
+    },
+    {
+      "name": "Open",
+      "wave": "68.25.68",
+      "data": [
+        "1",
+        "2",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample AR and R independently at each left rising edge, starting at 0. VALID and READY must both be high. Open shows the count just after that edge."
+  }
+}

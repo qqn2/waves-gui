@@ -1,0 +1,77 @@
+{
+  "head": {
+    "text": "NoC flits: which port gets the tail?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPP"
+    },
+    {
+      "name": "Kind",
+      "wave": "6.8.25.68",
+      "data": [
+        "H",
+        "B",
+        "B",
+        "T",
+        "H",
+        "T"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "6.8.25.68",
+      "data": [
+        "32",
+        "41",
+        "9C",
+        "83",
+        "05",
+        "70"
+      ]
+    },
+    {
+      "name": "Ready",
+      "wave": "010110111"
+    },
+    {
+      "name": "Select",
+      "wave": "6......8.",
+      "data": [
+        "P2",
+        "P1"
+      ]
+    },
+    {
+      "name": "Cross",
+      "wave": "x6x82x568",
+      "data": [
+        "H32",
+        "B41",
+        "B9C",
+        "T83",
+        "H05",
+        "T70"
+      ]
+    },
+    {
+      "name": "Saved",
+      "wave": "68....256",
+      "data": [
+        "free",
+        "P2",
+        "free",
+        "P1",
+        "free"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Left rising edge: sample Kind, Word and Ready. Select and Cross describe that edge; Saved is the resulting state."
+  }
+}

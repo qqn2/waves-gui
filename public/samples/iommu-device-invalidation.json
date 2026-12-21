@@ -1,0 +1,102 @@
+{
+  "head": {
+    "text": "Device-TLB invalidation: when can the frame be reused?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "6825682568",
+      "data": [
+        "Stop",
+        "RdCpl",
+        "Clear",
+        "VMA",
+        "F1",
+        "InvReq",
+        "Evict",
+        "InvCpl",
+        "F2",
+        "Reuse"
+      ]
+    },
+    {
+      "name": "Scope",
+      "wave": "6x82x5xxxx",
+      "data": [
+        "P11",
+        "P11",
+        "S03",
+        "P11"
+      ]
+    },
+    {
+      "name": "Page",
+      "wave": "xx68x2xxxx",
+      "data": [
+        "4000",
+        "4000",
+        "4000"
+      ]
+    },
+    {
+      "name": "InvID",
+      "wave": "xxxxx6x8xx",
+      "data": [
+        "req3",
+        "ack3"
+      ]
+    },
+    {
+      "name": "Reads",
+      "wave": "10........"
+    },
+    {
+      "name": "PTE_A",
+      "wave": "6.xxxxxxxx",
+      "data": [
+        "91000"
+      ]
+    },
+    {
+      "name": "IOTLB_A",
+      "wave": "6..xxxxxxx",
+      "data": [
+        "91000"
+      ]
+    },
+    {
+      "name": "ATC_A",
+      "wave": "6.....xxxx",
+      "data": [
+        "91000"
+      ]
+    },
+    {
+      "name": "ATC_B",
+      "wave": "6.........",
+      "data": [
+        "C2000"
+      ]
+    },
+    {
+      "name": "Wait",
+      "wave": "0....1.0.."
+    },
+    {
+      "name": "Frame",
+      "wave": "6.......82",
+      "data": [
+        "hold",
+        "safe",
+        "used"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position ends one action or observed completion. Cache rows show post-action contents; columns do not set queue or fabric latency."
+  }
+}

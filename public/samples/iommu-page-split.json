@@ -1,0 +1,114 @@
+{
+  "head": {
+    "text": "DMA: split one buffer across nonadjacent frames",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "6825682",
+      "data": [
+        "Load",
+        "Issue",
+        "Retire",
+        "Issue",
+        "Retire",
+        "Issue",
+        "Retire"
+      ]
+    },
+    {
+      "name": "Start",
+      "wave": "6xxxxxx",
+      "data": [
+        "4FF0"
+      ]
+    },
+    {
+      "name": "Length",
+      "wave": "6xxxxxx",
+      "data": [
+        "96"
+      ]
+    },
+    {
+      "name": "Return",
+      "wave": "0010101"
+    },
+    {
+      "name": "Read VA",
+      "wave": "x6x8x2x",
+      "data": [
+        "4FF0",
+        "5000",
+        "5040"
+      ]
+    },
+    {
+      "name": "Read PA",
+      "wave": "x6x8x2x",
+      "data": [
+        "19FF0",
+        "B000",
+        "B040"
+      ]
+    },
+    {
+      "name": "Beats",
+      "wave": "x6x8x2x",
+      "data": [
+        "1",
+        "4",
+        "1"
+      ]
+    },
+    {
+      "name": "Left",
+      "wave": "68.2.5.",
+      "data": [
+        "96",
+        "80",
+        "16",
+        "0"
+      ]
+    },
+    {
+      "name": "In flight",
+      "wave": "6825682",
+      "data": [
+        "0",
+        "16",
+        "0",
+        "64",
+        "0",
+        "16",
+        "0"
+      ]
+    },
+    {
+      "name": "Dest",
+      "wave": "xx6x8x2",
+      "data": [
+        "0",
+        "16",
+        "80"
+      ]
+    },
+    {
+      "name": "Copied",
+      "wave": "6.8.2.5",
+      "data": [
+        "0",
+        "16",
+        "80",
+        "96"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is a descriptor load, one accepted read with its translation, or its entire return. Counts are post-event, not clock samples."
+  }
+}

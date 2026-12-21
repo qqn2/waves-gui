@@ -1,0 +1,89 @@
+{
+  "head": {
+    "text": "SRAM byte enables: which addresses change?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "Op",
+      "wave": "6825682",
+      "data": [
+        "R",
+        "W",
+        "R",
+        "W",
+        "W",
+        "R",
+        "R"
+      ]
+    },
+    {
+      "name": "Base",
+      "wave": "6825682",
+      "data": [
+        "10",
+        "10",
+        "10",
+        "14",
+        "10",
+        "10",
+        "14"
+      ]
+    },
+    {
+      "name": "BE",
+      "wave": "x6x82xx",
+      "data": [
+        "0101",
+        "1000",
+        "0010"
+      ]
+    },
+    {
+      "name": "WData",
+      "wave": "x6x82xx",
+      "data": [
+        "AABBCCDD",
+        "E7000000",
+        "00005A00"
+      ]
+    },
+    {
+      "name": "Word10",
+      "wave": "68..2..",
+      "data": [
+        "11223344",
+        "11BB33DD",
+        "11BB5ADD"
+      ]
+    },
+    {
+      "name": "Word14",
+      "wave": "6..8...",
+      "data": [
+        "55667788",
+        "E7667788"
+      ]
+    },
+    {
+      "name": "RData",
+      "wave": "6x8xx25",
+      "data": [
+        "11223344",
+        "11BB33DD",
+        "11BB5ADD",
+        "E7667788"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample Op, Base, BE and WData at each left rising edge. Stored words and read responses are post-edge."
+  }
+}

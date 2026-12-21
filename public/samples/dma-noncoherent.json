@@ -1,0 +1,99 @@
+{
+  "head": {
+    "text": "Noncoherent DMA: clean before launch, invalidate on return",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "6825682568",
+      "data": [
+        "ST.S",
+        "ST.D",
+        "CleanS",
+        "CleanD",
+        "Start",
+        "Read",
+        "Write",
+        "Done",
+        "InvD",
+        "LD.D"
+      ]
+    },
+    {
+      "name": "Store",
+      "wave": "68xxxxxxxx",
+      "data": [
+        "A5",
+        "7E"
+      ]
+    },
+    {
+      "name": "Owner",
+      "wave": "6...8..25.",
+      "data": [
+        "CPU",
+        "DMA",
+        "Sync",
+        "CPU"
+      ]
+    },
+    {
+      "name": "S CPU",
+      "wave": "6.8.......",
+      "data": [
+        "D:A5",
+        "C:A5"
+      ]
+    },
+    {
+      "name": "S RAM",
+      "wave": "6.8.......",
+      "data": [
+        "11",
+        "A5"
+      ]
+    },
+    {
+      "name": "D CPU",
+      "wave": "68.2....56",
+      "data": [
+        "C:00/22",
+        "D:7E/22",
+        "C:7E/22",
+        "I",
+        "C:7E/A5"
+      ]
+    },
+    {
+      "name": "D RAM",
+      "wave": "6..8..2...",
+      "data": [
+        "00/22",
+        "7E/22",
+        "7E/A5"
+      ]
+    },
+    {
+      "name": "DMA byte",
+      "wave": "xxxxx68xxx",
+      "data": [
+        "A5",
+        "A5"
+      ]
+    },
+    {
+      "name": "Load",
+      "wave": "xxxxxxxxx6",
+      "data": [
+        "A57E"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position ends one ordered operation, not one cycle. Cache, SRAM and ownership are post-operation snapshots; maintenance includes its barriers."
+  }
+}

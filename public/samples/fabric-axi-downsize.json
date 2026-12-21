@@ -1,0 +1,102 @@
+{
+  "head": {
+    "text": "AXI4 downsizer: rebuild a 128-bit read from 32-bit replies",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPPPPPPPP"
+    },
+    {
+      "name": "sAR",
+      "wave": "6xxxxxxxxxxxx",
+      "data": [
+        "200/1/4"
+      ]
+    },
+    {
+      "name": "mAR",
+      "wave": "x6xxxxxxxxxxx",
+      "data": [
+        "200/7/2"
+      ]
+    },
+    {
+      "name": "m addr",
+      "wave": "xx6825xx6825x",
+      "data": [
+        "200",
+        "204",
+        "208",
+        "20C",
+        "210",
+        "214",
+        "218",
+        "21C"
+      ]
+    },
+    {
+      "name": "mRDATA",
+      "wave": "xx6825xx6825x",
+      "data": [
+        "11",
+        "22",
+        "33",
+        "44",
+        "55",
+        "66",
+        "77",
+        "88"
+      ]
+    },
+    {
+      "name": "mRRESP",
+      "wave": "xx6825xx6825x",
+      "data": [
+        "OKAY",
+        "SLVERR",
+        "OKAY",
+        "OKAY",
+        "OKAY",
+        "OKAY",
+        "OKAY",
+        "OKAY"
+      ]
+    },
+    {
+      "name": "mRLAST",
+      "wave": "xx0000xx0001x"
+    },
+    {
+      "name": "sRDATA",
+      "wave": "xxxxxx6.xxxx8",
+      "data": [
+        "44332211",
+        "88776655"
+      ]
+    },
+    {
+      "name": "sRRESP",
+      "wave": "xxxxxx6.xxxx8",
+      "data": [
+        "SLVERR",
+        "OKAY"
+      ]
+    },
+    {
+      "name": "sRLAST",
+      "wave": "xxxxxx0.xxxx1"
+    },
+    {
+      "name": "sRREADY",
+      "wave": "1111110111111"
+    }
+  ],
+  "foot": {
+    "text": "Left edges sample handshakes. mR shows transfers only; each completed group drives sR from the next cycle."
+  }
+}

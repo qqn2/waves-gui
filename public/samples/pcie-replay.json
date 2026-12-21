@@ -1,0 +1,104 @@
+{
+  "head": {
+    "text": "PCIe replay: lose one ACK across sequence wrap",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "6825682",
+      "data": [
+        "Offer",
+        "Offer",
+        "LoseAck",
+        "Expire",
+        "TxSlot",
+        "TxSlot",
+        "PassAck"
+      ]
+    },
+    {
+      "name": "New DW",
+      "wave": "68xxxxx",
+      "data": [
+        "A1",
+        "B2"
+      ]
+    },
+    {
+      "name": "TX copy",
+      "wave": "68xx25x",
+      "data": [
+        "new",
+        "new",
+        "replay",
+        "replay"
+      ]
+    },
+    {
+      "name": "Seq",
+      "wave": "68xx25x",
+      "data": [
+        "4095",
+        "0",
+        "4095",
+        "0"
+      ]
+    },
+    {
+      "name": "Link DW",
+      "wave": "68xx25x",
+      "data": [
+        "A1",
+        "B2",
+        "A1",
+        "B2"
+      ]
+    },
+    {
+      "name": "RX action",
+      "wave": "68xx25x",
+      "data": [
+        "deliver",
+        "deliver",
+        "dup",
+        "dup"
+      ]
+    },
+    {
+      "name": "Next TX",
+      "wave": "01....."
+    },
+    {
+      "name": "Next RX",
+      "wave": "01....."
+    },
+    {
+      "name": "ACK seq",
+      "wave": "xx0xxx0"
+    },
+    {
+      "name": "Retry Q",
+      "wave": "68....2",
+      "data": [
+        "4095",
+        "4095+0",
+        "empty"
+      ]
+    },
+    {
+      "name": "Up count",
+      "wave": "68.....",
+      "data": [
+        "1",
+        "2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Positions summarize selected forward transfers, ACK outcomes or timer events, not equal intervals. State is shown afterward; x means no such transfer or field."
+  }
+}

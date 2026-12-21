@@ -1,0 +1,18 @@
+{
+  "head": { "text": "DDR row hit or conflict — two reads of column C6 in bank 0", "tick": 0 },
+  "config": { "hscale": 2 },
+  "signal": [
+    { "name": "CK", "wave": "P..............." },
+    [
+      "Bank 0 commands",
+      { "name": "CMD",  "wave": "2.62.62623282.82", "data": ["idle", "ACT", "idle", "READ", "idle", "READ", "idle", "PRE", "idle", "ACT", "idle", "READ", "idle"] },
+      { "name": "ADDR", "wave": "x.6x.6x6x..8x.8x", "data": ["R4", "C2", "C6", "R9", "C6"] }
+    ],
+    [
+      "Model",
+      { "name": "B0_ROW", "wave": "2..6......2.8...", "data": ["none", "R4", "none", "R9"] },
+      { "name": "TARGET", "wave": "x.6...6.8......x", "data": ["R4:C2", "R4:C6", "R9:C6"] }
+    ]
+  ],
+  "foot": { "text": "Example only: R4:C6 hits at READ 7. R9:C6 needs PRE 9, ACT 11 and READ 14. TARGET and B0_ROW are annotations." }
+}

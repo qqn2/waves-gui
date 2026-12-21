@@ -1,0 +1,46 @@
+{
+  "head": {
+    "text": "Power domains: who still needs the parent rail?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "aon_clk",
+      "wave": "PPPPPPPPPPPPP"
+    },
+    {
+      "name": "need_B",
+      "wave": "01.....0....."
+    },
+    {
+      "name": "need_A",
+      "wave": "0........1.0."
+    },
+    {
+      "name": "A_en",
+      "wave": "01.........0."
+    },
+    {
+      "name": "A_good",
+      "wave": "0..1........0"
+    },
+    {
+      "name": "B_en",
+      "wave": "0..1...0....."
+    },
+    {
+      "name": "B_good",
+      "wave": "0....1..0...."
+    },
+    {
+      "name": "B_off",
+      "wave": "1...0.....1.."
+    }
+  ],
+  "foot": {
+    "text": "Each rising edge samples votes and status derived from earlier commands. A_en and B_en show the resulting new commands."
+  }
+}

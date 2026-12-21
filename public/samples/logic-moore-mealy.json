@@ -1,0 +1,55 @@
+{
+  "head": {
+    "text": "Mealy and Moore outputs on the same detector",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "101010101010"
+    },
+    {
+      "name": "level",
+      "wave": "011001111000"
+    },
+    {
+      "name": "state",
+      "wave": "6.8.2.5.6.8.",
+      "data": [
+        "ARM",
+        "PULSE",
+        "ARM",
+        "PULSE",
+        "HIGH",
+        "ARM"
+      ]
+    },
+    {
+      "name": "next",
+      "wave": "6825.68..2..",
+      "data": [
+        "ARM",
+        "PULSE",
+        "HIGH",
+        "ARM",
+        "PULSE",
+        "HIGH",
+        "ARM"
+      ]
+    },
+    {
+      "name": "Mealy",
+      "wave": "010001000000"
+    },
+    {
+      "name": "Moore",
+      "wave": "001100110000"
+    }
+  ],
+  "foot": {
+    "text": "Each step spans half a cycle. State loads on even steps; level may change on odd steps. Read settled values after each transition."
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "head": {
+    "text": "Display timing: fit HSYNC between the porches",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "PCLK",
+      "wave": "PPPPPPPPPPPPPPPP"
+    },
+    {
+      "name": "Load",
+      "wave": "10.............."
+    },
+    {
+      "name": "X",
+      "wave": "6825682568256825",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "name": "Row",
+      "wave": "6.......8.......",
+      "data": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "Phase",
+      "wave": "6...82.56...82.5",
+      "data": [
+        "Active",
+        "Front",
+        "Sync",
+        "Back",
+        "Active",
+        "Front",
+        "Sync",
+        "Back"
+      ]
+    },
+    {
+      "name": "DE",
+      "wave": "1...0...1...0..."
+    },
+    {
+      "name": "HSYNC",
+      "wave": "0....1.0.....1.0"
+    },
+    {
+      "name": "Pixel #",
+      "wave": "6825xxxx6825xxxx",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample Load at each left rising edge of PCLK. Counters and outputs show the pixel interval immediately after that edge."
+  }
+}

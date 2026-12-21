@@ -1,0 +1,94 @@
+{
+  "head": {
+    "text": "USB interrupt IN: a report waits for the next poll",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Frame",
+      "wave": "6..8256..8256..",
+      "data": [
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ]
+    },
+    {
+      "name": "New",
+      "wave": "xx6xxxxxxx8xxxx",
+      "data": [
+        "2A",
+        "53"
+      ]
+    },
+    {
+      "name": "Sender",
+      "wave": "68xxxx256xxx825",
+      "data": [
+        "Host",
+        "Device",
+        "Host",
+        "Device",
+        "Host",
+        "Host",
+        "Device",
+        "Host"
+      ]
+    },
+    {
+      "name": "PID",
+      "wave": "68xxxx256xxx825",
+      "data": [
+        "IN",
+        "NAK",
+        "IN",
+        "DATA0",
+        "ACK",
+        "IN",
+        "DATA1",
+        "ACK"
+      ]
+    },
+    {
+      "name": "Target",
+      "wave": "6xxxxx8xxxxx2xx",
+      "data": [
+        "5:1",
+        "5:1",
+        "5:1"
+      ]
+    },
+    {
+      "name": "Report",
+      "wave": "xxxxxxx6xxxxx8x",
+      "data": [
+        "2A",
+        "53"
+      ]
+    },
+    {
+      "name": "Held",
+      "wave": "xx6.....xx8...x",
+      "data": [
+        "2A",
+        "53"
+      ]
+    },
+    {
+      "name": "TxBit",
+      "wave": "0.......1.....0"
+    }
+  ],
+  "foot": {
+    "text": "Positions show packets or local samples, not equal time. Frame 4 includes a sample 0.10 ms after IN. State is shown after each event."
+  }
+}

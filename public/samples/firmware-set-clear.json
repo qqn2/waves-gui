@@ -1,0 +1,98 @@
+{
+  "head": {
+    "text": "W1C status: which update wins on the same bit?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "Event",
+      "wave": "68256825",
+      "data": [
+        "01",
+        "10",
+        "10",
+        "00",
+        "01",
+        "01",
+        "01",
+        "00"
+      ]
+    },
+    {
+      "name": "Access",
+      "wave": "68256825",
+      "data": [
+        "Idle",
+        "Read",
+        "Write",
+        "Read",
+        "Write",
+        "Write",
+        "Read",
+        "Write"
+      ]
+    },
+    {
+      "name": "W1C",
+      "wave": "xx6x82x5",
+      "data": [
+        "11",
+        "10",
+        "01",
+        "01"
+      ]
+    },
+    {
+      "name": "Set wins",
+      "wave": "682.5..6",
+      "data": [
+        "01",
+        "11",
+        "10",
+        "01",
+        "00"
+      ]
+    },
+    {
+      "name": "Clr wins",
+      "wave": "682.5682",
+      "data": [
+        "01",
+        "11",
+        "00",
+        "01",
+        "00",
+        "01",
+        "00"
+      ]
+    },
+    {
+      "name": "Read S",
+      "wave": "x6x8xx2x",
+      "data": [
+        "01",
+        "10",
+        "01"
+      ]
+    },
+    {
+      "name": "Read C",
+      "wave": "x6x8xx2x",
+      "data": [
+        "01",
+        "00",
+        "00"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each left rising edge, sample events and one access. Reads capture old status; Set wins and Clr wins show the updated words."
+  }
+}

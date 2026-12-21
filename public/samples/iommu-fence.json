@@ -1,0 +1,97 @@
+{
+  "head": {
+    "text": "IOFENCE.C: when does the completion word change?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "682568256",
+      "data": [
+        "Fetch",
+        "Fetch",
+        "Fetch",
+        "Commit",
+        "Try",
+        "Poll",
+        "Commit",
+        "Try",
+        "Poll"
+      ]
+    },
+    {
+      "name": "Ack ID",
+      "wave": "xxx6xx8xx",
+      "data": [
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "CQ read",
+      "wave": "682xxxxxx",
+      "data": [
+        "A",
+        "B",
+        "F"
+      ]
+    },
+    {
+      "name": "cqh",
+      "wave": "68.....2.",
+      "data": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "68.2..xxx",
+      "data": [
+        "A",
+        "AB",
+        "A"
+      ]
+    },
+    {
+      "name": "Fence",
+      "wave": "6.8...25.",
+      "data": [
+        "queued",
+        "wait",
+        "ready",
+        "done"
+      ]
+    },
+    {
+      "name": "Store PA",
+      "wave": "xxxxxxx6x",
+      "data": [
+        "6000"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "6......8.",
+      "data": [
+        "0000",
+        "C0DE"
+      ]
+    },
+    {
+      "name": "Poll",
+      "wave": "xxxxx6xx8",
+      "data": [
+        "0000",
+        "C0DE"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One fetch, commit, completion attempt or poll per position. State follows the event; these are not fixed hardware cycle counts."
+  }
+}

@@ -1,0 +1,17 @@
+.guide { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 12px; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
+.guide details { flex: 1; min-width: 0; }
+.guide summary { padding-block: 6px; font-weight: 600; color: var(--accent-ink); cursor: pointer; }
+.guide p { margin: 4px 0 6px; }
+.guide ol { padding-left: 21px; margin: 0; }
+.guide button { font: inherit; color: var(--text-primary); background: var(--bg-panel); border-radius: 5px; }
+.guide li button { padding: 5px 4px; text-align: left; border: 0; }
+.guide small { display: inline-block; margin-left: 4px; color: var(--text-secondary); }
+.guide button:hover:not(:disabled), .guide button[aria-current] { color: var(--accent-ink); background: var(--bg-hover); }
+.steps { display: flex; gap: 4px; }
+.steps button { display: flex; gap: 3px; align-items: center; min-height: 31px; padding: 5px 8px; border: 1px solid var(--border); }
+.steps button:disabled { opacity: .42; cursor: default; }
+@media (max-width: 620px) {
+  .guide { flex-wrap: wrap; }
+  .guide:has(details[open]) details { flex-basis: 100%; }
+  .steps button { min-height: 36px; min-width: 36px; justify-content: center; }
+}

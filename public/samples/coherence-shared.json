@@ -1,0 +1,84 @@
+{
+  "head": {
+    "text": "MESI: a second reader ends exclusivity",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Op",
+      "wave": "682568",
+      "data": [
+        "Rd0",
+        "Rd1",
+        "Probe",
+        "Fill",
+        "Rd0",
+        "Rd1"
+      ]
+    },
+    {
+      "name": "GetS",
+      "wave": "010000"
+    },
+    {
+      "name": "Reply",
+      "wave": "xx6xxx",
+      "data": [
+        "37"
+      ]
+    },
+    {
+      "name": "P0",
+      "wave": "6..8..",
+      "data": [
+        "E",
+        "S"
+      ]
+    },
+    {
+      "name": "P1",
+      "wave": "6..8..",
+      "data": [
+        "I",
+        "S"
+      ]
+    },
+    {
+      "name": "P0 word",
+      "wave": "6.....",
+      "data": [
+        "37"
+      ]
+    },
+    {
+      "name": "P1 word",
+      "wave": "xxx6..",
+      "data": [
+        "37"
+      ]
+    },
+    {
+      "name": "Home",
+      "wave": "6.....",
+      "data": [
+        "37"
+      ]
+    },
+    {
+      "name": "Load",
+      "wave": "6xx825",
+      "data": [
+        "37",
+        "37",
+        "37",
+        "37"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position takes one Op. States and words are shown after it; events are ordered, not timed in cycles."
+  }
+}

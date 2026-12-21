@@ -1,4 +1,33 @@
-# Sample library: incremental recovery
+# Sample library: engineering reference
+
+The current release contains 250 distinct lessons. **Learn** previews each one locally;
+**Compare** shows any two different lessons with independent axes, stage and zoom.
+Choose a chapter in IOMMU or PCIe to step through the advanced paths. Opening
+a copy is explicit. The viewer/editor remains the default application.
+
+The 869-entry historical ledger below remains a snapshot of earlier triage, **not**
+an availability list. Use `SAMPLE_BASELINE_53.txt` for the frozen baseline and
+`REFERENCE_INDEX.json` for the 197 additions. Numeric origins are idea references,
+not imports or claims that the old diagrams passed. `new` marks an original topic.
+For example, CHI retry (#282) was parked pending exact credit semantics; the new
+example distinguishes protocol credit type, RetryAck and link credits and models
+both arrival orders. Original review dispositions have not been rewritten.
+
+### Authoring and validation
+
+1. Edit the appropriate Python model in `scripts/reference/units/`. Use the
+   ordered IDs in `scripts/reference/manifest.json`. This code runs offline only.
+2. `python3 -B scripts/reference/make_reference.py` rebuilds generated data and
+   checks a test-only altered observation per new trace. Do not disable assertions.
+3. Run `npm test`, `npm run test:visual`, `npm run test:security`, `npm run build`,
+   `npm run licenses:check`, then `python3 -B scripts/reference/make_reference.py --check --samples dist/samples`.
+   Replay checks scoped behavior, not general protocol compliance. The separate
+   release archive includes the independent SystemVerilog benches and review notes.
+4. Exercise `samples.spec.ts`, `learning-paths.spec.ts`, `compare.spec.ts` and
+   `study-paths.spec.ts` in Chromium and Firefox. A correct generated answer key
+   does not replace independent technical review of the exercise or trace.
+
+## Historical recovery plan (superseded by the reference release above)
 
 The library is for understanding a few useful waveforms, especially AMBA. A
 large catalog is not a success metric. Each example should explain a distinct
@@ -197,3 +226,44 @@ full waveform and links to the corresponding page of the specification.
 Do not import the generated curriculum, planned lessons, review labels,
 registries, or hundreds of thumbnails merely to fill the browser. Preserve the
 old branch as source material, not as a list of promised features.
+
+## Record-level reconciliation · 093ddb4
+
+The current sample browser opens **All samples** with the original APB write
+selected. A `#sample=` fragment selects an existing catalog ID for preview only;
+it cannot supply an arbitrary file or replace an open document. Fifty-three
+worked lessons are shipped in this snapshot. The historical material below is
+**not** a runtime manifest and is not included in the production application.
+
+[SAMPLE_REVIEW.tsv](SAMPLE_REVIEW.tsv) records a disposition, finding and
+acceptance criterion for all 869 original IDs. `n` is the original source number
+1–832. `L` keys are stable local identifiers for the 37 unnumbered legacy rows,
+not new source numbers. `status` and `kind` describe the historic entry. In
+particular, `reviewed` was a legacy label, not a new sign-off. Historical files
+are identified by their SHA-256; `-` means there was no source file. Resolve
+an original ID in `093ddb4779f9e073676091ad9499447bdcce8df9:public/samples/catalog/<group>.json`.
+
+- **COVERED** links a teaching objective to a current sample, not approval of
+  the old trace or a promise that both examples use identical values.
+- **MERGE** is a variant or duplicate. Its target is a standalone record number
+  or a related sample ID. A variant is not necessarily implemented yet.
+- **AUTHOR**, **REBUILD**, **RETAIN** form the standalone candidate list:
+  respectively a new concept, a damaged model to replace, and a usable seed
+  that still needs lesson review. None is auto-imported.
+- **FIXTURE** is an editor test or proposed test. **PARK** lacks an important
+  prerequisite or sufficient scope. **REJECT** excludes a misleading premise
+  or defective example; it does not delete historical evidence.
+
+`importer` refers to the original file in the current parser. `none` = no asset;
+`parsed` = import plus generated preview succeeded; `rejected` = importer error.
+The final 10 rejections include draft 80 and nine legacy compatibility files.
+The `check` field is a proposed or observed discriminator, **not** a claim that
+869 simulations have run. Interpret cycle references in the context of each
+finding: historical observations may differ from the live rebuild.
+
+Run `npx vitest run src/sampleLibrary/reviewLedger.test.ts` after mapping
+changes. The test pins the source identity independently of editorial changes,
+prevents missing or duplicate decisions and unresolved links, and requires
+live walkthroughs for every COVERED target. Preserve findings about bad old
+traces even after replacing them. A new lesson must still meet the normal
+semantic, negative, readability, preview and open-copy checks.

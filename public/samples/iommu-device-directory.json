@@ -1,0 +1,96 @@
+{
+  "head": {
+    "text": "IOMMU: follow a device-directory pointer",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "682568",
+      "data": [
+        "Accept",
+        "Link",
+        "DC",
+        "Accept",
+        "Link",
+        "DC"
+      ]
+    },
+    {
+      "name": "DID",
+      "wave": "6xx8xx",
+      "data": [
+        "80FF",
+        "8100"
+      ]
+    },
+    {
+      "name": "DDI1",
+      "wave": "6..8..",
+      "data": [
+        "101",
+        "102"
+      ]
+    },
+    {
+      "name": "DDI0",
+      "wave": "6..8..",
+      "data": [
+        "7F",
+        "00"
+      ]
+    },
+    {
+      "name": "Table",
+      "wave": "x68x25",
+      "data": [
+        "10",
+        "24",
+        "10",
+        "39"
+      ]
+    },
+    {
+      "name": "Read PA",
+      "wave": "x68x25",
+      "data": [
+        "10808",
+        "24FE0",
+        "10810",
+        "39000"
+      ]
+    },
+    {
+      "name": "Bytes",
+      "wave": "x68x25",
+      "data": [
+        "8",
+        "32",
+        "8",
+        "32"
+      ]
+    },
+    {
+      "name": "Next PPN",
+      "wave": "x6xx8x",
+      "data": [
+        "24",
+        "39"
+      ]
+    },
+    {
+      "name": "S1 root",
+      "wave": "xx6xx8",
+      "data": [
+        "60",
+        "76"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position accepts an ID or completes one logical directory read. Results appear in that position; no bus latency is implied."
+  }
+}

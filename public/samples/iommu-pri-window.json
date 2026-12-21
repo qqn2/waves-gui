@@ -1,0 +1,126 @@
+{
+  "head": {
+    "text": "PCIe PRI: budget group slots and page requests separately",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Arrive",
+      "wave": "6825xxxxxx",
+      "data": [
+        "05",
+        "06",
+        "07",
+        "08"
+      ]
+    },
+    {
+      "name": "Reply",
+      "wave": "xxxx682xx5",
+      "data": [
+        "06",
+        "07",
+        "05",
+        "08"
+      ]
+    },
+    {
+      "name": "Decision",
+      "wave": "6825682568",
+      "data": [
+        "Open",
+        "More",
+        "Open",
+        "NoSlot",
+        "Open",
+        "NoPages",
+        "Open",
+        "More",
+        "More",
+        "Idle"
+      ]
+    },
+    {
+      "name": "PRG",
+      "wave": "682x5x682x",
+      "data": [
+        "05",
+        "05",
+        "06",
+        "07",
+        "08",
+        "08",
+        "08"
+      ]
+    },
+    {
+      "name": "VPN",
+      "wave": "682x5x682x",
+      "data": [
+        "20",
+        "21",
+        "34",
+        "45",
+        "60",
+        "61",
+        "62"
+      ]
+    },
+    {
+      "name": "Last",
+      "wave": "011x1x001x"
+    },
+    {
+      "name": "Queued",
+      "wave": "68.25.6...",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "FreeG",
+      "wave": "6.8..2...5",
+      "data": [
+        "1",
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "FreeP",
+      "wave": "6.8..25..6",
+      "data": [
+        "2",
+        "1",
+        "2",
+        "1",
+        "4"
+      ]
+    },
+    {
+      "name": "Sent",
+      "wave": "682..56825",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "2",
+        "1",
+        "2",
+        "3",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One local arbitration turn per position: retire the reply, enqueue the arrival, then send at most one request. Counts are post-turn, not PCIe cycle timing."
+  }
+}

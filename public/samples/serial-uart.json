@@ -1,0 +1,82 @@
+{
+  "head": {
+    "text": "UART 8N1: sample 0x53 from the start edge",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "RX",
+      "wave": "101.0.10101."
+    },
+    {
+      "name": "field",
+      "wave": "682568256825",
+      "data": [
+        "idle",
+        "start",
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "D4",
+        "D5",
+        "D6",
+        "D7",
+        "stop",
+        "idle"
+      ]
+    },
+    {
+      "name": "center/T",
+      "wave": "x6825682568x",
+      "data": [
+        "0.5",
+        "1.5",
+        "2.5",
+        "3.5",
+        "4.5",
+        "5.5",
+        "6.5",
+        "7.5",
+        "8.5",
+        "9.5"
+      ]
+    },
+    {
+      "name": "tick",
+      "wave": "x6825682568x",
+      "data": [
+        "8",
+        "24",
+        "40",
+        "56",
+        "72",
+        "88",
+        "104",
+        "120",
+        "136",
+        "152"
+      ]
+    },
+    {
+      "name": "byte",
+      "wave": "xx68..2.5..x",
+      "data": [
+        "01",
+        "03",
+        "13",
+        "53"
+      ]
+    },
+    {
+      "name": "accept",
+      "wave": "0.........10"
+    }
+  ],
+  "foot": {
+    "text": "One step spans one bit period T. RX changes at boundaries; field, byte and accept describe the center sample, not the left edge."
+  }
+}

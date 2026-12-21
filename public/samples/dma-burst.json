@@ -1,0 +1,109 @@
+{
+  "head": {
+    "text": "AXI4 DMA: split at 4 KiB and mask the tail",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPPPP"
+    },
+    {
+      "name": "AWADDR",
+      "wave": "6xxx8xxxx2xxx",
+      "data": [
+        "0xFF8",
+        "0x1000",
+        "0x1010"
+      ]
+    },
+    {
+      "name": "AWLEN",
+      "wave": "6xxx8xxxx2xxx",
+      "data": [
+        "1",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "name": "WVALID",
+      "wave": "0111011110111"
+    },
+    {
+      "name": "WREADY",
+      "wave": "1101111111111"
+    },
+    {
+      "name": "Beat addr",
+      "wave": "x68.x2568x256",
+      "data": [
+        "0xFF8",
+        "0xFFC",
+        "0x1000",
+        "0x1004",
+        "0x1008",
+        "0x100C",
+        "0x1010",
+        "0x1014",
+        "0x1018"
+      ]
+    },
+    {
+      "name": "WDATA",
+      "wave": "x68.x2568x256",
+      "data": [
+        "03020100",
+        "07060504",
+        "0B0A0908",
+        "0F0E0D0C",
+        "13121110",
+        "17161514",
+        "1B1A1918",
+        "1F1E1D1C",
+        "00002120"
+      ]
+    },
+    {
+      "name": "WSTRB",
+      "wave": "x68.x2568x256",
+      "data": [
+        "0xF",
+        "0xF",
+        "0xF",
+        "0xF",
+        "0xF",
+        "0xF",
+        "0xF",
+        "0xF",
+        "0x3"
+      ]
+    },
+    {
+      "name": "WLAST",
+      "wave": "0011000010001"
+    },
+    {
+      "name": "Left",
+      "wave": "68.2.5682.568",
+      "data": [
+        "34",
+        "30",
+        "26",
+        "22",
+        "18",
+        "14",
+        "10",
+        "6",
+        "2",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "A shown AW address transfers on the left rising edge. WVALID and WREADY transfer data there; Left is post-edge."
+  }
+}

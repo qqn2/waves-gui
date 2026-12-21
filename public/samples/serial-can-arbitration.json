@@ -1,0 +1,91 @@
+{
+  "head": {
+    "text": "CAN arbitration: 0x120 versus 0x128",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "slot",
+      "wave": "68256825682568",
+      "data": [
+        "SOF",
+        "ID10",
+        "ID9",
+        "ID8",
+        "ID7",
+        "ID6",
+        "ID5",
+        "ID4",
+        "ID3",
+        "ID2",
+        "ID1",
+        "ID0",
+        "stuff",
+        "RTR"
+      ]
+    },
+    {
+      "name": "A TX",
+      "wave": "0..10.10....10"
+    },
+    {
+      "name": "B TX",
+      "wave": "0..10.101....."
+    },
+    {
+      "name": "Bus",
+      "wave": "0..10.10....10"
+    },
+    {
+      "name": "B role",
+      "wave": "6.......8.....",
+      "data": [
+        "TX",
+        "RX"
+      ]
+    },
+    {
+      "name": "run",
+      "wave": "68256825682568",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "1",
+        "1",
+        "2",
+        "1",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "ID rx",
+      "wave": "x68256825682..",
+      "data": [
+        "000",
+        "000",
+        "001",
+        "002",
+        "004",
+        "009",
+        "012",
+        "024",
+        "048",
+        "090",
+        "120"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One step is one physical CAN bit time, including stuffing. Compare TX with Bus at the sample point; role and counters are post-sample."
+  }
+}

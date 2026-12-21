@@ -1,0 +1,88 @@
+{
+  "head": {
+    "text": "NoC VC credits: a free slot before the return arrives",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPP"
+    },
+    {
+      "name": "Req0",
+      "wave": "68...xxx",
+      "data": [
+        "A0",
+        "A1"
+      ]
+    },
+    {
+      "name": "Req1",
+      "wave": "6.8...xx",
+      "data": [
+        "B0",
+        "B1"
+      ]
+    },
+    {
+      "name": "Pop",
+      "wave": "xx68x25x",
+      "data": [
+        "V0",
+        "V1",
+        "V0",
+        "V1"
+      ]
+    },
+    {
+      "name": "Sent",
+      "wave": "68xx25xx",
+      "data": [
+        "A0",
+        "B0",
+        "A1",
+        "B1"
+      ]
+    },
+    {
+      "name": "Return",
+      "wave": "xxx68x25",
+      "data": [
+        "V0",
+        "V1",
+        "V0",
+        "V1"
+      ]
+    },
+    {
+      "name": "C0",
+      "wave": "00010011"
+    },
+    {
+      "name": "C1",
+      "wave": "10001001"
+    },
+    {
+      "name": "Slot0",
+      "wave": "6.xx8xxx",
+      "data": [
+        "A0",
+        "A1"
+      ]
+    },
+    {
+      "name": "Slot1",
+      "wave": "x6.xx8xx",
+      "data": [
+        "B0",
+        "B1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Left rising edge: send from opening credits and pop from opening slots. Return arrives on that edge; counts and slots are post-edge."
+  }
+}

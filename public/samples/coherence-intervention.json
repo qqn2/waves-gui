@@ -1,0 +1,102 @@
+{
+  "head": {
+    "text": "MESI: read a dirty peer’s latest word",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Op",
+      "wave": "68256825",
+      "data": [
+        "Rd0",
+        "Wr0",
+        "Rd1",
+        "Probe",
+        "Wait",
+        "Fill",
+        "Rd0",
+        "Rd1"
+      ]
+    },
+    {
+      "name": "Store in",
+      "wave": "x6xxxxxx",
+      "data": [
+        "53"
+      ]
+    },
+    {
+      "name": "GetS",
+      "wave": "00100000"
+    },
+    {
+      "name": "Reply",
+      "wave": "xxx6.xxx",
+      "data": [
+        "53"
+      ]
+    },
+    {
+      "name": "Home WB",
+      "wave": "xxxxx6xx",
+      "data": [
+        "53"
+      ]
+    },
+    {
+      "name": "P0",
+      "wave": "6....8..",
+      "data": [
+        "M",
+        "S"
+      ]
+    },
+    {
+      "name": "P1",
+      "wave": "6....8..",
+      "data": [
+        "I",
+        "S"
+      ]
+    },
+    {
+      "name": "P0 word",
+      "wave": "68......",
+      "data": [
+        "42",
+        "53"
+      ]
+    },
+    {
+      "name": "P1 word",
+      "wave": "xxxxx6..",
+      "data": [
+        "53"
+      ]
+    },
+    {
+      "name": "Home",
+      "wave": "6....8..",
+      "data": [
+        "17",
+        "53"
+      ]
+    },
+    {
+      "name": "Load",
+      "wave": "6xxxx825",
+      "data": [
+        "42",
+        "53",
+        "53",
+        "53"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position takes one Op. States and words are shown after it; events are ordered, not timed in cycles."
+  }
+}

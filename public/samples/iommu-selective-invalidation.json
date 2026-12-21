@@ -1,0 +1,117 @@
+{
+  "head": {
+    "text": "IOTINVAL.VMA: select a guest, process and page",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "68256825",
+      "data": [
+        "Fill",
+        "Fill",
+        "Fill",
+        "Fill",
+        "Fill",
+        "VMA",
+        "VMA",
+        "VMA"
+      ]
+    },
+    {
+      "name": "Fill ID",
+      "wave": "68256xxx",
+      "data": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "name": "GSCID",
+      "wave": "68256825",
+      "data": [
+        "5",
+        "5",
+        "5",
+        "6",
+        "5",
+        "5",
+        "5",
+        "5"
+      ]
+    },
+    {
+      "name": "PSCID",
+      "wave": "68256825",
+      "data": [
+        "7",
+        "7",
+        "8",
+        "7",
+        "7",
+        "7",
+        "7",
+        "0"
+      ]
+    },
+    {
+      "name": "VPN",
+      "wave": "68256825",
+      "data": [
+        "12",
+        "13",
+        "12",
+        "12",
+        "14",
+        "12",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "Global",
+      "wave": "00001xxx"
+    },
+    {
+      "name": "GAP",
+      "wave": "xxxxx682",
+      "data": [
+        "111",
+        "101",
+        "100"
+      ]
+    },
+    {
+      "name": "Removed",
+      "wave": "xxxxx682",
+      "data": [
+        "A",
+        "B",
+        "CE"
+      ]
+    },
+    {
+      "name": "Resident",
+      "wave": "68256825",
+      "data": [
+        "A",
+        "AB",
+        "ABC",
+        "ABCD",
+        "ABCDE",
+        "BCDE",
+        "CDE",
+        "D"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One completed fill or invalidation per position, in the order shown. Inventory is post-event; command fetch latency is omitted."
+  }
+}

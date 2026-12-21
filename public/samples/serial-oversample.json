@@ -1,0 +1,118 @@
+{
+  "head": {
+    "text": "UART 16×: three samples, one data bit",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "tick",
+      "wave": "682568256825682",
+      "data": [
+        "22",
+        "23",
+        "24",
+        "25",
+        "26",
+        "38",
+        "39",
+        "40",
+        "41",
+        "42",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58"
+      ]
+    },
+    {
+      "name": "field",
+      "wave": "6....8....2....",
+      "data": [
+        "D0",
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "name": "phase",
+      "wave": "682568256825682",
+      "data": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "name": "RX",
+      "wave": "1....0....1...."
+    },
+    {
+      "name": "take",
+      "wave": "01..0.1..0.1..0"
+    },
+    {
+      "name": "samples",
+      "wave": "6825.6825.6825.",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "0",
+        "1",
+        "2",
+        "3",
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "ones",
+      "wave": "6825.6.....825.",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "vote",
+      "wave": "xxx1xxxx0xxxx1x"
+    },
+    {
+      "name": "partial",
+      "wave": "6..8.........2.",
+      "data": [
+        "00",
+        "01",
+        "05"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each step is a selected receiver tick. Show phases 6–10 only; skip 11 ticks between groups. Counts and votes include the current sample."
+  }
+}

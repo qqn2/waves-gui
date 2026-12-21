@@ -1,0 +1,75 @@
+{
+  "head": {
+    "text": "Gigabit RGMII: decode both halves of TX_CTL",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "TXC",
+      "wave": "10101010101010"
+    },
+    {
+      "name": "TXD",
+      "wave": "68256825682568",
+      "data": [
+        "5",
+        "A",
+        "C",
+        "3",
+        "2",
+        "3",
+        "D",
+        "E",
+        "6",
+        "7",
+        "B",
+        "1",
+        "0",
+        "0"
+      ]
+    },
+    {
+      "name": "TX_CTL",
+      "wave": "11111111111100"
+    },
+    {
+      "name": "TX_EN",
+      "wave": "x1x1x1x1x1x1x0"
+    },
+    {
+      "name": "TX_ER",
+      "wave": "x0x0x0x0x0x0x0"
+    },
+    {
+      "name": "GMII D",
+      "wave": "x6x8x2x5x6x8xx",
+      "data": [
+        "A5",
+        "3C",
+        "32",
+        "ED",
+        "76",
+        "1B"
+      ]
+    },
+    {
+      "name": "Role",
+      "wave": "x6x8x2x5x6x8x2",
+      "data": [
+        "Data",
+        "Data",
+        "FCS0",
+        "FCS1",
+        "FCS2",
+        "FCS3",
+        "Idle"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each column is one 4 ns half-cycle starting at the indicated edge. Sample data and control there; report the decoded pair on its fall."
+  }
+}

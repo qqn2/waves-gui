@@ -1,0 +1,84 @@
+{
+  "head": {
+    "text": "RX coalescing: four frames or ten microseconds",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "RX done",
+      "wave": "111100100000000000"
+    },
+    {
+      "name": "Reap",
+      "wave": "000001000000000001"
+    },
+    {
+      "name": "Batch",
+      "wave": "6825.68..........2",
+      "data": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "0",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Age",
+      "wave": "68256x82568256825x",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ]
+    },
+    {
+      "name": "Decision",
+      "wave": "6..8256.........82",
+      "data": [
+        "wait",
+        "count",
+        "held",
+        "idle",
+        "wait",
+        "timer",
+        "idle"
+      ]
+    },
+    {
+      "name": "IRQ",
+      "wave": "000110000000000010"
+    },
+    {
+      "name": "Taken",
+      "wave": "6....82..........5",
+      "data": [
+        "0",
+        "4",
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One step is 1 µs. Apply the completion or drain at the labeled instant, then evaluate both limits and show the resulting IRQ."
+  }
+}

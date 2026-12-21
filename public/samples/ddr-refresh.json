@@ -1,0 +1,84 @@
+{
+  "head": {
+    "text": "DDR all-bank refresh: drain the rank and restart",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CK",
+      "wave": "PPPPPPPPPPP"
+    },
+    {
+      "name": "Request",
+      "wave": "6xxxxx8xxxx",
+      "data": [
+        "REF",
+        "B0:R5"
+      ]
+    },
+    {
+      "name": "CMD",
+      "wave": "68256825682",
+      "data": [
+        "PRE0",
+        "PRE1",
+        "NOP",
+        "NOP",
+        "REF",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "NOP",
+        "ACT0"
+      ]
+    },
+    {
+      "name": "B0",
+      "wave": "6..82.....5",
+      "data": [
+        "Closing",
+        "Idle",
+        "Refresh",
+        "R5"
+      ]
+    },
+    {
+      "name": "B1",
+      "wave": "68..2.....5",
+      "data": [
+        "R7",
+        "Closing",
+        "Refresh",
+        "Idle"
+      ]
+    },
+    {
+      "name": "RFC left",
+      "wave": "xxxx6825682",
+      "data": [
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "Queued",
+      "wave": "6...xx8...x",
+      "data": [
+        "REF",
+        "B0:R5"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each left CK rise, expire timers and accept requests before issuing CMD. Bank states, queue and counts include that command."
+  }
+}

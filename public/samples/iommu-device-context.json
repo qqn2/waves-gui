@@ -1,0 +1,92 @@
+{
+  "head": {
+    "text": "IOMMU: two devices read the same IOVA",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "68256825",
+      "data": [
+        "accept",
+        "resolve",
+        "issue",
+        "reply",
+        "accept",
+        "resolve",
+        "issue",
+        "reply"
+      ]
+    },
+    {
+      "name": "Device",
+      "wave": "6xxx8xxx",
+      "data": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "IOVA",
+      "wave": "6xxx8xxx",
+      "data": [
+        "0x1020",
+        "0x1020"
+      ]
+    },
+    {
+      "name": "Offset",
+      "wave": "6..x8..x",
+      "data": [
+        "0x020",
+        "0x020"
+      ]
+    },
+    {
+      "name": "Space",
+      "wave": "x6.xx8.x",
+      "data": [
+        "S3",
+        "S7"
+      ]
+    },
+    {
+      "name": "Root PA",
+      "wave": "x6.xx8.x",
+      "data": [
+        "0x4000",
+        "0x6000"
+      ]
+    },
+    {
+      "name": "Page PA",
+      "wave": "x6.xx8.x",
+      "data": [
+        "0x8000",
+        "0xB000"
+      ]
+    },
+    {
+      "name": "DRAM PA",
+      "wave": "xx6xxx8x",
+      "data": [
+        "0x8020",
+        "0xB020"
+      ]
+    },
+    {
+      "name": "Return",
+      "wave": "xxx6xxx8",
+      "data": [
+        "0xA6",
+        "0x5C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One event per column. Sample Device and IOVA at accept; show results as each event finishes. Width is not latency; x means not applicable."
+  }
+}

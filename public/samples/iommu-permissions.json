@@ -1,0 +1,97 @@
+{
+  "head": {
+    "text": "IOMMU: report a read-only DMA write fault",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "6825682",
+      "data": [
+        "accept",
+        "check",
+        "log",
+        "accept",
+        "check",
+        "issue",
+        "reply"
+      ]
+    },
+    {
+      "name": "Req",
+      "wave": "6xx8xxx",
+      "data": [
+        "A:W",
+        "A:R"
+      ]
+    },
+    {
+      "name": "IOVA",
+      "wave": "6xx8xxx",
+      "data": [
+        "0x1020",
+        "0x1020"
+      ]
+    },
+    {
+      "name": "W byte",
+      "wave": "6xxxxxx",
+      "data": [
+        "0x31"
+      ]
+    },
+    {
+      "name": "Rights",
+      "wave": "x6xx8xx",
+      "data": [
+        "R",
+        "R"
+      ]
+    },
+    {
+      "name": "DMA PA",
+      "wave": "xxxxx6x",
+      "data": [
+        "0x8020"
+      ]
+    },
+    {
+      "name": "Wr fire",
+      "wave": "0......"
+    },
+    {
+      "name": "FQ DID",
+      "wave": "xx6xxxx",
+      "data": [
+        "A"
+      ]
+    },
+    {
+      "name": "iotval",
+      "wave": "xx6xxxx",
+      "data": [
+        "0x1020"
+      ]
+    },
+    {
+      "name": "C:T",
+      "wave": "xx6xxxx",
+      "data": [
+        "15:3"
+      ]
+    },
+    {
+      "name": "R byte",
+      "wave": "xxxxxx6",
+      "data": [
+        "0xA6"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample a request at accept. Each later position shows the result of one ordered event, not a bus cycle. x means no applicable field or transfer."
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "head": {
+    "text": "DMA completion: first poll versus handler entry",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Finish",
+      "wave": "000001000000"
+    },
+    {
+      "name": "DONE",
+      "wave": "000001111111"
+    },
+    {
+      "name": "Poll",
+      "wave": "100010001000"
+    },
+    {
+      "name": "Value",
+      "wave": "6xxx8xxx2xxx",
+      "data": [
+        "0",
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "CPU mask",
+      "wave": "000111111000"
+    },
+    {
+      "name": "IRQ",
+      "wave": "000001111111"
+    },
+    {
+      "name": "Accept",
+      "wave": "000000000100"
+    },
+    {
+      "name": "Entry",
+      "wave": "000000000001"
+    }
+  ],
+  "foot": {
+    "text": "At each equally spaced sample, apply Finish and the mask, then sample status and IRQ. A read returns immediately; entry occurs two steps after acceptance."
+  }
+}

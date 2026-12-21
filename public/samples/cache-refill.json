@@ -1,0 +1,98 @@
+{
+  "head": {
+    "text": "Blocking refill: count accepted beats, not offers",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CLK",
+      "wave": "PPPPPPPPPP"
+    },
+    {
+      "name": "LD",
+      "wave": "6xxxxxx825",
+      "data": [
+        "0104",
+        "0100",
+        "0102",
+        "0106"
+      ]
+    },
+    {
+      "name": "BASE",
+      "wave": "6xxxxxxxxx",
+      "data": [
+        "0100"
+      ]
+    },
+    {
+      "name": "RV",
+      "wave": "01....0..."
+    },
+    {
+      "name": "RR",
+      "wave": "1..01....."
+    },
+    {
+      "name": "BEAT",
+      "wave": "x682.5xxxx",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "name": "WORD",
+      "wave": "x682.5xxxx",
+      "data": [
+        "1010",
+        "2020",
+        "3A5B",
+        "4040"
+      ]
+    },
+    {
+      "name": "PUT",
+      "wave": "x68x25xxxx",
+      "data": [
+        "0100",
+        "0102",
+        "0104",
+        "0106"
+      ]
+    },
+    {
+      "name": "MASK",
+      "wave": "682.56....",
+      "data": [
+        "0000",
+        "0001",
+        "0011",
+        "0111",
+        "1111"
+      ]
+    },
+    {
+      "name": "VALID",
+      "wave": "0....1...."
+    },
+    {
+      "name": "RDATA",
+      "wave": "xxxxxx6825",
+      "data": [
+        "3A5B",
+        "1010",
+        "2020",
+        "4040"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample offers and readiness on the left rising edge. PUT and RDATA are edge events. MASK and VALID include that edge; a pending load replies one edge after installation."
+  }
+}

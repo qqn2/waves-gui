@@ -1,0 +1,66 @@
+import type { SampleLearningNotes } from './learningTypes';
+
+export const POWER_LESSONS: Record<string, SampleLearningNotes> = {
+  'power/isolation': {
+    protocol: 'Power', order: 1, timeUnit: 'step',
+    summary: 'An interrupt source loses power while its receiver stays on. Follow both sides of the clamp to see why power-good alone cannot authorize release.',
+    timingNote: 'Read each column as a settled observation, not a clock cycle. Assert isolation one step before disabling power. Release it only after a full step with power enabled, power good and the source ready.',
+    modelNote: 'Digital teaching model: an always-on clamp forces an active-high interrupt low. The controller observes qualified status inputs. x means unknown, not a voltage. Step spacing and the extra ready check are local assumptions, not UPF syntax or sign-off timing.',
+    stages: [
+      { title: 'Follow a live interrupt', start: 0, end: 2, signals: ['raw_irq', 'isolate', 'aon_irq'],
+        description: 'With isolate low, the always-on receiver sees the source directly. Both interrupt lanes read 1. Starting high makes the effect of forcing the input low visible.' },
+      { title: 'Clamp before switching off', start: 2, end: 4, signals: ['isolate', 'raw_irq', 'aon_irq', 'pwr_en'],
+        description: 'At step 2 the receiver drops to 0 while raw_irq is still 1. Only at step 3 does the controller drop pwr_en. The source is no longer trusted, even though the power monitor has not yet fallen.' },
+      { title: 'Keep the receiver quiet', start: 4, end: 7, signals: ['pwr_en', 'pwr_good', 'raw_irq', 'aon_irq'],
+        description: 'Power-good is low and raw_irq is x. The receiver still sees a definite 0. Raising pwr_en at step 6 requests power; it does not confirm that power has returned.' },
+      { title: 'Wait for the source', start: 7, end: 10, signals: ['pwr_good', 'src_ready', 'raw_irq', 'isolate'],
+        description: 'Power-good rises at 7. At 8 raw_irq looks high, but src_ready is still low. Step 9 is the first full observation with all three conditions true. Keep the clamp closed through that step.' },
+      { title: 'Reconnect the live level', start: 10, end: 12, signals: ['isolate', 'raw_irq', 'aon_irq'],
+        description: 'At 10 the clamp opens and the receiver sees 1. At 11 both lanes fall to 0. Isolation passes the current level when open; it does not store interrupts that occurred while closed.' },
+    ],
+    signals: [
+      { name: 'pwr_en', meaning: 'Controller request to power the switchable source domain.' },
+      { name: 'pwr_good', meaning: 'Supply monitor status. A high confirms the supply, not source initialization.' },
+      { name: 'src_ready', meaning: 'Qualified indication that the source can drive a valid interrupt level.' },
+      { name: 'isolate', meaning: 'Always-on control: 1 forces the receiver input to 0; 0 connects the source.' },
+      { name: 'raw_irq', meaning: 'Active-high interrupt on the switchable side, before the clamp.' },
+      { name: 'aon_irq', meaning: 'Interrupt level seen by the always-on receiver, after the clamp.' },
+    ],
+    exercise: {
+      question: 'Move the rise of src_ready to step 10 without changing raw_irq. Redraw isolate and aon_irq for steps 9–11. What happens to the high level?',
+      answer: 'Keep isolate at 1 through step 10, then drop it at 11: 1, 1, 0. The receiver sees 0, 0, 0. By the first permitted release, raw_irq has fallen. To preserve such an event the design would need separate storage or a request held until acknowledged.',
+    },
+    reference: { label: 'OpenTitan · Power Manager, slow clock domain FSM', url: 'https://opentitan.org/book/hw/ip/pwrmgr/doc/theory_of_operation.html#slow-clock-domain-fsm' },
+  },
+  'power/retention': {
+    protocol: 'Power', order: 2, timeUnit: 'step',
+    summary: 'The running mode is 5, an old backup holds 2 and the wake default is 0. Use those three values to distinguish a missed save from a missed restore.',
+    timingNote: 'Each column is a digital observation step, not a clock cycle. A save or restore in step N copies the value into its destination in N + 1. Keep pwr_good=1 and run=0 in both steps.',
+    modelNote: 'Digital teaching model: a separate always-powered register holds one snapshot. The live register wakes at 0 and has no other writers here. Save before power loss; restore after power returns and before resuming. No analog ramp, UPF syntax or cell timing sign-off is implied.',
+    stages: [
+      { title: 'Find the current mode', start: 0, end: 2, signals: ['run', 'mode', 'backup'],
+        description: 'The block runs in mode 5. The backup still holds 2 from an earlier save. A powered backup can hold a perfectly stable but out-of-date value.' },
+      { title: 'Freeze and save', start: 2, end: 4, signals: ['run', 'save', 'mode', 'backup'],
+        description: 'At 2, run is low and save requests a copy of mode 5. Check the destination at 3: backup changes from 2 to 5 while the source still has power. The copy is now complete.' },
+      { title: 'Lose only the live copy', start: 4, end: 7, signals: ['pwr_good', 'mode', 'backup'],
+        description: 'At 4 power-good falls. The live register becomes x, meaning its value is unknown. Read the backup lane instead: the separate supply keeps 5 available throughout sleep.' },
+      { title: 'Replace the wake default', start: 7, end: 10, signals: ['pwr_good', 'restore', 'backup', 'mode'],
+        description: 'Power returns at 7 and mode reads 0, not 5. The restore pulse at 8 copies backup into mode. At 9 both read 5. Keep run low until this result is visible.' },
+      { title: 'Resume with the saved mode', start: 10, end: 12, signals: ['run', 'mode', 'backup'],
+        description: 'At step 10 the block resumes in mode 5. Compare that first running value with the last running value before sleep. Testing only with mode 0 would let a missing restore go unnoticed.' },
+    ],
+    signals: [
+      { name: 'pwr_good', meaning: 'Supply status for the live register only. The backup stays powered.' },
+      { name: 'run', meaning: 'Permission for the block to use mode. Low pauses work during both copies and sleep.' },
+      { name: 'save', meaning: 'One-step command to copy the live mode into backup.' },
+      { name: 'restore', meaning: 'One-step command to copy backup into the powered live register.' },
+      { name: 'mode', meaning: 'Working mode number. It is unknown without power and starts at 0 on wake.' },
+      { name: 'backup', meaning: 'Retained mode number. It changes only when a save completes.' },
+    ],
+    exercise: {
+      question: 'Keep the same power and run schedule. Remove only save, then try removing only restore instead. For each fault, write down (mode, backup) when run rises and explain how to tell the faults apart.',
+      answer: 'Without save, backup never leaves 2. Restore copies that stale value, so the pair at step 10 is (2, 2). Without restore, save still captured 5 but the live register keeps its wake default: (0, 5). Matching registers alone do not prove that the latest mode survived.',
+    },
+    reference: { label: 'Espressif ESP32-C6 · Light-sleep peripheral power down', url: 'https://docs.espressif.com/projects/esp-idf/en/stable/esp32c6/api-reference/system/power_management.html#light-sleep-peripheral-power-down' },
+  },
+};

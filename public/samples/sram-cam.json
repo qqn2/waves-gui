@@ -1,0 +1,95 @@
+{
+  "head": {
+    "text": "CAM: qualify all hits before choosing an index",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "Key",
+      "wave": "6825682",
+      "data": [
+        "A",
+        "A",
+        "A",
+        "A",
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "name": "Cfg",
+      "wave": "6825682",
+      "data": [
+        "Hold",
+        "Set2",
+        "Hold",
+        "Clr0",
+        "Hold",
+        "Hold",
+        "Hold"
+      ]
+    },
+    {
+      "name": "Valid",
+      "wave": "6.8.2..",
+      "data": [
+        "011",
+        "111",
+        "110"
+      ]
+    },
+    {
+      "name": "Equal",
+      "wave": "6....82",
+      "data": [
+        "101",
+        "010",
+        "000"
+      ]
+    },
+    {
+      "name": "Hits",
+      "wave": "6825682",
+      "data": [
+        "001",
+        "001",
+        "101",
+        "101",
+        "100",
+        "010",
+        "000"
+      ]
+    },
+    {
+      "name": "Multi",
+      "wave": "0011000"
+    },
+    {
+      "name": "Found",
+      "wave": "1111110"
+    },
+    {
+      "name": "Index",
+      "wave": "682568x",
+      "data": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "2",
+        "1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each left rising edge, sample Key, Equal and the old Valid mask. Hits and its decoded outputs follow that edge; Cfg affects the next lookup."
+  }
+}

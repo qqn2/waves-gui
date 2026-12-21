@@ -1,0 +1,95 @@
+{
+  "head": {
+    "text": "CXL.mem: match a Type 3 read and reuse its tag",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Schedule",
+      "wave": "682568",
+      "data": [
+        "Issue",
+        "Issue",
+        "Newest",
+        "Issue",
+        "Oldest",
+        "Oldest"
+      ]
+    },
+    {
+      "name": "Message",
+      "wave": "682568",
+      "data": [
+        "MemRd",
+        "MemRd",
+        "MemData",
+        "MemRd",
+        "MemData",
+        "MemData"
+      ]
+    },
+    {
+      "name": "M2S addr",
+      "wave": "68x2xx",
+      "data": [
+        "0x1000",
+        "0x1040",
+        "0x1080"
+      ]
+    },
+    {
+      "name": "M2S tag",
+      "wave": "68x2xx",
+      "data": [
+        "T5",
+        "T8",
+        "T8"
+      ]
+    },
+    {
+      "name": "S2M tag",
+      "wave": "xx6x82",
+      "data": [
+        "T8",
+        "T5",
+        "T8"
+      ]
+    },
+    {
+      "name": "Line fill",
+      "wave": "xx6x82",
+      "data": [
+        "0x72",
+        "0x31",
+        "0x9B"
+      ]
+    },
+    {
+      "name": "Matched",
+      "wave": "xx6x82",
+      "data": [
+        "0x1040",
+        "0x1000",
+        "0x1080"
+      ]
+    },
+    {
+      "name": "Open",
+      "wave": "682568",
+      "data": [
+        "1",
+        "2",
+        "1",
+        "2",
+        "1",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One complete decoded request or response per position. The host table reflects that message; gaps and flit boundaries are omitted."
+  }
+}

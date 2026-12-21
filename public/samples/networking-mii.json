@@ -1,0 +1,107 @@
+{
+  "head": {
+    "text": "100 Mb/s MII: assemble the destination address",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "TX_CLK",
+      "wave": "PPPPPPPPPPPPPPPP"
+    },
+    {
+      "name": "TX_EN",
+      "wave": "1111111111111111"
+    },
+    {
+      "name": "TXD",
+      "wave": "6825682568256825",
+      "data": [
+        "5",
+        "5",
+        "5",
+        "D",
+        "5",
+        "A",
+        "C",
+        "3",
+        "2",
+        "0",
+        "0",
+        "8",
+        "1",
+        "7",
+        "F",
+        "4"
+      ]
+    },
+    {
+      "name": "Half",
+      "wave": "6825682568256825",
+      "data": [
+        "Lo",
+        "Hi",
+        "Lo",
+        "Hi",
+        "Lo",
+        "Hi",
+        "Lo",
+        "Hi",
+        "Lo",
+        "Hi",
+        "Lo",
+        "Hi",
+        "Lo",
+        "Hi",
+        "Lo",
+        "Hi"
+      ]
+    },
+    {
+      "name": "Octet",
+      "wave": "x6x8x2x5x6x8x2x5",
+      "data": [
+        "55",
+        "D5",
+        "A5",
+        "3C",
+        "02",
+        "80",
+        "71",
+        "4F"
+      ]
+    },
+    {
+      "name": "Field",
+      "wave": "x6x8x2x5x6x8x2x5",
+      "data": [
+        "PRE",
+        "SFD",
+        "DA0",
+        "DA1",
+        "DA2",
+        "DA3",
+        "DA4",
+        "DA5"
+      ]
+    },
+    {
+      "name": "DA bytes",
+      "wave": "6....8.2.5.6.8.2",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One 40 ns TX_CLK cycle per column. Sample TX_EN and TXD at the left rising edge; monitor results include that sample."
+  }
+}

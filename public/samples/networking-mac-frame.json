@@ -1,0 +1,116 @@
+{
+  "head": {
+    "text": "Ethernet II: where padding ends and the FCS begins",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Client B",
+      "wave": "6xxxxxxx8xxxxxx",
+      "data": [
+        "20",
+        "47"
+      ]
+    },
+    {
+      "name": "Field",
+      "wave": "682568256825682",
+      "data": [
+        "PRE",
+        "SFD",
+        "DA",
+        "SA",
+        "Type",
+        "Data",
+        "Pad",
+        "FCS",
+        "PRE",
+        "SFD",
+        "DA",
+        "SA",
+        "Type",
+        "Data",
+        "FCS"
+      ]
+    },
+    {
+      "name": "Span B",
+      "wave": "682568256825682",
+      "data": [
+        "7",
+        "1",
+        "6",
+        "6",
+        "2",
+        "20",
+        "26",
+        "4",
+        "7",
+        "1",
+        "6",
+        "6",
+        "2",
+        "47",
+        "4"
+      ]
+    },
+    {
+      "name": "MAC B",
+      "wave": "6.8256825.68256",
+      "data": [
+        "0",
+        "6",
+        "12",
+        "14",
+        "34",
+        "60",
+        "64",
+        "0",
+        "6",
+        "12",
+        "14",
+        "61",
+        "65"
+      ]
+    },
+    {
+      "name": "Burst B",
+      "wave": "682568256825682",
+      "data": [
+        "7",
+        "8",
+        "14",
+        "20",
+        "22",
+        "42",
+        "68",
+        "72",
+        "7",
+        "8",
+        "14",
+        "20",
+        "22",
+        "69",
+        "73"
+      ]
+    },
+    {
+      "name": "CRC in",
+      "wave": "001111100011110"
+    },
+    {
+      "name": "FCS hex",
+      "wave": "xxxxxxx6xxxxxx8",
+      "data": [
+        "19D969E7",
+        "942E8EB6"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One position per field; read counts after that field. The second PRE starts a separate capture, not a gapless transmission."
+  }
+}

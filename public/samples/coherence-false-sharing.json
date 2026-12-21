@@ -1,0 +1,136 @@
+{
+  "head": {
+    "text": "MESI: count handoffs between independent words",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Core",
+      "wave": "682568",
+      "data": [
+        "P0",
+        "P1",
+        "P0",
+        "P1",
+        "P0",
+        "P1"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "682568",
+      "data": [
+        "0x1000",
+        "0x1004",
+        "0x1000",
+        "0x1004",
+        "0x1000",
+        "0x1004"
+      ]
+    },
+    {
+      "name": "Value",
+      "wave": "682568",
+      "data": [
+        "1",
+        "4",
+        "2",
+        "5",
+        "3",
+        "6"
+      ]
+    },
+    {
+      "name": "From",
+      "wave": "682568",
+      "data": [
+        "Home",
+        "P0",
+        "P1",
+        "P0",
+        "P1",
+        "P0"
+      ]
+    },
+    {
+      "name": "P0",
+      "wave": "682568",
+      "data": [
+        "M",
+        "I",
+        "M",
+        "I",
+        "M",
+        "I"
+      ]
+    },
+    {
+      "name": "P1",
+      "wave": "682568",
+      "data": [
+        "I",
+        "M",
+        "I",
+        "M",
+        "I",
+        "M"
+      ]
+    },
+    {
+      "name": "Owner x:y",
+      "wave": "682568",
+      "data": [
+        "1:0",
+        "1:4",
+        "2:4",
+        "2:5",
+        "3:5",
+        "3:6"
+      ]
+    },
+    {
+      "name": "Home x:y",
+      "wave": "6.....",
+      "data": [
+        "0:0"
+      ]
+    },
+    {
+      "name": "Moves",
+      "wave": "682568",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "name": "Apart",
+      "wave": "682568",
+      "data": [
+        "Home",
+        "Home",
+        "Local",
+        "Local",
+        "Local",
+        "Local"
+      ]
+    },
+    {
+      "name": "Alt moves",
+      "wave": "6.....",
+      "data": [
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is one complete serialized store in both layouts. Sources describe acquisition; states, words and counts are post-store."
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "head": {
+    "text": "AXI4 narrow writes: steer halfwords on a 64-bit bus",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "AWADDR",
+      "wave": "6xxxxxx",
+      "data": [
+        "0000"
+      ]
+    },
+    {
+      "name": "AWLEN",
+      "wave": "6xxxxxx",
+      "data": [
+        "4"
+      ]
+    },
+    {
+      "name": "AWSIZE",
+      "wave": "1xxxxxx"
+    },
+    {
+      "name": "WVALID",
+      "wave": "0111111"
+    },
+    {
+      "name": "WREADY",
+      "wave": "1101111"
+    },
+    {
+      "name": "Beat addr",
+      "wave": "x68.256",
+      "data": [
+        "0000",
+        "0002",
+        "0004",
+        "0006",
+        "0008"
+      ]
+    },
+    {
+      "name": "WSTRB",
+      "wave": "x68.256",
+      "data": [
+        "03",
+        "0C",
+        "30",
+        "C0",
+        "03"
+      ]
+    },
+    {
+      "name": "W high",
+      "wave": "x68.256",
+      "data": [
+        "00000000",
+        "00000000",
+        "00001514",
+        "17160000",
+        "00000000"
+      ]
+    },
+    {
+      "name": "W low",
+      "wave": "x68.256",
+      "data": [
+        "00001110",
+        "13120000",
+        "00000000",
+        "00000000",
+        "00001918"
+      ]
+    },
+    {
+      "name": "WLAST",
+      "wave": "x00.001"
+    }
+  ],
+  "foot": {
+    "text": "Sample on left rising edges. AW fields mark acceptance; Beat addr follows the current W offer until WVALID and WREADY meet."
+  }
+}

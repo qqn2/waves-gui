@@ -1,0 +1,65 @@
+{
+  "head": {
+    "text": "Global shutter: separate exposure from frame valid",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Tick",
+      "wave": "PPPPPPPPPPPPP"
+    },
+    {
+      "name": "Trigger",
+      "wave": "010.........."
+    },
+    {
+      "name": "Integrate",
+      "wave": "01....0......"
+    },
+    {
+      "name": "Exp left",
+      "wave": "6825682......",
+      "data": [
+        "0",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "FV A",
+      "wave": "0.......1..0."
+    },
+    {
+      "name": "Word A",
+      "wave": "xxxxxxxx682xx",
+      "data": [
+        "D0",
+        "D1",
+        "D2"
+      ]
+    },
+    {
+      "name": "FV B",
+      "wave": "0........1..0"
+    },
+    {
+      "name": "Word B",
+      "wave": "xxxxxxxxx682x",
+      "data": [
+        "D0",
+        "D1",
+        "D2"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each left rising edge samples Trigger. The levels and word labels apply immediately after that edge until the next tick."
+  }
+}

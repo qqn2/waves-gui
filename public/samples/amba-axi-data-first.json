@@ -1,0 +1,106 @@
+{
+  "head": {
+    "text": "AXI4 write — the only data beat arrives before the address",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    [
+      "Write address (AW)",
+      {
+        "name": "ACLK",
+        "wave": "P......."
+      },
+      {
+        "name": "AWADDR",
+        "wave": "x...3.x.",
+        "data": [
+          "0x2040"
+        ]
+      },
+      {
+        "name": "AWLEN",
+        "wave": "x...=.x.",
+        "data": [
+          "0"
+        ]
+      },
+      {
+        "name": "AWSIZE",
+        "wave": "x...=.x.",
+        "data": [
+          "2"
+        ]
+      },
+      {
+        "name": "AWBURST",
+        "wave": "x...=.x.",
+        "data": [
+          "INCR"
+        ]
+      },
+      {
+        "name": "AWVALID",
+        "wave": "0...1.0."
+      },
+      {
+        "name": "AWREADY",
+        "wave": "0....10."
+      }
+    ],
+    {},
+    [
+      "Write data (W)",
+      {
+        "name": "WDATA",
+        "wave": "x.6x....",
+        "data": [
+          "0xCAFE"
+        ]
+      },
+      {
+        "name": "WSTRB",
+        "wave": "x.=x....",
+        "data": [
+          "0xF"
+        ]
+      },
+      {
+        "name": "WLAST",
+        "wave": "0.10...."
+      },
+      {
+        "name": "WVALID",
+        "wave": "0.10...."
+      },
+      {
+        "name": "WREADY",
+        "wave": "01.0...."
+      }
+    ],
+    {},
+    [
+      "Write response (B)",
+      {
+        "name": "BRESP",
+        "wave": "x.....=x",
+        "data": [
+          "OKAY"
+        ]
+      },
+      {
+        "name": "BVALID",
+        "wave": "0.....10"
+      },
+      {
+        "name": "BREADY",
+        "wave": "0..1...0"
+      }
+    ]
+  ],
+  "foot": {
+    "text": "Right-hand edges: W at 2, AW at 5, OKAY at 6. The subordinate buffers the word until it has the address."
+  }
+}

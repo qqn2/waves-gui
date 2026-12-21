@@ -1,0 +1,66 @@
+{
+  "head": {
+    "text": "Skid buffer: catch the beat accepted as ready falls",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPP"
+    },
+    {
+      "name": "in_valid",
+      "wave": "01......0"
+    },
+    {
+      "name": "in_ready",
+      "wave": "1..0..1.."
+    },
+    {
+      "name": "in_data",
+      "wave": "x682...5x",
+      "data": [
+        "A4",
+        "A5",
+        "B0",
+        "B1"
+      ]
+    },
+    {
+      "name": "in_last",
+      "wave": "x010...1x"
+    },
+    {
+      "name": "full",
+      "wave": "0..1..0.."
+    },
+    {
+      "name": "out_ready",
+      "wave": "1.0..1..."
+    },
+    {
+      "name": "out_valid",
+      "wave": "01......0"
+    },
+    {
+      "name": "out_data",
+      "wave": "x68...25x",
+      "data": [
+        "A4",
+        "A5",
+        "B0",
+        "B1"
+      ]
+    },
+    {
+      "name": "out_last",
+      "wave": "x01...01x"
+    }
+  ],
+  "foot": {
+    "text": "Read both handshakes and full just before each left rising edge. Transfers happen at that edge; the resulting full and in_ready appear in the next column."
+  }
+}

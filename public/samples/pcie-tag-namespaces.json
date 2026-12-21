@@ -1,0 +1,156 @@
+{
+  "head": {
+    "text": "PCIe: interleaved split completions on Tag 05",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Action",
+      "wave": "682568256",
+      "data": [
+        "A/read",
+        "B/read",
+        "A/reply",
+        "B/reply",
+        "A/reply",
+        "A/read",
+        "A/reply",
+        "B/reply",
+        "A/reply"
+      ]
+    },
+    {
+      "name": "TLP",
+      "wave": "682568256",
+      "data": [
+        "MRd",
+        "MRd",
+        "CplD",
+        "CplD",
+        "CplD",
+        "MRd",
+        "CplD",
+        "CplD",
+        "CplD"
+      ]
+    },
+    {
+      "name": "RID",
+      "wave": "682568256",
+      "data": [
+        "0300",
+        "0400",
+        "0300",
+        "0400",
+        "0300",
+        "0300",
+        "0300",
+        "0400",
+        "0300"
+      ]
+    },
+    {
+      "name": "Tag",
+      "wave": "682568256",
+      "data": [
+        "05",
+        "05",
+        "05",
+        "05",
+        "05",
+        "05",
+        "05",
+        "05",
+        "05"
+      ]
+    },
+    {
+      "name": "MRd addr",
+      "wave": "68xxx2xxx",
+      "data": [
+        "2000",
+        "2100",
+        "2200"
+      ]
+    },
+    {
+      "name": "Length DW",
+      "wave": "682568256",
+      "data": [
+        "32",
+        "32",
+        "16",
+        "16",
+        "16",
+        "32",
+        "16",
+        "16",
+        "16"
+      ]
+    },
+    {
+      "name": "Byte Count",
+      "wave": "xx682x568",
+      "data": [
+        "128",
+        "128",
+        "64",
+        "128",
+        "64",
+        "64"
+      ]
+    },
+    {
+      "name": "Lower",
+      "wave": "xx682x568",
+      "data": [
+        "00",
+        "00",
+        "40",
+        "00",
+        "40",
+        "40"
+      ]
+    },
+    {
+      "name": "Fill at",
+      "wave": "xx682x568",
+      "data": [
+        "2000",
+        "2100",
+        "2040",
+        "2200",
+        "2140",
+        "2240"
+      ]
+    },
+    {
+      "name": "A due",
+      "wave": "6.8.256.8",
+      "data": [
+        "128",
+        "64",
+        "0",
+        "128",
+        "64",
+        "0"
+      ]
+    },
+    {
+      "name": "B due",
+      "wave": "68.2...5.",
+      "data": [
+        "0",
+        "128",
+        "64",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One accepted packet per position, not a clock cycle. Byte Count includes the current payload; A due and B due show the state after the packet."
+  }
+}

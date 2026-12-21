@@ -1,0 +1,112 @@
+{
+  "head": {
+    "text": "ATS: fit two changed pages into one aligned invalidation",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Event",
+      "wave": "682568256825",
+      "data": [
+        "Cover",
+        "Send",
+        "Drop",
+        "Ack",
+        "Probe",
+        "Probe",
+        "Probe",
+        "ATS",
+        "Probe",
+        "Probe",
+        "ATS",
+        "Probe"
+      ]
+    },
+    {
+      "name": "IOVA",
+      "wave": "6xxx825x68x2",
+      "data": [
+        "41000",
+        "3F008",
+        "44010",
+        "40004",
+        "40004",
+        "4202C",
+        "4202C"
+      ]
+    },
+    {
+      "name": "Through",
+      "wave": "6xxxxxxxxxxx",
+      "data": [
+        "42FFF"
+      ]
+    },
+    {
+      "name": "Base",
+      "wave": "6...xxxxxxxx",
+      "data": [
+        "40000"
+      ]
+    },
+    {
+      "name": "Pages",
+      "wave": "6...xxxxxxxx",
+      "data": [
+        "4"
+      ]
+    },
+    {
+      "name": "DevATC",
+      "wave": "6.8....2..5.",
+      "data": [
+        "111011",
+        "100001",
+        "100011",
+        "101011"
+      ]
+    },
+    {
+      "name": "Result",
+      "wave": "682568256825",
+      "data": [
+        "Plan",
+        "Sent",
+        "Drop3",
+        "Done",
+        "Hit",
+        "Hit",
+        "Miss",
+        "Fill",
+        "Hit",
+        "Miss",
+        "Fill",
+        "Hit"
+      ]
+    },
+    {
+      "name": "FillPPN",
+      "wave": "xxxxxxx6xx8x",
+      "data": [
+        "A0",
+        "C2"
+      ]
+    },
+    {
+      "name": "SPA",
+      "wave": "xxxx68xx2xx5",
+      "data": [
+        "9F008",
+        "A4010",
+        "A0004",
+        "C202C"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One planning, device or lookup event per position. State follows the event; ATS folds request and reply together. No packet or clock timing."
+  }
+}

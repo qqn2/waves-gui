@@ -1,0 +1,100 @@
+{
+  "head": {
+    "text": "USB isochronous OUT: skip a damaged sample",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Frame",
+      "wave": "6.8.2.5.",
+      "data": [
+        "20",
+        "21",
+        "22",
+        "23"
+      ]
+    },
+    {
+      "name": "PID",
+      "wave": "68256825",
+      "data": [
+        "OUT",
+        "DATA0",
+        "OUT",
+        "DATA0",
+        "OUT",
+        "DATA0",
+        "OUT",
+        "DATA0"
+      ]
+    },
+    {
+      "name": "Target",
+      "wave": "6x8x2x5x",
+      "data": [
+        "5:3",
+        "5:3",
+        "5:3",
+        "5:3"
+      ]
+    },
+    {
+      "name": "TX",
+      "wave": "x6x8x2x5",
+      "data": [
+        "2010",
+        "3010",
+        "4010",
+        "5010"
+      ]
+    },
+    {
+      "name": "Flip",
+      "wave": "x0x1x0x0"
+    },
+    {
+      "name": "RX",
+      "wave": "x6x8x2x5",
+      "data": [
+        "2010",
+        "3110",
+        "4010",
+        "5010"
+      ]
+    },
+    {
+      "name": "CRC16",
+      "wave": "x6x8x2x5",
+      "data": [
+        "pass",
+        "fail",
+        "pass",
+        "pass"
+      ]
+    },
+    {
+      "name": "Output",
+      "wave": "68...2.5",
+      "data": [
+        "1000",
+        "1020",
+        "1040",
+        "1050"
+      ]
+    },
+    {
+      "name": "Drops",
+      "wave": "6..8....",
+      "data": [
+        "0",
+        "1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is one host packet. A pair shares one frame; intervening bus activity is omitted. Device state reflects the end of each packet."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "head": {
+    "text": "USB reset: time the SE0 before clearing the address",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Line",
+      "wave": "6825..6.",
+      "data": [
+        "SE0",
+        "J",
+        "Idle",
+        "SE0",
+        "SOFs"
+      ]
+    },
+    {
+      "name": "Span",
+      "wave": "68256825",
+      "data": [
+        "2",
+        "1",
+        "12",
+        "24",
+        "12",
+        "119964",
+        "48000",
+        "72000"
+      ]
+    },
+    {
+      "name": "Run",
+      "wave": "68.2568.",
+      "data": [
+        "2",
+        "0",
+        "24",
+        "36",
+        "120000",
+        "0"
+      ]
+    },
+    {
+      "name": "Mode",
+      "wave": "68256.82",
+      "data": [
+        "Count",
+        "EOP",
+        "Idle",
+        "Count",
+        "Reset",
+        "Recover",
+        "Ready"
+      ]
+    },
+    {
+      "name": "Address",
+      "wave": "6...8...",
+      "data": [
+        "5",
+        "0"
+      ]
+    },
+    {
+      "name": "Wait",
+      "wave": "xxxxxx68",
+      "data": [
+        "72000",
+        "0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position spans the indicated number of bit times, not equal time. Read counters and state at the end of the window."
+  }
+}

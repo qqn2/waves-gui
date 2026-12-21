@@ -1,3 +1,4 @@
+import referenceAnswers from './reference-answers.json' with { type: 'json' };
 import { expect, test, type Page } from '@playwright/test';
 import { showSource } from './helpers/editor-panels';
 
@@ -15,14 +16,15 @@ test.beforeEach(async ({ page }) => {
   await showSource(page);
 });
 
-test('browses a small AMBA collection, previews without editing, and opens a copy', async ({ page }) => {
+test('browses the AMBA collection, previews without editing, and opens a copy', async ({ page }) => {
   const source = await page.locator('.cm-content').innerText();
   const library = await openLibrary(page);
-  await expect(library.getByRole('option')).toHaveCount(15);
+  await library.getByRole('button', { name: /^AMBA protocols/ }).click();
+  await expect(library.getByRole('option')).toHaveCount(23);
   await expect(library.getByRole('heading', { name: 'Step by step' })).toBeVisible();
   await expect(library.getByText(/^(Learning goal|Key idea|Next lesson|Stage signals|All signals)$/)).toHaveCount(0);
   await library.getByRole('button', { name: 'AXI', exact: true }).click();
-  await expect(library.getByRole('option')).toHaveCount(2);
+  await expect(library.getByRole('option')).toHaveCount(6);
   await library.locator('[data-sample-id="amba/axi/read"]').click();
   await expect(library.getByRole('img', { name: /AXI .*read.*waveform/ })).toBeVisible();
   const viewport = library.getByLabel('Scrollable waveform');
@@ -98,10 +100,11 @@ test('maximizes and restores the current lesson at its authored scale', async ({
 });
 
 test('renders each bundled sample as a real waveform', async ({ page }) => {
+  test.setTimeout(120_000);
   const library = await openLibrary(page);
   await library.getByRole('button', { name: /^All samples/ }).click();
   const options = library.getByRole('option');
-  await expect(options).toHaveCount(21);
+  await expect(options).toHaveCount(53 + referenceAnswers.length);
   for (const option of await options.all()) {
     await option.click();
     await expect(library.getByRole('img')).toBeVisible();
@@ -175,6 +178,7 @@ test('opens back-to-back reads from the list and follows both completion edges',
 
 test('starts AHB with a single read and walks through a two-cycle error', async ({ page }) => {
   const library = await openLibrary(page);
+  await library.getByRole('button', { name: /^AMBA protocols/ }).click();
   await library.getByRole('button', { name: 'AHB', exact: true }).click();
   await expect(library.getByRole('heading', { name: 'AHB single NONSEQ read' })).toBeVisible();
   await library.getByRole('button', { name: 'Next stage', exact: true }).click();
@@ -190,11 +194,11 @@ test('starts AHB with a single read and walks through a two-cycle error', async 
   await expect(page.locator('.cm-content')).toContainText('0xDEAD');
 });
 
-test('teaches the packet and FIFO as two complete fundamentals lessons', async ({ page }) => {
+test('teaches the packet and FIFO in the fundamentals path', async ({ page }) => {
   const before = await page.locator('.cm-content').innerText();
   const library = await openLibrary(page);
   await library.getByRole('button', { name: /^Fundamentals/ }).click();
-  await expect(library.getByRole('option')).toHaveCount(2);
+  await expect(library.getByRole('option')).toHaveCount(7);
   await library.getByRole('button', { name: /Hold A1 through backpressure/ }).click();
   await expect(library.getByLabel('Current stage')).toContainText('data stays A1');
   await expect(library.locator('[data-highlight-start]')).toHaveAttribute('data-highlight-start', '4');
@@ -342,8 +346,9 @@ test('fits narrow screens and keeps learning notes and opening reachable', async
   await page.setViewportSize({ width: 375, height: 812 });
   const library = await openLibrary(page);
   await expect(library.getByRole('button', { name: 'Maximize sample library' })).toBeHidden();
+  await library.getByRole('button', { name: /^AMBA protocols/ }).click();
   await library.getByRole('button', { name: 'AHB', exact: true }).click();
-  await expect(library.getByRole('option')).toHaveCount(6);
+  await expect(library.getByRole('option')).toHaveCount(7);
   await library.getByRole('option').last().click();
   await expect(library.getByRole('img')).toBeVisible();
   expect(await library.evaluate((dialog) => dialog.scrollWidth <= dialog.clientWidth)).toBe(true);

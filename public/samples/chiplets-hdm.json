@@ -1,0 +1,112 @@
+{
+  "head": {
+    "text": "CXL HDM: remove the stripe bit to find the local address",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "HPA",
+      "wave": "68256825",
+      "data": [
+        "0",
+        "256",
+        "512",
+        "832",
+        "256",
+        "0",
+        "832",
+        "512"
+      ]
+    },
+    {
+      "name": "Stripe",
+      "wave": "68256825",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "1",
+        "0",
+        "3",
+        "2"
+      ]
+    },
+    {
+      "name": "Within",
+      "wave": "68256825",
+      "data": [
+        "0",
+        "0",
+        "0",
+        "64",
+        "0",
+        "0",
+        "64",
+        "0"
+      ]
+    },
+    {
+      "name": "HPA[8]",
+      "wave": "01011010"
+    },
+    {
+      "name": "Target",
+      "wave": "68256825",
+      "data": [
+        "A",
+        "B",
+        "A",
+        "B",
+        "B",
+        "A",
+        "B",
+        "A"
+      ]
+    },
+    {
+      "name": "Local row",
+      "wave": "00110011"
+    },
+    {
+      "name": "DPA",
+      "wave": "68256825",
+      "data": [
+        "0",
+        "0",
+        "256",
+        "320",
+        "0",
+        "0",
+        "320",
+        "256"
+      ]
+    },
+    {
+      "name": "Write",
+      "wave": "6825xxxx",
+      "data": [
+        "0x11",
+        "0x22",
+        "0x33",
+        "0x44"
+      ]
+    },
+    {
+      "name": "Read",
+      "wave": "xxxx6825",
+      "data": [
+        "0x22",
+        "0x11",
+        "0x44",
+        "0x33"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "One completed line access per position. Routing, endpoint translation and the memory effect share a column; no bus latency is implied."
+  }
+}

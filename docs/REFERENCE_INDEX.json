@@ -1,0 +1,1972 @@
+[
+  {
+    "id": "iommu/device-context",
+    "source": [
+      258
+    ],
+    "unit": "translation",
+    "file": "iommu-device-context.json",
+    "stages": 5,
+    "model": "_contexts"
+  },
+  {
+    "id": "iommu/page-walk",
+    "source": [
+      "new"
+    ],
+    "unit": "translation",
+    "file": "iommu-page-walk.json",
+    "stages": 5,
+    "model": "_walk"
+  },
+  {
+    "id": "iommu/permissions",
+    "source": [
+      259
+    ],
+    "unit": "translation",
+    "file": "iommu-permissions.json",
+    "stages": 5,
+    "model": "_permissions"
+  },
+  {
+    "id": "iommu/iotlb-hit",
+    "source": [
+      "new"
+    ],
+    "unit": "translation",
+    "file": "iommu-iotlb-hit.json",
+    "stages": 5,
+    "model": "_iotlb"
+  },
+  {
+    "id": "iommu/remap",
+    "source": [
+      "new"
+    ],
+    "unit": "translation",
+    "file": "iommu-remap.json",
+    "stages": 6,
+    "model": "_remap"
+  },
+  {
+    "id": "iommu/two-stage",
+    "source": [
+      "new"
+    ],
+    "unit": "virtual",
+    "file": "iommu-two-stage.json",
+    "stages": 4,
+    "model": "nested_walk"
+  },
+  {
+    "id": "iommu/pasid",
+    "source": [
+      553
+    ],
+    "unit": "virtual",
+    "file": "iommu-pasid.json",
+    "stages": 4,
+    "model": "process_reads"
+  },
+  {
+    "id": "iommu/ats",
+    "source": [
+      552
+    ],
+    "unit": "virtual",
+    "file": "iommu-ats.json",
+    "stages": 4,
+    "model": "ats_reads"
+  },
+  {
+    "id": "iommu/device-invalidation",
+    "source": [
+      "new"
+    ],
+    "unit": "virtual",
+    "file": "iommu-device-invalidation.json",
+    "stages": 5,
+    "model": "invalidate"
+  },
+  {
+    "id": "iommu/pri",
+    "source": [
+      554
+    ],
+    "unit": "virtual",
+    "file": "iommu-pri.json",
+    "stages": 5,
+    "model": "page_service"
+  },
+  {
+    "id": "pcie/tag-window",
+    "source": [
+      525
+    ],
+    "unit": "transactions",
+    "file": "pcie-tag-window.json",
+    "stages": 5,
+    "model": "tag_window"
+  },
+  {
+    "id": "pcie/byte-enables",
+    "source": [
+      531
+    ],
+    "unit": "transactions",
+    "file": "pcie-byte-enables.json",
+    "stages": 4,
+    "model": "byte_enables"
+  },
+  {
+    "id": "pcie/payload-limit",
+    "source": [
+      532
+    ],
+    "unit": "transactions",
+    "file": "pcie-payload-limit.json",
+    "stages": 4,
+    "model": "payload_limit"
+  },
+  {
+    "id": "pcie/read-limit",
+    "source": [
+      533
+    ],
+    "unit": "transactions",
+    "file": "pcie-read-limit.json",
+    "stages": 4,
+    "model": "read_limit"
+  },
+  {
+    "id": "pcie/page-boundary",
+    "source": [
+      "new"
+    ],
+    "unit": "transactions",
+    "file": "pcie-page-boundary.json",
+    "stages": 4,
+    "model": "page_boundary"
+  },
+  {
+    "id": "pcie/config-read",
+    "source": [
+      519
+    ],
+    "unit": "link",
+    "file": "pcie-config-read.json",
+    "stages": 4,
+    "model": "config_space"
+  },
+  {
+    "id": "pcie/unsupported-request",
+    "source": [
+      522
+    ],
+    "unit": "link",
+    "file": "pcie-unsupported-request.json",
+    "stages": 4,
+    "model": "unsupported"
+  },
+  {
+    "id": "pcie/credits",
+    "source": [
+      534
+    ],
+    "unit": "link",
+    "file": "pcie-credits.json",
+    "stages": 6,
+    "model": "credit_gate"
+  },
+  {
+    "id": "pcie/replay",
+    "source": [
+      538
+    ],
+    "unit": "link",
+    "file": "pcie-replay.json",
+    "stages": 5,
+    "model": "retry_window"
+  },
+  {
+    "id": "pcie/msix",
+    "source": [
+      547
+    ],
+    "unit": "link",
+    "file": "pcie-msix.json",
+    "stages": 5,
+    "model": "msix_table"
+  },
+  {
+    "id": "cdc/level",
+    "source": [
+      55
+    ],
+    "unit": "cdc",
+    "file": "cdc-level.json",
+    "stages": 4,
+    "model": "level"
+  },
+  {
+    "id": "cdc/toggle",
+    "source": [
+      60
+    ],
+    "unit": "cdc",
+    "file": "cdc-toggle.json",
+    "stages": 4,
+    "model": "toggle"
+  },
+  {
+    "id": "cdc/handshake",
+    "source": [
+      62
+    ],
+    "unit": "cdc",
+    "file": "cdc-handshake.json",
+    "stages": 5,
+    "model": "handshake"
+  },
+  {
+    "id": "cdc/gray-counter",
+    "source": [
+      67
+    ],
+    "unit": "cdc",
+    "file": "cdc-gray-counter.json",
+    "stages": 4,
+    "model": "gray_counter"
+  },
+  {
+    "id": "cdc/fifo-pointers",
+    "source": [
+      71
+    ],
+    "unit": "cdc",
+    "file": "cdc-fifo-pointers.json",
+    "stages": 6,
+    "model": "fifo_pointers"
+  },
+  {
+    "id": "ddr/burst",
+    "source": [
+      348
+    ],
+    "unit": "memory",
+    "file": "ddr-burst.json",
+    "stages": 5,
+    "model": "burst"
+  },
+  {
+    "id": "ddr/write-recovery",
+    "source": [
+      336
+    ],
+    "unit": "memory",
+    "file": "ddr-write-recovery.json",
+    "stages": 4,
+    "model": "write_recovery"
+  },
+  {
+    "id": "ddr/turnaround",
+    "source": [
+      345
+    ],
+    "unit": "memory",
+    "file": "ddr-turnaround.json",
+    "stages": 5,
+    "model": "turnaround"
+  },
+  {
+    "id": "ddr/refresh",
+    "source": [
+      341
+    ],
+    "unit": "memory",
+    "file": "ddr-refresh.json",
+    "stages": 5,
+    "model": "refresh"
+  },
+  {
+    "id": "sram/read-first",
+    "source": [
+      315
+    ],
+    "unit": "memory",
+    "file": "sram-read-first.json",
+    "stages": 5,
+    "model": "read_first"
+  },
+  {
+    "id": "fabric/axi-ids",
+    "source": [
+      163
+    ],
+    "unit": "fabric",
+    "file": "fabric-axi-ids.json",
+    "stages": 4,
+    "model": "ordered_reads"
+  },
+  {
+    "id": "fabric/axi-interleave",
+    "source": [
+      164
+    ],
+    "unit": "fabric",
+    "file": "fabric-axi-interleave.json",
+    "stages": 4,
+    "model": "interleaved_reads"
+  },
+  {
+    "id": "fabric/round-robin",
+    "source": [
+      286
+    ],
+    "unit": "fabric",
+    "file": "fabric-round-robin.json",
+    "stages": 5,
+    "model": "beat_arbiter"
+  },
+  {
+    "id": "fabric/packet-lock",
+    "source": [
+      291
+    ],
+    "unit": "fabric",
+    "file": "fabric-packet-lock.json",
+    "stages": 5,
+    "model": "packet_arbiter"
+  },
+  {
+    "id": "serial/spi-frame",
+    "source": [
+      370
+    ],
+    "unit": "serial",
+    "file": "serial-spi-frame.json",
+    "stages": 5,
+    "model": "dac_write"
+  },
+  {
+    "id": "serial/flash-id",
+    "source": [
+      375
+    ],
+    "unit": "serial",
+    "file": "serial-flash-id.json",
+    "stages": 4,
+    "model": "flash_read"
+  },
+  {
+    "id": "serial/uart",
+    "source": [
+      409
+    ],
+    "unit": "serial",
+    "file": "serial-uart.json",
+    "stages": 4,
+    "model": "uart_receive"
+  },
+  {
+    "id": "serial/can-arbitration",
+    "source": [
+      430
+    ],
+    "unit": "serial",
+    "file": "serial-can-arbitration.json",
+    "stages": 5,
+    "model": "can_contest"
+  },
+  {
+    "id": "dma/copy",
+    "source": [
+      496
+    ],
+    "unit": "dma",
+    "file": "dma-copy.json",
+    "stages": 4,
+    "model": "copy_words"
+  },
+  {
+    "id": "dma/completion",
+    "source": [
+      505
+    ],
+    "unit": "dma",
+    "file": "dma-completion.json",
+    "stages": 4,
+    "model": "completion"
+  },
+  {
+    "id": "dma/ring",
+    "source": [
+      736
+    ],
+    "unit": "dma",
+    "file": "dma-ring.json",
+    "stages": 5,
+    "model": "descriptor_ring"
+  },
+  {
+    "id": "dma/noncoherent",
+    "source": [
+      261
+    ],
+    "unit": "dma",
+    "file": "dma-noncoherent.json",
+    "stages": 5,
+    "model": "cache_handoff"
+  },
+  {
+    "id": "cache/mshr",
+    "source": [
+      248
+    ],
+    "unit": "dma",
+    "file": "cache-mshr.json",
+    "stages": 4,
+    "model": "merge_loads"
+  },
+  {
+    "id": "power/power-good",
+    "source": [
+      654
+    ],
+    "unit": "system",
+    "file": "power-power-good.json",
+    "stages": 4,
+    "model": "qualify_supply"
+  },
+  {
+    "id": "power/wake-request",
+    "source": [
+      659
+    ],
+    "unit": "system",
+    "file": "power-wake-request.json",
+    "stages": 4,
+    "model": "wake_controller"
+  },
+  {
+    "id": "logic/clock-gate",
+    "source": [
+      46
+    ],
+    "unit": "system",
+    "file": "logic-clock-gate.json",
+    "stages": 4,
+    "model": "low_phase_gate"
+  },
+  {
+    "id": "logic/skid-buffer",
+    "source": [
+      89
+    ],
+    "unit": "system",
+    "file": "logic-skid-buffer.json",
+    "stages": 5,
+    "model": "skid_slot"
+  },
+  {
+    "id": "iommu/device-directory",
+    "source": [
+      "new"
+    ],
+    "unit": "ioqueue",
+    "file": "iommu-device-directory.json",
+    "stages": 5,
+    "model": "device_directory"
+  },
+  {
+    "id": "iommu/process-directory",
+    "source": [
+      "new"
+    ],
+    "unit": "ioqueue",
+    "file": "iommu-process-directory.json",
+    "stages": 5,
+    "model": "process_directory"
+  },
+  {
+    "id": "iommu/superpage",
+    "source": [
+      "new"
+    ],
+    "unit": "ioqueue",
+    "file": "iommu-superpage.json",
+    "stages": 4,
+    "model": "superpage"
+  },
+  {
+    "id": "iommu/page-split",
+    "source": [
+      "new"
+    ],
+    "unit": "ioqueue",
+    "file": "iommu-page-split.json",
+    "stages": 5,
+    "model": "page_split"
+  },
+  {
+    "id": "iommu/fault-queue",
+    "source": [
+      510
+    ],
+    "unit": "ioqueue",
+    "file": "iommu-fault-queue.json",
+    "stages": 6,
+    "model": "fault_queue"
+  },
+  {
+    "id": "iommu/command-ring",
+    "source": [
+      "new"
+    ],
+    "unit": "vmops",
+    "file": "iommu-command-ring.json",
+    "stages": 4,
+    "model": "command_ring"
+  },
+  {
+    "id": "iommu/selective-invalidation",
+    "source": [
+      "new"
+    ],
+    "unit": "vmops",
+    "file": "iommu-selective-invalidation.json",
+    "stages": 4,
+    "model": "selective_invalidation"
+  },
+  {
+    "id": "iommu/fence",
+    "source": [
+      "new"
+    ],
+    "unit": "vmops",
+    "file": "iommu-fence.json",
+    "stages": 4,
+    "model": "fence_completion"
+  },
+  {
+    "id": "iommu/interrupt-remap",
+    "source": [
+      "new"
+    ],
+    "unit": "vmops",
+    "file": "iommu-interrupt-remap.json",
+    "stages": 4,
+    "model": "interrupt_remap"
+  },
+  {
+    "id": "iommu/nested-permissions",
+    "source": [
+      "new"
+    ],
+    "unit": "vmops",
+    "file": "iommu-nested-permissions.json",
+    "stages": 4,
+    "model": "nested_permissions"
+  },
+  {
+    "id": "pcie/bar-size",
+    "source": [
+      "new"
+    ],
+    "unit": "endpoint",
+    "file": "pcie-bar-size.json",
+    "stages": 4,
+    "model": "size_bar"
+  },
+  {
+    "id": "pcie/bar-window",
+    "source": [
+      "new"
+    ],
+    "unit": "endpoint",
+    "file": "pcie-bar-window.json",
+    "stages": 4,
+    "model": "bar_window"
+  },
+  {
+    "id": "pcie/peer-write",
+    "source": [
+      555
+    ],
+    "unit": "endpoint",
+    "file": "pcie-peer-write.json",
+    "stages": 4,
+    "model": "peer_write"
+  },
+  {
+    "id": "pcie/virtual-function",
+    "source": [
+      551
+    ],
+    "unit": "endpoint",
+    "file": "pcie-virtual-function.json",
+    "stages": 4,
+    "model": "virtual_function"
+  },
+  {
+    "id": "pcie/function-reset",
+    "source": [
+      550
+    ],
+    "unit": "endpoint",
+    "file": "pcie-function-reset.json",
+    "stages": 4,
+    "model": "function_reset"
+  },
+  {
+    "id": "pcie/retrain",
+    "source": [
+      542
+    ],
+    "unit": "ltssm",
+    "file": "pcie-retrain.json",
+    "stages": 5,
+    "model": "retrain"
+  },
+  {
+    "id": "pcie/hot-reset",
+    "source": [
+      543
+    ],
+    "unit": "ltssm",
+    "file": "pcie-hot-reset.json",
+    "stages": 4,
+    "model": "hot_reset"
+  },
+  {
+    "id": "pcie/l0s",
+    "source": [
+      540
+    ],
+    "unit": "ltssm",
+    "file": "pcie-l0s.json",
+    "stages": 5,
+    "model": "l0s"
+  },
+  {
+    "id": "pcie/l1",
+    "source": [
+      541
+    ],
+    "unit": "ltssm",
+    "file": "pcie-l1.json",
+    "stages": 4,
+    "model": "l1"
+  },
+  {
+    "id": "pcie/correctable",
+    "source": [
+      548
+    ],
+    "unit": "ltssm",
+    "file": "pcie-correctable.json",
+    "stages": 4,
+    "model": "correctable"
+  },
+  {
+    "id": "ddr/column-spacing",
+    "source": [
+      343
+    ],
+    "unit": "dram",
+    "file": "ddr-column-spacing.json",
+    "stages": 4,
+    "model": "column_spacing"
+  },
+  {
+    "id": "ddr/auto-precharge",
+    "source": [
+      340
+    ],
+    "unit": "dram",
+    "file": "ddr-auto-precharge.json",
+    "stages": 5,
+    "model": "auto_precharge"
+  },
+  {
+    "id": "ddr/dqs-write",
+    "source": [
+      350
+    ],
+    "unit": "dram",
+    "file": "ddr-dqs-write.json",
+    "stages": 4,
+    "model": "dqs_write"
+  },
+  {
+    "id": "ddr/self-refresh",
+    "source": [
+      355
+    ],
+    "unit": "dram",
+    "file": "ddr-self-refresh.json",
+    "stages": 5,
+    "model": "self_refresh"
+  },
+  {
+    "id": "ddr/queue",
+    "source": [
+      358
+    ],
+    "unit": "dram",
+    "file": "ddr-queue.json",
+    "stages": 5,
+    "model": "ready_queue"
+  },
+  {
+    "id": "sram/byte-enable",
+    "source": [
+      318
+    ],
+    "unit": "array",
+    "file": "sram-byte-enable.json",
+    "stages": 4,
+    "model": "byte_array"
+  },
+  {
+    "id": "sram/dual-port",
+    "source": [
+      319
+    ],
+    "unit": "array",
+    "file": "sram-dual-port.json",
+    "stages": 4,
+    "model": "dual_port"
+  },
+  {
+    "id": "sram/register-bypass",
+    "source": [
+      331
+    ],
+    "unit": "array",
+    "file": "sram-register-bypass.json",
+    "stages": 4,
+    "model": "register_file"
+  },
+  {
+    "id": "sram/cam",
+    "source": [
+      332
+    ],
+    "unit": "array",
+    "file": "sram-cam.json",
+    "stages": 4,
+    "model": "associative"
+  },
+  {
+    "id": "sram/scrub",
+    "source": [
+      360
+    ],
+    "unit": "array",
+    "file": "sram-scrub.json",
+    "stages": 5,
+    "model": "scrub"
+  },
+  {
+    "id": "streams/position-bytes",
+    "source": [
+      198
+    ],
+    "unit": "dataflow",
+    "file": "streams-position-bytes.json",
+    "stages": 4,
+    "model": "positions"
+  },
+  {
+    "id": "streams/routing",
+    "source": [
+      200
+    ],
+    "unit": "dataflow",
+    "file": "streams-routing.json",
+    "stages": 4,
+    "model": "route"
+  },
+  {
+    "id": "streams/id",
+    "source": [
+      201
+    ],
+    "unit": "dataflow",
+    "file": "streams-id.json",
+    "stages": 5,
+    "model": "contexts"
+  },
+  {
+    "id": "streams/width",
+    "source": [
+      209
+    ],
+    "unit": "dataflow",
+    "file": "streams-width.json",
+    "stages": 5,
+    "model": "downsize"
+  },
+  {
+    "id": "streams/rate",
+    "source": [
+      214
+    ],
+    "unit": "dataflow",
+    "file": "streams-rate.json",
+    "stages": 4,
+    "model": "limit"
+  },
+  {
+    "id": "logic/show-ahead",
+    "source": [
+      86
+    ],
+    "unit": "queues",
+    "file": "logic-show-ahead.json",
+    "stages": 5,
+    "model": "show_ahead"
+  },
+  {
+    "id": "logic/elastic-two",
+    "source": [
+      92
+    ],
+    "unit": "queues",
+    "file": "logic-elastic-two.json",
+    "stages": 5,
+    "model": "elastic_pair"
+  },
+  {
+    "id": "logic/packet-fifo",
+    "source": [
+      96
+    ],
+    "unit": "queues",
+    "file": "logic-packet-fifo.json",
+    "stages": 5,
+    "model": "packet_commit"
+  },
+  {
+    "id": "logic/overflow",
+    "source": [
+      97
+    ],
+    "unit": "queues",
+    "file": "logic-overflow.json",
+    "stages": 5,
+    "model": "drop_packet"
+  },
+  {
+    "id": "logic/cut-through",
+    "source": [
+      99
+    ],
+    "unit": "queues",
+    "file": "logic-cut-through.json",
+    "stages": 4,
+    "model": "cut_through"
+  },
+  {
+    "id": "cdc/bundled-data",
+    "source": [
+      65
+    ],
+    "unit": "sync",
+    "file": "cdc-bundled-data.json",
+    "stages": 5,
+    "model": "bundled"
+  },
+  {
+    "id": "cdc/fifo-full",
+    "source": [
+      72
+    ],
+    "unit": "sync",
+    "file": "cdc-fifo-full.json",
+    "stages": 5,
+    "model": "full_flag"
+  },
+  {
+    "id": "cdc/fifo-empty",
+    "source": [
+      73
+    ],
+    "unit": "sync",
+    "file": "cdc-fifo-empty.json",
+    "stages": 4,
+    "model": "empty_flag"
+  },
+  {
+    "id": "cdc/watermark",
+    "source": [
+      74
+    ],
+    "unit": "sync",
+    "file": "cdc-watermark.json",
+    "stages": 5,
+    "model": "watermarks"
+  },
+  {
+    "id": "cdc/related-clock",
+    "source": [
+      77
+    ],
+    "unit": "sync",
+    "file": "cdc-related-clock.json",
+    "stages": 4,
+    "model": "related"
+  },
+  {
+    "id": "fabric/axi-fixed",
+    "source": [
+      155
+    ],
+    "unit": "decoders",
+    "file": "fabric-axi-fixed.json",
+    "stages": 4,
+    "model": "fixed_fifo"
+  },
+  {
+    "id": "fabric/axi-wrap",
+    "source": [
+      156
+    ],
+    "unit": "decoders",
+    "file": "fabric-axi-wrap.json",
+    "stages": 4,
+    "model": "wrap_read"
+  },
+  {
+    "id": "fabric/axi-narrow",
+    "source": [
+      169
+    ],
+    "unit": "decoders",
+    "file": "fabric-axi-narrow.json",
+    "stages": 4,
+    "model": "narrow"
+  },
+  {
+    "id": "fabric/axi-unaligned",
+    "source": [
+      170
+    ],
+    "unit": "decoders",
+    "file": "fabric-axi-unaligned.json",
+    "stages": 4,
+    "model": "unaligned"
+  },
+  {
+    "id": "fabric/axi-boundary",
+    "source": [
+      168
+    ],
+    "unit": "decoders",
+    "file": "fabric-axi-boundary.json",
+    "stages": 4,
+    "model": "split_writes"
+  },
+  {
+    "id": "fabric/axi-writes",
+    "source": [
+      166
+    ],
+    "unit": "switch",
+    "file": "fabric-axi-writes.json",
+    "stages": 4,
+    "model": "writes"
+  },
+  {
+    "id": "fabric/axi-exclusive",
+    "source": [
+      172
+    ],
+    "unit": "switch",
+    "file": "fabric-axi-exclusive.json",
+    "stages": 4,
+    "model": "exclusive"
+  },
+  {
+    "id": "fabric/axi-upsize",
+    "source": [
+      181
+    ],
+    "unit": "switch",
+    "file": "fabric-axi-upsize.json",
+    "stages": 4,
+    "model": "upsize"
+  },
+  {
+    "id": "fabric/axi-downsize",
+    "source": [
+      182
+    ],
+    "unit": "switch",
+    "file": "fabric-axi-downsize.json",
+    "stages": 4,
+    "model": "downsize"
+  },
+  {
+    "id": "fabric/axi-crossbar",
+    "source": [
+      185
+    ],
+    "unit": "switch",
+    "file": "fabric-axi-crossbar.json",
+    "stages": 4,
+    "model": "crossbar"
+  },
+  {
+    "id": "coherence/shared",
+    "source": [
+      262
+    ],
+    "unit": "mesi",
+    "file": "coherence-shared.json",
+    "stages": 4,
+    "model": "shared"
+  },
+  {
+    "id": "coherence/upgrade",
+    "source": [
+      265
+    ],
+    "unit": "mesi",
+    "file": "coherence-upgrade.json",
+    "stages": 4,
+    "model": "upgrade"
+  },
+  {
+    "id": "coherence/intervention",
+    "source": [
+      266
+    ],
+    "unit": "mesi",
+    "file": "coherence-intervention.json",
+    "stages": 4,
+    "model": "intervention"
+  },
+  {
+    "id": "coherence/false-sharing",
+    "source": [
+      270
+    ],
+    "unit": "mesi",
+    "file": "coherence-false-sharing.json",
+    "stages": 4,
+    "model": "false_sharing"
+  },
+  {
+    "id": "coherence/directory",
+    "source": [
+      274
+    ],
+    "unit": "mesi",
+    "file": "coherence-directory.json",
+    "stages": 5,
+    "model": "directory"
+  },
+  {
+    "id": "noc/flits",
+    "source": [
+      296
+    ],
+    "unit": "noc",
+    "file": "noc-flits.json",
+    "stages": 4,
+    "model": "route_packet"
+  },
+  {
+    "id": "noc/virtual-channels",
+    "source": [
+      298
+    ],
+    "unit": "noc",
+    "file": "noc-virtual-channels.json",
+    "stages": 5,
+    "model": "allocate_vcs"
+  },
+  {
+    "id": "noc/vc-credits",
+    "source": [
+      299
+    ],
+    "unit": "noc",
+    "file": "noc-vc-credits.json",
+    "stages": 4,
+    "model": "credit_link"
+  },
+  {
+    "id": "noc/head-of-line",
+    "source": [
+      301
+    ],
+    "unit": "noc",
+    "file": "noc-head-of-line.json",
+    "stages": 4,
+    "model": "compare_queues"
+  },
+  {
+    "id": "noc/wormhole",
+    "source": [
+      302
+    ],
+    "unit": "noc",
+    "file": "noc-wormhole.json",
+    "stages": 4,
+    "model": "wormhole_path"
+  },
+  {
+    "id": "cache/write-allocate",
+    "source": [
+      239
+    ],
+    "unit": "cachecpu",
+    "file": "cache-write-allocate.json",
+    "stages": 4,
+    "model": "allocate"
+  },
+  {
+    "id": "cache/write-through",
+    "source": [
+      240
+    ],
+    "unit": "cachecpu",
+    "file": "cache-write-through.json",
+    "stages": 4,
+    "model": "through"
+  },
+  {
+    "id": "cache/refill",
+    "source": [
+      244
+    ],
+    "unit": "cachecpu",
+    "file": "cache-refill.json",
+    "stages": 5,
+    "model": "refill"
+  },
+  {
+    "id": "cache/nonblocking",
+    "source": [
+      246
+    ],
+    "unit": "cachecpu",
+    "file": "cache-nonblocking.json",
+    "stages": 5,
+    "model": "nonblocking"
+  },
+  {
+    "id": "cache/forward",
+    "source": [
+      249
+    ],
+    "unit": "cachecpu",
+    "file": "cache-forward.json",
+    "stages": 5,
+    "model": "forward"
+  },
+  {
+    "id": "serial/flash-program",
+    "source": [
+      376
+    ],
+    "unit": "spiflash",
+    "file": "serial-flash-program.json",
+    "stages": 5,
+    "model": "page_program"
+  },
+  {
+    "id": "serial/qspi-read",
+    "source": [
+      381
+    ],
+    "unit": "spiflash",
+    "file": "serial-qspi-read.json",
+    "stages": 4,
+    "model": "quad_output"
+  },
+  {
+    "id": "serial/i2c-write",
+    "source": [
+      392
+    ],
+    "unit": "spiflash",
+    "file": "serial-i2c-write.json",
+    "stages": 4,
+    "model": "register_write"
+  },
+  {
+    "id": "serial/i2c-recovery",
+    "source": [
+      398
+    ],
+    "unit": "spiflash",
+    "file": "serial-i2c-recovery.json",
+    "stages": 5,
+    "model": "clear_bus"
+  },
+  {
+    "id": "serial/i2c-ten-bit",
+    "source": [
+      400
+    ],
+    "unit": "spiflash",
+    "file": "serial-i2c-ten-bit.json",
+    "stages": 4,
+    "model": "ten_bit_read"
+  },
+  {
+    "id": "firmware/level",
+    "source": [
+      473
+    ],
+    "unit": "interrupt",
+    "file": "firmware-level.json",
+    "stages": 5,
+    "model": "gateways"
+  },
+  {
+    "id": "firmware/pending",
+    "source": [
+      477
+    ],
+    "unit": "interrupt",
+    "file": "firmware-pending.json",
+    "stages": 4,
+    "model": "device_events"
+  },
+  {
+    "id": "firmware/priority",
+    "source": [
+      479
+    ],
+    "unit": "interrupt",
+    "file": "firmware-priority.json",
+    "stages": 4,
+    "model": "arbitrate"
+  },
+  {
+    "id": "firmware/coalescing",
+    "source": [
+      484
+    ],
+    "unit": "interrupt",
+    "file": "firmware-coalescing.json",
+    "stages": 4,
+    "model": "batch_notifications"
+  },
+  {
+    "id": "firmware/polling",
+    "source": [
+      748
+    ],
+    "unit": "interrupt",
+    "file": "firmware-polling.json",
+    "stages": 4,
+    "model": "observers"
+  },
+  {
+    "id": "iommu/ats-range",
+    "source": [
+      "new"
+    ],
+    "unit": "virtmem",
+    "file": "iommu-ats-range.json",
+    "stages": 5,
+    "model": "_range"
+  },
+  {
+    "id": "iommu/pri-window",
+    "source": [
+      "new"
+    ],
+    "unit": "virtmem",
+    "file": "iommu-pri-window.json",
+    "stages": 5,
+    "model": "_window"
+  },
+  {
+    "id": "iommu/demand-page",
+    "source": [
+      "new"
+    ],
+    "unit": "virtmem",
+    "file": "iommu-demand-page.json",
+    "stages": 4,
+    "model": "_pager"
+  },
+  {
+    "id": "iommu/bare",
+    "source": [
+      "new"
+    ],
+    "unit": "virtmem",
+    "file": "iommu-bare.json",
+    "stages": 4,
+    "model": "_ports"
+  },
+  {
+    "id": "iommu/context-cache",
+    "source": [
+      "new"
+    ],
+    "unit": "virtmem",
+    "file": "iommu-context-cache.json",
+    "stages": 4,
+    "model": "_contexts"
+  },
+  {
+    "id": "pcie/completion-boundary",
+    "source": [
+      "new"
+    ],
+    "unit": "transactions2",
+    "file": "pcie-completion-boundary.json",
+    "stages": 4,
+    "model": "boundary"
+  },
+  {
+    "id": "pcie/tag-namespaces",
+    "source": [
+      "new"
+    ],
+    "unit": "transactions2",
+    "file": "pcie-tag-namespaces.json",
+    "stages": 5,
+    "model": "namespaces"
+  },
+  {
+    "id": "pcie/msi",
+    "source": [
+      546
+    ],
+    "unit": "transactions2",
+    "file": "pcie-msi.json",
+    "stages": 4,
+    "model": "single_msi"
+  },
+  {
+    "id": "pcie/switch-routing",
+    "source": [
+      "new"
+    ],
+    "unit": "transactions2",
+    "file": "pcie-switch-routing.json",
+    "stages": 4,
+    "model": "switch_path"
+  },
+  {
+    "id": "pcie/power-budget",
+    "source": [
+      "new"
+    ],
+    "unit": "transactions2",
+    "file": "pcie-power-budget.json",
+    "stages": 4,
+    "model": "l1_budget"
+  },
+  {
+    "id": "coherence/snoop-filter",
+    "source": [
+      272
+    ],
+    "unit": "coherent",
+    "file": "coherence-snoop-filter.json",
+    "stages": 4,
+    "model": "filter_walk"
+  },
+  {
+    "id": "coherence/read-unique",
+    "source": [
+      278
+    ],
+    "unit": "coherent",
+    "file": "coherence-read-unique.json",
+    "stages": 5,
+    "model": "acquire"
+  },
+  {
+    "id": "coherence/snoop-channels",
+    "source": [
+      280
+    ],
+    "unit": "coherent",
+    "file": "coherence-snoop-channels.json",
+    "stages": 5,
+    "model": "snoop_port"
+  },
+  {
+    "id": "coherence/chi-read",
+    "source": [
+      281
+    ],
+    "unit": "coherent",
+    "file": "coherence-chi-read.json",
+    "stages": 4,
+    "model": "home_read"
+  },
+  {
+    "id": "coherence/chi-retry",
+    "source": [
+      282
+    ],
+    "unit": "coherent",
+    "file": "coherence-chi-retry.json",
+    "stages": 4,
+    "model": "retry_queue"
+  },
+  {
+    "id": "chiplets/cxl-cache",
+    "source": [
+      557
+    ],
+    "unit": "chiplets",
+    "file": "chiplets-cxl-cache.json",
+    "stages": 4,
+    "model": "clean_invalidate"
+  },
+  {
+    "id": "chiplets/cxl-mem",
+    "source": [
+      559
+    ],
+    "unit": "chiplets",
+    "file": "chiplets-cxl-mem.json",
+    "stages": 4,
+    "model": "tagged_reads"
+  },
+  {
+    "id": "chiplets/hdm",
+    "source": [
+      565
+    ],
+    "unit": "chiplets",
+    "file": "chiplets-hdm.json",
+    "stages": 4,
+    "model": "interleaved_memory"
+  },
+  {
+    "id": "chiplets/ucie-flit",
+    "source": [
+      569
+    ],
+    "unit": "chiplets",
+    "file": "chiplets-ucie-flit.json",
+    "stages": 4,
+    "model": "collect_flits"
+  },
+  {
+    "id": "chiplets/ucie-retry",
+    "source": [
+      571
+    ],
+    "unit": "chiplets",
+    "file": "chiplets-ucie-retry.json",
+    "stages": 4,
+    "model": "adapter_replay"
+  },
+  {
+    "id": "boardbus/wishbone-read",
+    "source": [
+      216
+    ],
+    "unit": "boardbus",
+    "file": "boardbus-wishbone-read.json",
+    "stages": 4,
+    "model": "classic_read"
+  },
+  {
+    "id": "boardbus/wishbone-pipeline",
+    "source": [
+      221
+    ],
+    "unit": "boardbus",
+    "file": "boardbus-wishbone-pipeline.json",
+    "stages": 4,
+    "model": "pipelined_reads"
+  },
+  {
+    "id": "boardbus/wishbone-retry",
+    "source": [
+      220
+    ],
+    "unit": "boardbus",
+    "file": "boardbus-wishbone-retry.json",
+    "stages": 5,
+    "model": "classic_retry"
+  },
+  {
+    "id": "boardbus/tilelink-get",
+    "source": [
+      225
+    ],
+    "unit": "boardbus",
+    "file": "boardbus-tilelink-get.json",
+    "stages": 4,
+    "model": "get_word"
+  },
+  {
+    "id": "boardbus/tilelink-put",
+    "source": [
+      226
+    ],
+    "unit": "boardbus",
+    "file": "boardbus-tilelink-put.json",
+    "stages": 4,
+    "model": "put_word"
+  },
+  {
+    "id": "networking/mac-frame",
+    "source": [
+      581
+    ],
+    "unit": "network",
+    "file": "networking-mac-frame.json",
+    "stages": 4,
+    "model": "frame_builder"
+  },
+  {
+    "id": "networking/pause",
+    "source": [
+      584
+    ],
+    "unit": "network",
+    "file": "networking-pause.json",
+    "stages": 4,
+    "model": "pause_scheduler"
+  },
+  {
+    "id": "networking/mii",
+    "source": [
+      587
+    ],
+    "unit": "network",
+    "file": "networking-mii.json",
+    "stages": 4,
+    "model": "mii_receiver"
+  },
+  {
+    "id": "networking/rgmii",
+    "source": [
+      589
+    ],
+    "unit": "network",
+    "file": "networking-rgmii.json",
+    "stages": 4,
+    "model": "rgmii_receiver"
+  },
+  {
+    "id": "networking/xgmii",
+    "source": [
+      591
+    ],
+    "unit": "network",
+    "file": "networking-xgmii.json",
+    "stages": 4,
+    "model": "xgmii_monitor"
+  },
+  {
+    "id": "media/line",
+    "source": [
+      641
+    ],
+    "unit": "media",
+    "file": "media-line.json",
+    "stages": 5,
+    "model": "raster"
+  },
+  {
+    "id": "media/exposure",
+    "source": [
+      645
+    ],
+    "unit": "media",
+    "file": "media-exposure.json",
+    "stages": 5,
+    "model": "shutter"
+  },
+  {
+    "id": "media/short-packet",
+    "source": [
+      631
+    ],
+    "unit": "media",
+    "file": "media-short-packet.json",
+    "stages": 4,
+    "model": "short_headers"
+  },
+  {
+    "id": "media/long-packet",
+    "source": [
+      632
+    ],
+    "unit": "media",
+    "file": "media-long-packet.json",
+    "stages": 4,
+    "model": "raw10"
+  },
+  {
+    "id": "media/virtual-channel",
+    "source": [
+      635
+    ],
+    "unit": "media",
+    "file": "media-virtual-channel.json",
+    "stages": 4,
+    "model": "demux"
+  },
+  {
+    "id": "usb/reset",
+    "source": [
+      607
+    ],
+    "unit": "usb",
+    "file": "usb-reset.json",
+    "stages": 4,
+    "model": "port_reset"
+  },
+  {
+    "id": "usb/control",
+    "source": [
+      610
+    ],
+    "unit": "usb",
+    "file": "usb-control.json",
+    "stages": 3,
+    "model": "control_read"
+  },
+  {
+    "id": "usb/bulk-out",
+    "source": [
+      611
+    ],
+    "unit": "usb",
+    "file": "usb-bulk-out.json",
+    "stages": 3,
+    "model": "bulk_out"
+  },
+  {
+    "id": "usb/interrupt",
+    "source": [
+      613
+    ],
+    "unit": "usb",
+    "file": "usb-interrupt.json",
+    "stages": 4,
+    "model": "interrupt_in"
+  },
+  {
+    "id": "usb/isochronous",
+    "source": [
+      614
+    ],
+    "unit": "usb",
+    "file": "usb-isochronous.json",
+    "stages": 4,
+    "model": "iso_out"
+  },
+  {
+    "id": "serial/uart-parity",
+    "source": [
+      411
+    ],
+    "unit": "can",
+    "file": "serial-uart-parity.json",
+    "stages": 4,
+    "model": "receive_even"
+  },
+  {
+    "id": "serial/oversample",
+    "source": [
+      416
+    ],
+    "unit": "can",
+    "file": "serial-oversample.json",
+    "stages": 3,
+    "model": "vote_three"
+  },
+  {
+    "id": "serial/flow-control",
+    "source": [
+      419
+    ],
+    "unit": "can",
+    "file": "serial-flow-control.json",
+    "stages": 4,
+    "model": "cts_transmitter"
+  },
+  {
+    "id": "serial/can-stuff",
+    "source": [
+      435
+    ],
+    "unit": "can",
+    "file": "serial-can-stuff.json",
+    "stages": 4,
+    "model": "stuff_and_recover"
+  },
+  {
+    "id": "serial/can-fd",
+    "source": [
+      444
+    ],
+    "unit": "can",
+    "file": "serial-can-fd.json",
+    "stages": 5,
+    "model": "fd_timing"
+  },
+  {
+    "id": "peripherals/timer",
+    "source": [
+      486
+    ],
+    "unit": "peripherals",
+    "file": "peripherals-timer.json",
+    "stages": 4,
+    "model": "timer"
+  },
+  {
+    "id": "peripherals/watchdog",
+    "source": [
+      487
+    ],
+    "unit": "peripherals",
+    "file": "peripherals-watchdog.json",
+    "stages": 4,
+    "model": "watchdog"
+  },
+  {
+    "id": "peripherals/pwm",
+    "source": [
+      488
+    ],
+    "unit": "peripherals",
+    "file": "peripherals-pwm.json",
+    "stages": 4,
+    "model": "pwm"
+  },
+  {
+    "id": "peripherals/capture",
+    "source": [
+      490
+    ],
+    "unit": "peripherals",
+    "file": "peripherals-capture.json",
+    "stages": 4,
+    "model": "capture"
+  },
+  {
+    "id": "peripherals/encoder",
+    "source": [
+      494
+    ],
+    "unit": "peripherals",
+    "file": "peripherals-encoder.json",
+    "stages": 4,
+    "model": "encoder"
+  },
+  {
+    "id": "power/frequency",
+    "source": [
+      656
+    ],
+    "unit": "control",
+    "file": "power-frequency.json",
+    "stages": 4,
+    "model": "dvfs"
+  },
+  {
+    "id": "power/dependency",
+    "source": [
+      662
+    ],
+    "unit": "control",
+    "file": "power-dependency.json",
+    "stages": 4,
+    "model": "domains"
+  },
+  {
+    "id": "power/thermal",
+    "source": [
+      668
+    ],
+    "unit": "control",
+    "file": "power-thermal.json",
+    "stages": 4,
+    "model": "thermal"
+  },
+  {
+    "id": "power/brownout",
+    "source": [
+      667
+    ],
+    "unit": "control",
+    "file": "power-brownout.json",
+    "stages": 4,
+    "model": "brownout"
+  },
+  {
+    "id": "power/always-on",
+    "source": [
+      661
+    ],
+    "unit": "control",
+    "file": "power-always-on.json",
+    "stages": 5,
+    "model": "handoff"
+  },
+  {
+    "id": "logic/pipeline",
+    "source": [
+      12
+    ],
+    "unit": "logic2",
+    "file": "logic-pipeline.json",
+    "stages": 4,
+    "model": "pipeline"
+  },
+  {
+    "id": "logic/fsm",
+    "source": [
+      30
+    ],
+    "unit": "logic2",
+    "file": "logic-fsm.json",
+    "stages": 4,
+    "model": "one_hot"
+  },
+  {
+    "id": "logic/moore-mealy",
+    "source": [
+      32
+    ],
+    "unit": "logic2",
+    "file": "logic-moore-mealy.json",
+    "stages": 4,
+    "model": "edge_detector"
+  },
+  {
+    "id": "logic/reorder",
+    "source": [
+      100
+    ],
+    "unit": "logic2",
+    "file": "logic-reorder.json",
+    "stages": 4,
+    "model": "reorder"
+  },
+  {
+    "id": "logic/clock-mux",
+    "source": [
+      45
+    ],
+    "unit": "logic2",
+    "file": "logic-clock-mux.json",
+    "stages": 4,
+    "model": "clock_mux"
+  },
+  {
+    "id": "firmware/start",
+    "source": [
+      727
+    ],
+    "unit": "firmware2",
+    "file": "firmware-start.json",
+    "stages": 5,
+    "model": "start"
+  },
+  {
+    "id": "firmware/set-clear",
+    "source": [
+      732
+    ],
+    "unit": "firmware2",
+    "file": "firmware-set-clear.json",
+    "stages": 4,
+    "model": "set_clear"
+  },
+  {
+    "id": "firmware/mailbox",
+    "source": [
+      734
+    ],
+    "unit": "firmware2",
+    "file": "firmware-mailbox.json",
+    "stages": 4,
+    "model": "mailbox"
+  },
+  {
+    "id": "firmware/timeout",
+    "source": [
+      739
+    ],
+    "unit": "firmware2",
+    "file": "firmware-timeout.json",
+    "stages": 4,
+    "model": "timeout"
+  },
+  {
+    "id": "firmware/clock-enable",
+    "source": [
+      743
+    ],
+    "unit": "firmware2",
+    "file": "firmware-clock-enable.json",
+    "stages": 4,
+    "model": "clock_enable"
+  },
+  {
+    "id": "dma/peripheral",
+    "source": [
+      497
+    ],
+    "unit": "dma2",
+    "file": "dma-peripheral.json",
+    "stages": 4,
+    "model": "peripheral"
+  },
+  {
+    "id": "dma/scatter-gather",
+    "source": [
+      502
+    ],
+    "unit": "dma2",
+    "file": "dma-scatter-gather.json",
+    "stages": 4,
+    "model": "gather"
+  },
+  {
+    "id": "dma/burst",
+    "source": [
+      503
+    ],
+    "unit": "dma2",
+    "file": "dma-burst.json",
+    "stages": 4,
+    "model": "burst"
+  },
+  {
+    "id": "dma/pause",
+    "source": [
+      512
+    ],
+    "unit": "dma2",
+    "file": "dma-pause.json",
+    "stages": 5,
+    "model": "pause"
+  },
+  {
+    "id": "dma/coherent",
+    "source": [
+      260
+    ],
+    "unit": "dma2",
+    "file": "dma-coherent.json",
+    "stages": 4,
+    "model": "coherent"
+  }
+]

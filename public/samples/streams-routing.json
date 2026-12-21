@@ -1,0 +1,67 @@
+{
+  "head": {
+    "text": "AXI-Stream: route TREADY back from the selected port",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPPP"
+    },
+    {
+      "name": "TVALID",
+      "wave": "1111111"
+    },
+    {
+      "name": "TDEST",
+      "wave": "1111100"
+    },
+    {
+      "name": "TDATA",
+      "wave": "6.8..2.",
+      "data": [
+        "A0",
+        "A1",
+        "B0"
+      ]
+    },
+    {
+      "name": "TLAST",
+      "wave": "0011111"
+    },
+    {
+      "name": "ready0",
+      "wave": "1011101"
+    },
+    {
+      "name": "ready1",
+      "wave": "0100111"
+    },
+    {
+      "name": "valid0",
+      "wave": "0000011"
+    },
+    {
+      "name": "valid1",
+      "wave": "1111100"
+    },
+    {
+      "name": "TREADY",
+      "wave": "0100101"
+    },
+    {
+      "name": "closed",
+      "wave": "xxxx6x8",
+      "data": [
+        "1:A0A1",
+        "0:B0"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each left ACLK rise samples both sides of the route together. closed records a completed packet just after that edge."
+  }
+}

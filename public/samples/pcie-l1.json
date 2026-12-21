@@ -1,0 +1,67 @@
+{
+  "head": {
+    "text": "PCIe ASPM L1: drain, negotiate, then idle both ways",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "Seek L1",
+      "wave": "010......."
+    },
+    {
+      "name": "Ack due",
+      "wave": "0.10......"
+    },
+    {
+      "name": "Dwell",
+      "wave": "0........1"
+    },
+    {
+      "name": "EP to RP",
+      "wave": "6..8256...",
+      "data": [
+        "Idle",
+        "Req",
+        "Req",
+        "EIOS",
+        "EI"
+      ]
+    },
+    {
+      "name": "RP to EP",
+      "wave": "6.8256825.",
+      "data": [
+        "Idle",
+        "Ack",
+        "Idle",
+        "PMack",
+        "PMack",
+        "PMack",
+        "EIOS",
+        "EI"
+      ]
+    },
+    {
+      "name": "Unacked",
+      "wave": "1.0......."
+    },
+    {
+      "name": "EP stop",
+      "wave": "01........"
+    },
+    {
+      "name": "RP stop",
+      "wave": "0..1......"
+    },
+    {
+      "name": "L1 idle",
+      "wave": "0........1"
+    }
+  ],
+  "foot": {
+    "text": "Ordered event windows, not cycles. Decide and schedule first; each receiver updates after the shown activity. Dwell marks completed entry time."
+  }
+}

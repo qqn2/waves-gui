@@ -1,0 +1,109 @@
+{
+  "head": {
+    "text": "DDR3 READ with auto-precharge: when is the bank free?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "CK",
+      "wave": "PPPPPPPPPPPPPPPPP"
+    },
+    {
+      "name": "CMD",
+      "wave": "68...25.........6",
+      "data": [
+        "ACT",
+        "NOP",
+        "READ",
+        "NOP",
+        "ACT"
+      ]
+    },
+    {
+      "name": "Addr",
+      "wave": "6xxxx8xxxxxxxxxx2",
+      "data": [
+        "R3",
+        "C8",
+        "R7"
+      ]
+    },
+    {
+      "name": "Read AP",
+      "wave": "xxxxx1xxxxxxxxxxx"
+    },
+    {
+      "name": "RAS left",
+      "wave": "68256825682xxxxx5",
+      "data": [
+        "11",
+        "10",
+        "9",
+        "8",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1",
+        "11"
+      ]
+    },
+    {
+      "name": "RTP left",
+      "wave": "xxxxx68256.xxxxxx",
+      "data": [
+        "4",
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "AP armed",
+      "wave": "00000111111000000"
+    },
+    {
+      "name": "Bank",
+      "wave": "6..........8....2",
+      "data": [
+        "R3",
+        "PRE",
+        "R7"
+      ]
+    },
+    {
+      "name": "RP left",
+      "wave": "xxxxxxxxxxx68256x",
+      "data": [
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    },
+    {
+      "name": "ACT OK",
+      "wave": "10000000000000001"
+    },
+    {
+      "name": "DQ pair",
+      "wave": "xxxxxxxxxxx6825xx",
+      "data": [
+        "08/09",
+        "0A/0B",
+        "0C/0D",
+        "0E/0F"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "At each left CK rise, expire timers, test ACT OK, then sample CMD. Bank and counters show the result; DQ spans the CK."
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "head": {
+    "text": "DMA copy: three words and a stalled write",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "clk",
+      "wave": "PPPPPPPPPPP"
+    },
+    {
+      "name": "Read",
+      "wave": "6xx8xxx2xxx",
+      "data": [
+        "0x100",
+        "0x104",
+        "0x108"
+      ]
+    },
+    {
+      "name": "Return",
+      "wave": "x6xx8xxx2xx",
+      "data": [
+        "11223344",
+        "55667788",
+        "99AABBCC"
+      ]
+    },
+    {
+      "name": "Write",
+      "wave": "xx6xx8.xx2x",
+      "data": [
+        "0x200",
+        "0x204",
+        "0x208"
+      ]
+    },
+    {
+      "name": "Word",
+      "wave": "xx6xx8.xx2x",
+      "data": [
+        "11223344",
+        "55667788",
+        "99AABBCC"
+      ]
+    },
+    {
+      "name": "Ready",
+      "wave": "11111011111"
+    },
+    {
+      "name": "Store",
+      "wave": "00100010010"
+    },
+    {
+      "name": "Left",
+      "wave": "6.8...2..5.",
+      "data": [
+        "3",
+        "2",
+        "1",
+        "0"
+      ]
+    },
+    {
+      "name": "State",
+      "wave": "68256.8256.",
+      "data": [
+        "WAIT",
+        "HOLD",
+        "READ",
+        "WAIT",
+        "HOLD",
+        "READ",
+        "WAIT",
+        "HOLD",
+        "IDLE"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Transactions are sampled at each left rising edge. Left and State show the result just after that edge."
+  }
+}

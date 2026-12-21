@@ -1,0 +1,13 @@
+{
+  "signal": [
+    { "name": "C_SCL_low", "wave": "0.1.0.....1.0.1." },
+    { "name": "T_SCL_low", "wave": "0..1....0......." },
+    { "name": "SCL", "wave": "1.0.....1.0.1.0." },
+    { "name": "C_SDA_low", "wave": "0..........1...." },
+    { "name": "T_SDA_low", "wave": "1..0............" },
+    { "name": "SDA", "wave": "0..1.......0...." }
+  ],
+  "config": { "hscale": 1 },
+  "head": { "text": "I²C clock stretching: from ACK to the next two write bits", "tick": 0 },
+  "foot": { "text": "On _low lanes, 1 pulls down and 0 releases. C releases SCL at step 4; the line rises at step 8." }
+}

@@ -1,3 +1,4 @@
+import { paths, type LearningPath } from '../sampleLibrary/paths';
 import { useStore } from '../shared/store';
 import { parseSampleSource } from './sampleSource';
 import { currentFileSession, forgetCurrentFileHandle } from './FileOperations';
@@ -28,26 +29,6 @@ export type SampleDiagram = SampleLeaf;
  * file paths stay under public/samples/ until assets are reorganized on disk.
  */
 export const SAMPLE_LIBRARY: SampleTreeNode[] = [
-  {
-    kind: 'folder',
-    label: 'Fundamentals',
-    children: [
-      {
-        kind: 'sample',
-        id: 'general/ready-valid',
-        title: 'Ready/valid: a packet under pressure',
-        description: 'Follow a four-beat packet through a source bubble, receiver stalls, and a held final marker',
-        file: 'ready-valid-pipeline.json',
-      },
-      {
-        kind: 'sample',
-        id: 'general/synchronous-fifo',
-        title: 'FIFO: fill, stall, and drain',
-        description: 'Track a two-entry FIFO through full backpressure and simultaneous enqueue/dequeue',
-        file: 'synchronous-fifo.json',
-      },
-    ],
-  },
   {
     kind: 'folder',
     label: 'AMBA',
@@ -105,6 +86,27 @@ export const SAMPLE_LIBRARY: SampleTreeNode[] = [
             description: 'Complete a write with PREADY and report its error through PSLVERR',
             file: 'amba-apb-error.json',
           },
+          {
+            kind: 'sample',
+            id: 'amba/apb/write-strobes',
+            title: 'Partial write with byte strobes',
+            description: 'Apply PSTRB to update selected byte lanes without changing their neighbours',
+            file: 'amba-apb-write-strobes.json',
+          },
+          {
+            kind: 'sample',
+            id: 'amba/apb/clear-flags',
+            title: 'Write one to clear status flags',
+            description: 'Separate peripheral W1C behaviour from bus completion',
+            file: 'amba-apb-clear-flags.json',
+          },
+          {
+            kind: 'sample',
+            id: 'amba/apb/target-switch',
+            title: 'Switch targets without an idle cycle',
+            description: 'Hold the first select through a wait, then give the next peripheral its own SETUP',
+            file: 'amba-apb-target-switch.json',
+          },
         ],
       },
       {
@@ -153,6 +155,13 @@ export const SAMPLE_LIBRARY: SampleTreeNode[] = [
             description: 'Track four words across a wrap boundary and a first-beat wait',
             file: 'amba-ahb-wrap4.json',
           },
+          {
+            kind: 'sample',
+            id: 'amba/ahb/pipeline-stall',
+            title: 'Pipeline stall: match address and data',
+            description: 'Track the next request while a previous data phase waits',
+            file: 'amba-ahb-pipeline-stall.json',
+          },
         ],
       },
       {
@@ -173,10 +182,99 @@ export const SAMPLE_LIBRARY: SampleTreeNode[] = [
             description: 'Four data beats, independent AW/W handshakes, byte strobes, and one final response',
             file: 'amba-axi-write.json',
           },
+          {
+            kind: 'sample',
+            id: 'amba/axi/data-first',
+            title: 'Single transfer: W before AW',
+            description: 'Separate the data handshake from the address and response on a single write',
+            file: 'amba-axi-data-first.json',
+          },
+          {
+            kind: 'sample',
+            id: 'amba/axi/delayed-response',
+            title: 'Delayed error response',
+            description: 'Follow a SLVERR through B channel backpressure after a completed write request',
+            file: 'amba-axi-delayed-response.json',
+          },
+          {
+            kind: 'sample',
+            id: 'amba/axi/held-address',
+            title: 'Address stability under backpressure',
+            description: 'Find a hidden AWADDR fault that counting handshakes would miss',
+            file: 'amba-axi-held-address.json',
+          },
+          {
+            kind: 'sample',
+            id: 'amba/axi/outstanding-reads',
+            title: 'Two outstanding AXI4-Lite reads',
+            description: 'Track two accepted addresses, a stalled response and in-order retirement without transaction IDs',
+            file: 'amba-axi-outstanding-reads.json',
+          },
         ],
       },
     ],
   },
+  {
+    kind: 'folder',
+    label: 'Fundamentals',
+    children: [
+      {
+        kind: 'sample',
+        id: 'general/ready-valid',
+        title: 'Ready/valid: a packet under pressure',
+        description: 'Follow a four-beat packet through a source bubble, receiver stalls, and a held final marker',
+        file: 'ready-valid-pipeline.json',
+      },
+      {
+        kind: 'sample',
+        id: 'general/synchronous-fifo',
+        title: 'FIFO: fill, stall, and drain',
+        description: 'Track a two-entry FIFO through full backpressure and simultaneous enqueue/dequeue',
+        file: 'synchronous-fifo.json',
+      },
+      {
+        kind: 'sample',
+        id: 'general/clock-enable',
+        title: 'Clock enable: reset wins',
+        description: 'Predict which value the register keeps when enable and reset compete',
+        file: 'clock-enable.json',
+      },
+      {
+        kind: 'sample',
+        id: 'general/edge-detector',
+        title: 'Edge detector: one pulse per rise',
+        description: 'Distinguish a sampled transition from a sustained high level',
+        file: 'edge-detector.json',
+      },
+      {
+        kind: 'sample',
+        id: 'general/elastic-buffer',
+        title: 'Elastic buffer: drain and refill',
+        description: 'Replace a pending beat on the same edge that accepts it downstream',
+        file: 'elastic-buffer.json',
+      },
+      {
+        kind: 'sample',
+        id: 'general/credit-recovery',
+        title: 'Credit recovery: when can I send again?',
+        description: 'Spend the last credit and distinguish its return from permission to send the pending word',
+        file: 'credit-recovery.json',
+      },
+      {
+        kind: 'sample',
+        id: 'general/pipeline-flush',
+        title: 'Pipeline flush: which writes survive?',
+        description: 'Distinguish holding a stalled instruction from killing a younger wrong-path operation',
+        file: 'pipeline-flush.json',
+      },
+    ],
+  },
+  ...paths.map(({ id, label, lessons }: LearningPath): SampleFolder => ({
+    kind: 'folder', label,
+    children: lessons.map(([slug, title, description]): SampleLeaf => ({
+      kind: 'sample', id: `${id}/${slug}`, title, description, file: `${id}-${slug}.json`,
+    })),
+  })),
   {
     kind: 'folder',
     label: 'Undulate',

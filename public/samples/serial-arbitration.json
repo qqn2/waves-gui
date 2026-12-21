@@ -1,0 +1,14 @@
+{
+  "signal": [
+    { "name": "A_SCL_low", "wave": "0.1.0.1.0.1.0.1.0.1." },
+    { "name": "B_SCL_low", "wave": "0.1.0.1.0.1.0......." },
+    { "name": "SCL", "wave": "1.0.1.0.1.0.1.0.1.0." },
+    { "name": "A_SDA_low", "wave": "01.0...1.......0...1" },
+    { "name": "B_SDA_low", "wave": "01.0...1...0........" },
+    { "name": "SDA", "wave": "10.1...0.......1...0" },
+    { "name": "B_lost", "wave": "0...........1......." }
+  ],
+  "config": { "hscale": 1 },
+  "head": { "text": "I²C arbitration: simultaneous START and the first four address bits", "tick": 0 },
+  "foot": { "text": "On _low lanes, 1 pulls down and 0 releases. A: 0x48, B: 0x50. Read SDA while SCL is high." }
+}

@@ -1,0 +1,78 @@
+{
+  "head": {
+    "text": "CDC: finish a four-phase request and acknowledge",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "edge",
+      "wave": "682568256825682568",
+      "data": [
+        "D",
+        "S",
+        "D",
+        "D",
+        "S",
+        "D",
+        "S",
+        "D",
+        "S",
+        "S",
+        "D",
+        "S",
+        "D",
+        "D",
+        "S",
+        "S",
+        "D",
+        "S"
+      ]
+    },
+    {
+      "name": "offer",
+      "wave": "010.....1........."
+    },
+    {
+      "name": "admit",
+      "wave": "010..............1"
+    },
+    {
+      "name": "ready",
+      "wave": "10.............1.0"
+    },
+    {
+      "name": "req",
+      "wave": "01.......0.......1"
+    },
+    {
+      "name": "req1",
+      "wave": "0.1.......0......."
+    },
+    {
+      "name": "req2",
+      "wave": "0..1........0....."
+    },
+    {
+      "name": "act",
+      "wave": "0....10..........."
+    },
+    {
+      "name": "ack",
+      "wave": "0....1.......0...."
+    },
+    {
+      "name": "ack1",
+      "wave": "0.....1.......0..."
+    },
+    {
+      "name": "ack2",
+      "wave": "0.......1......0.."
+    }
+  ],
+  "foot": {
+    "text": "One rise per position. Offer is sampled before it; admit and act mark that edge. State is post-edge."
+  }
+}

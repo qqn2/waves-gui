@@ -1,0 +1,112 @@
+{
+  "head": {
+    "text": "CSI-2 virtual channels: close one frame while another runs",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "Data ID",
+      "wave": "68256825",
+      "data": [
+        "00",
+        "40",
+        "2A",
+        "6A",
+        "2A",
+        "01",
+        "6A",
+        "41"
+      ]
+    },
+    {
+      "name": "Field16",
+      "wave": "68256825",
+      "data": [
+        "17",
+        "29",
+        "4",
+        "4",
+        "4",
+        "17",
+        "4",
+        "29"
+      ]
+    },
+    {
+      "name": "VC",
+      "wave": "68256825",
+      "data": [
+        "0",
+        "1",
+        "0",
+        "1",
+        "0",
+        "0",
+        "1",
+        "1"
+      ]
+    },
+    {
+      "name": "DT",
+      "wave": "68256825",
+      "data": [
+        "00/FS",
+        "00/FS",
+        "2A/RAW8",
+        "2A/RAW8",
+        "2A/RAW8",
+        "01/FE",
+        "2A/RAW8",
+        "01/FE"
+      ]
+    },
+    {
+      "name": "Frame 0",
+      "wave": "6....xxx",
+      "data": [
+        "17"
+      ]
+    },
+    {
+      "name": "Frame 1",
+      "wave": "x6.....x",
+      "data": [
+        "29"
+      ]
+    },
+    {
+      "name": "Lines 0",
+      "wave": "6.8.2...",
+      "data": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "Lines 1",
+      "wave": "6..8..2.",
+      "data": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    {
+      "name": "Write",
+      "wave": "xx682x5x",
+      "data": [
+        "1000",
+        "2000",
+        "1004",
+        "2004"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Each position is one complete accepted packet. State and write destination reflect that packet at completion; equal widths do not imply equal transfer times."
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "head": {
+    "text": "Dual-clock FIFO: does the eighth write fit?",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 3
+  },
+  "signal": [
+    {
+      "name": "wclk",
+      "wave": "PPPPPPPPPPPPP"
+    },
+    {
+      "name": "wr_en",
+      "wave": "01..........."
+    },
+    {
+      "name": "wdata",
+      "wave": "x682568256...",
+      "data": [
+        "A0",
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "B0"
+      ]
+    },
+    {
+      "name": "full_in",
+      "wave": "0........1..0"
+    },
+    {
+      "name": "wbin_in",
+      "wave": "6.82568256...",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    },
+    {
+      "name": "wgray_in",
+      "wave": "6.82568256...",
+      "data": [
+        "0",
+        "1",
+        "3",
+        "2",
+        "6",
+        "7",
+        "5",
+        "4",
+        "C"
+      ]
+    },
+    {
+      "name": "rgray",
+      "wave": "6........8...",
+      "data": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "rg_sync",
+      "wave": "6..........8.",
+      "data": [
+        "0",
+        "1"
+      ]
+    },
+    {
+      "name": "store",
+      "wave": "x68256825x..6",
+      "data": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "0"
+      ]
+    },
+    {
+      "name": "wg_next",
+      "wave": "682568256...8",
+      "data": [
+        "0",
+        "1",
+        "3",
+        "2",
+        "6",
+        "7",
+        "5",
+        "4",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "name": "full_out",
+      "wave": "0.......1..01"
+    }
+  ],
+  "foot": {
+    "text": "Each left rise samples inputs, old pointers and wg_next. Store marks that rise; full_out is post-edge."
+  }
+}

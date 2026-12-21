@@ -1,0 +1,90 @@
+{
+  "head": {
+    "text": "AXI-Stream: keep the position, not the byte value",
+    "tick": 0
+  },
+  "config": {
+    "hscale": 4
+  },
+  "signal": [
+    {
+      "name": "ACLK",
+      "wave": "PPPPPP"
+    },
+    {
+      "name": "TVALID",
+      "wave": "111111"
+    },
+    {
+      "name": "TREADY",
+      "wave": "100111"
+    },
+    {
+      "name": "TDATA",
+      "wave": "68..25",
+      "data": [
+        "33EEAA11",
+        "6655BB44",
+        "CCCC8877",
+        "FFFF22CC"
+      ]
+    },
+    {
+      "name": "TKEEP",
+      "wave": "68..25",
+      "data": [
+        "1011",
+        "1101",
+        "0011",
+        "0011"
+      ]
+    },
+    {
+      "name": "TSTRB",
+      "wave": "68..25",
+      "data": [
+        "1001",
+        "0101",
+        "0011",
+        "0010"
+      ]
+    },
+    {
+      "name": "TLAST",
+      "wave": "000011"
+    },
+    {
+      "name": "append",
+      "wave": "6xx825",
+      "data": [
+        "11:P:33",
+        "44:55:P",
+        "77:88",
+        "P:22"
+      ]
+    },
+    {
+      "name": "span",
+      "wave": "6..825",
+      "data": [
+        "3",
+        "6",
+        "8",
+        "2"
+      ]
+    },
+    {
+      "name": "values",
+      "wave": "6..825",
+      "data": [
+        "2",
+        "4",
+        "6",
+        "1"
+      ]
+    }
+  ],
+  "foot": {
+    "text": "Sample the bus at each left ACLK rise. append, span and values include that transfer, before clearing a finished packet."
+  }
+}
