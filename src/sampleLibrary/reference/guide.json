@@ -7746,7 +7746,7 @@
     "timeUnit": "position",
     "timingNote": "Each turn queues a word or transfers a decoded packet. Apply the LCRC fault on receipt; retry, next sequence and status are post-event.",
     "exercise": {
-      "question": "Change only Bad TLP Mask[6] to one before the fault. Which of the status bit, Nak, ERR_COR and payload delivery change?",
+      "question": "Change only Bad TLP Mask[6] to one before the fault. How does this affect the Bad TLP bit in AER Correctable Error Status (AER CES), Nak, ERR_COR and payload delivery?",
       "answer": "Only ERR_COR is suppressed. The endpoint still records 0x40 and sends Nak FFE. Replay of FFF still delivers 0xA5 once. Masking the error Message does not turn off link integrity checks."
     }
   },
@@ -7869,7 +7869,7 @@
         "start": 5,
         "end": 9,
         "title": "Ask for a close, not an idle bank",
-        "description": "READ at C5 samples A10 high. That arms auto-precharge and starts the four-clock read delay. R3 is still active and has six clocks left on its own timer.",
+        "description": "READ at C5 samples A10 high. That arms auto-precharge and starts the four-clock minimum from READ to precharge eligibility (tRTP). R3 is still active and has six clocks left on its own timer.",
         "signals": [
           "CMD",
           "Read AP",
@@ -9135,7 +9135,7 @@
   },
   "streams/id": {
     "protocol": "Streams",
-    "summary": "Track two packets at one TDEST without letting a TLAST from one stream close the other stream’s packet.",
+    "summary": "Track four packets on two interleaved streams that share a destination. Watch which packet each accepted TLAST closes.",
     "modelNote": "The receiver supports two interleaved streams, both initially empty. TDEST stays 3; TID is 2 or 5. Each transfer carries one data byte. This is not the continuous-packets profile. An x in the receiver log means empty or no completion.",
     "reference": {
       "label": "Arm IHI 0051B · AXI-Stream · §§2.6–2.7 and 4.1 · stream identity, packets and transfer interleaving",
@@ -9708,7 +9708,7 @@
         "start": 8,
         "end": 11,
         "title": "Drain in order",
-        "description": "C8 delivers A1 and moves A2 forward without a refill. C9 delivers A2, taking used from one to zero. C10 has a ready receiver but no third transfer.",
+        "description": "C8 delivers A1 and moves A2 forward without a refill. C9 delivers A2, taking used from one to zero. The receiver is ready at C10, but all three words have already left.",
         "signals": [
           "out_valid",
           "out_ready",
@@ -10178,7 +10178,7 @@
         "start": 3,
         "end": 8,
         "title": "Wait for a usable enable",
-        "description": "D4.75 puts 1 in v2. The data register sampled the previous 0 on that same rise, so dst_q still reads 00. The sender keeps A5 in place while the enable propagates.",
+        "description": "At D4.75 the old v2 is low, so take stays low and dst_q holds 00. The rise sets v2 high. The sender holds A5 for capture at D5.75.",
         "signals": [
           "edge",
           "data",
@@ -18564,7 +18564,13 @@
     "exercise": {
       "question": "Keep the high bytes but replace the shared low byte with 0x1B. What do pixels 0 and 3 become, and does the footer move?",
       "answer": "0x1B gives low pairs 3, 2, 1, 0 in pixel order. P0 becomes 0x043 and P3 becomes 0x100. WC remains five, so the footer still starts at position 9. A transmitter would compute the CRC over the new payload."
-    }
+    },
+    "additionalReferences": [
+      {
+        "label": "Linux V4L2 · 10-bit packed Bayer formats · RAW10 byte order",
+        "url": "https://docs.kernel.org/userspace-api/media/v4l/pixfmt-srggb10p.html"
+      }
+    ]
   },
   "media/virtual-channel": {
     "protocol": "Display & camera",

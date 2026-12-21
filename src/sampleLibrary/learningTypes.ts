@@ -7,6 +7,11 @@ export interface LessonStage {
   signals: string[];
 }
 
+interface LessonReference {
+  label: string;
+  url: string;
+}
+
 export interface SampleLearningNotes {
   protocol: 'APB' | 'AHB' | 'AXI' | 'Fundamentals' | 'Undulate'
     | 'DDR' | 'PCIe' | 'CDC' | 'Streams' | 'Verification' | 'Cache' | 'Serial' | 'Power' | 'Ethernet'
@@ -22,5 +27,6 @@ export interface SampleLearningNotes {
   stages: LessonStage[];
   signals: Array<{ name: string; meaning: string }>;
   exercise: { question: string; answer: string };
-  reference?: { label: string; url: string };
+  reference?: LessonReference;
+  additionalReferences?: LessonReference[];
 }

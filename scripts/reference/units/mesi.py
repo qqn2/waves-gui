@@ -262,7 +262,7 @@ lesson('coherence/upgrade', 265, 'MESI: wait for the invalidation acknowledgment
         (3, 'Hold the new word aside', 'Wr0 presents 28 and requests an upgrade. The controller tracks one expected acknowledgment. Even after Wait, both private words still read 12.', 'Op,Store in,Ack due,P0 word,P1 word'),
         (6, 'Separate invalidation from confirmation', 'Inv1 makes P1 Invalid. For two more Wait positions the acknowledgment is still outstanding. P0 has no confirmation of sole access and cannot apply 28.', 'Op,P1,P1 word,Ack due,Applied,P0'),
         (8, 'Commit on Ack1', 'Ack1 clears the debt. P0 changes to M and applies 28 in that event. Rd0 then hits on 28, even though the write-back cache has not updated home.', 'Ack due,Applied,P0,P0 word,Home,Load')],
-       ('If Ack1 arrives one event after Inv1 instead of after two Waits, when does P0 first hold 28?',
+       ('If Ack1 arrives one event after Inv1, at which event does the P0 word lane first change to 28?',
         [('At Wr0', 'Wr0 captures the operand but another readable copy still exists.'),
          ('At Inv1', 'P1 has discarded its copy, but confirmation has not reached P0.'),
          ('At the earlier Ack1', 'The grant follows the acknowledgment, not a fixed number of Wait events.')], 2),

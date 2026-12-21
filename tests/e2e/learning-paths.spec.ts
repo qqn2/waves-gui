@@ -95,7 +95,16 @@ for (const [category, id, answer] of lessons) {
     await expect(notes.locator('dl')).toBeVisible();
     await notes.getByText('Reveal explanation', { exact: true }).press('Enter');
     await expect(notes.locator('details p')).toBeVisible();
-    await expect(notes.getByRole('link')).toHaveAttribute('href', /^https:\/\//);
+    const sources = notes.getByRole('link');
+    if (id === 'media/long-packet') {
+      await expect(sources).toHaveCount(2);
+      await expect(notes.getByRole('link', { name: /NXP AN5305/ })).toHaveAttribute('href',
+        'https://www.nxp.com/docs/en/application-note/AN5305.pdf#page=5');
+      await expect(notes.getByRole('link', { name: /RAW10 byte order/ })).toHaveAttribute('href',
+        'https://docs.kernel.org/userspace-api/media/v4l/pixfmt-srggb10p.html');
+    } else {
+      await expect(sources).toHaveAttribute('href', /^https:\/\//);
+    }
     expect(await editor.innerText()).toBe(original);
     const file = `${id.replace(/^general\//, '').replaceAll('/', '-')}.json`;
     // A conditional GET can return 304. Check what reached the editor against the authored fixture.

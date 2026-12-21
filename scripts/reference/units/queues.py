@@ -125,7 +125,7 @@ lesson('logic/elastic-two', 92, 'Two elastic registers: advance both on one edge
         (4, 'Keep A2 at the source', 'At C2 and C3 the blocked front holds H0, so A1 cannot move. Both registers are occupied. A2 is visible on the input but the producer still owns it.', 'in_data,in_ready,rear,out_data,out_ready,used'),
         (5, 'Use the vacancy on the same edge', 'At C4 out_ready lets the front release H0. That permits A1 to advance and raises in_ready for A2. Three handshakes occur, yet only one word enters and one leaves the pipeline. The count stays at two.', 'out_ready,out_data,move,rear,in_ready,in_data,used'),
         (8, 'Hold the new pair', 'At C5 the front presents A1 and the rear holds A2. Through C7 neither moves. A1 cannot be replaced just because the producer has stopped offering words.', 'out_data,out_ready,rear,move,in_valid'),
-        (11, 'Drain in order', 'C8 delivers A1 and moves A2 forward without a refill. C9 delivers A2, taking used from one to zero. C10 has a ready receiver but no third transfer.', 'out_valid,out_ready,out_data,move,used')],
+        (11, 'Drain in order', 'C8 delivers A1 and moves A2 forward without a refill. C9 delivers A2, taking used from one to zero. The receiver is ready at C10, but all three words have already left.', 'out_valid,out_ready,out_data,move,used')],
        ('Immediately after C4, which words occupy the front and rear, respectively?',
         [('H0, A1', 'Those are the contents before C4. H0 leaves on that edge.'),
          ('A2, empty', 'A2 cannot bypass A1 or traverse two registers on one edge.'),

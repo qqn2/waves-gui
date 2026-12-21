@@ -266,7 +266,9 @@ lesson('media/long-packet', 632, 'CSI-2 long packet: four RAW10 pixels in five p
          ('WC 10; total 16 bytes', 'Two groups use ten payload bytes. Add one four-byte header and one two-byte footer.')], 2),
        ('Keep the high bytes but replace the shared low byte with 0x1B. What do pixels 0 and 3 become, and does the footer move?',
         '0x1B gives low pairs 3, 2, 1, 0 in pixel order. P0 becomes 0x043 and P3 becomes 0x100. WC remains five, so the footer still starts at position 9. A transmitter would compute the CRC over the new payload.'),
-       raw10, ('P2:P3', 8, '0C2:100'), timing=BYTE_TIMING)
+       raw10, ('P2:P3', 8, '0C2:100'), timing=BYTE_TIMING,
+       additional_refs=[('Linux V4L2 · 10-bit packed Bayer formats · RAW10 byte order',
+                         'https://docs.kernel.org/userspace-api/media/v4l/pixfmt-srggb10p.html')])
 
 
 def demux(t):

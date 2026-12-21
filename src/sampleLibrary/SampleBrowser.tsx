@@ -319,6 +319,7 @@ export function SampleBrowser({ onClose, initialId = 'amba/apb/write' }: { onClo
 
 function renderLessonNotes(id: string) {
   const lesson = SAMPLE_LEARNING_NOTES[id];
+  const references = lesson?.reference ? [lesson.reference, ...(lesson.additionalReferences ?? [])] : [];
   return lesson && <section key={`${id}-notes`} className={styles.lesson} aria-label="Lesson notes">
     <Prediction id={id} />
     <details className={styles.signalGuide}><summary>Signal guide</summary>
@@ -327,7 +328,9 @@ function renderLessonNotes(id: string) {
     <div className={styles.exercise}><h4>Try it yourself</h4><p>{lesson.exercise.question}</p>
       <details><summary>Reveal explanation</summary><p>{lesson.exercise.answer}</p></details>
     </div>
-    {lesson.reference && <a href={lesson.reference.url} target="_blank" rel="noreferrer">{lesson.reference.label}<ArrowUpRight size={14} aria-hidden /></a>}
+    {references.map(({ label, url }) => <div key={url}>
+      <a href={url} target="_blank" rel="noreferrer">{label}<ArrowUpRight size={14} aria-hidden /></a>
+    </div>)}
     <p className={styles.modelNote}>{lesson.modelNote ?? 'Simplified teaching trace. Signals outside the lesson are omitted; x marks data that is not relevant to the illustrated transfer.'}</p>
   </section>;
 }

@@ -184,7 +184,7 @@ def contexts(t):
 
 
 lesson('streams/id', 201, 'AXI-Stream: reassemble interleaved TIDs',
-       'Track two packets at one TDEST without letting a TLAST from one stream close the other stream’s packet.',
+       'Track four packets on two interleaved streams that share a destination. Watch which packet each accepted TLAST closes.',
        'AXI4-Stream TID TDEST stream identity interleaving packet context TLAST ordering reassembly',
        'The receiver supports two interleaved streams, both initially empty. TDEST stays 3; TID is 2 or 5. Each transfer carries one data byte. This is not the continuous-packets profile. An x in the receiver log means empty or no completion.',
        arm(40, '§§2.6–2.7 and 4.1 · stream identity, packets and transfer interleaving'),

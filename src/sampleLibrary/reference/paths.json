@@ -918,7 +918,7 @@
       [
         "id",
         "AXI-Stream: reassemble interleaved TIDs",
-        "Track two packets at one TDEST without letting a TLAST from one stream close the other stream’s packet.",
+        "Track four packets on two interleaved streams that share a destination. Watch which packet each accepted TLAST closes.",
         "AXI4-Stream TID TDEST stream identity interleaving packet context TLAST ordering reassembly"
       ],
       [

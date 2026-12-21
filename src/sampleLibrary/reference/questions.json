@@ -924,7 +924,7 @@
     "correct": 1
   },
   "pcie/correctable": {
-    "prompt": "Immediately after the final Ack, what will a read of the endpoint’s status low byte show?",
+    "prompt": "Immediately after the final Ack, what does the low byte of the endpoint’s AER Correctable Error Status (AER CES) show?",
     "answers": [
       "0x00",
       "0x80",
@@ -1442,7 +1442,7 @@
     "correct": 1
   },
   "coherence/upgrade": {
-    "prompt": "If Ack1 arrives one event after Inv1 instead of after two Waits, when does P0 first hold 28?",
+    "prompt": "If Ack1 arrives one event after Inv1, at which event does the P0 word lane first change to 28?",
     "answers": [
       "At Wr0",
       "At Inv1",
@@ -2142,7 +2142,7 @@
     "correct": 1
   },
   "networking/pause": {
-    "prompt": "Keep the two-quanta load at zero. If a second, zero-quanta PAUSE takes effect at 768, when does B start?",
+    "prompt": "At time 0 a PAUSE for two quanta takes effect. A zero-quanta PAUSE takes effect at 768 bit times. When can B start?",
     "answers": [
       "At 768",
       "At 864",

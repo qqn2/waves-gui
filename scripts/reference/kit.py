@@ -17,10 +17,12 @@ def decode(wave):
         out[row['name']]=cells
     return out
 
-def lesson(id, source, title, description, keywords, model, ref, lanes, stages, prediction, exercise, simulate, mutation, *, unit='position', timing, scale=3):
+def lesson(id, source, title, description, keywords, model, ref, lanes, stages, prediction, exercise, simulate, mutation, *, unit='position', timing, scale=3, additional_refs=()):
     assert re.fullmatch(r'[a-z][a-z0-9-]*/[a-z0-9]+(?:-[a-z0-9]+)*',id) and not any(e['id']==id for e in entries),id
     assert unit in ('position','cycle','step','half-cycle') and 1<=scale<=4 and timing and model
-    assert ref[0] and ref[1].startswith('https://') and 3<=len(lanes)<=16
+    assert 3<=len(lanes)<=16
+    for label, url in (ref, *additional_refs):
+        assert label and url.startswith('https://'), id
     glossary=[];signals=[];raw={};width=None
     for name,values,meaning in lanes:
         assert name not in raw and name.strip()==name and meaning and ',' not in name,(id,name)
@@ -46,6 +48,8 @@ def lesson(id, source, title, description, keywords, model, ref, lanes, stages, 
     assert start==width and len(steps)>=3,(id,start,width)
     question,choices,correct=prediction;answers,feedback=map(list,zip(*choices));assert correct in (0,1,2) and len(choices)==len(set(answers))==len(set(feedback))==3 and question!=exercise[0]
     notes=dict(summary=description,modelNote=model,reference=dict(label=ref[0],url=ref[1]),stages=steps,signals=glossary,timeUnit=unit,timingNote=timing,exercise=dict(question=exercise[0],answer=exercise[1]))
+    if additional_refs:
+        notes['additionalReferences'] = [dict(label=label, url=url) for label, url in additional_refs]
     meta=dict(id=id,source=source if isinstance(source,list) else [source],title=title,keywords=keywords,notes=notes,prediction=dict(prompt=question,answers=answers,feedback=feedback,correct=correct))
     entries.append(dict(id=id,wave=wave,meta=meta,simulate=simulate,mutation=mutation))
 
