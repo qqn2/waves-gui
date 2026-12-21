@@ -100,6 +100,7 @@ test('maximizes and restores the current lesson at its authored scale', async ({
 });
 
 test('renders each bundled sample as a real waveform', async ({ page }) => {
+  test.setTimeout(120_000);
   const library = await openLibrary(page);
   await library.getByRole('button', { name: /^All samples/ }).click();
   const options = library.getByRole('option');

@@ -31,6 +31,8 @@ const lessons = [
   ['Verification', 'verification/deadline', 'Neither'],
 ] as const;
 
+test.describe.configure({ mode: 'parallel' });
+
 for (const [category, id, answer] of lessons) {
   test(`walk through, retry and open ${id}`, async ({ page }, info) => {
     await page.setViewportSize({ width: 1680, height: 1100 });
